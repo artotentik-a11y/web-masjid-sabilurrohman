@@ -384,3 +384,82 @@ const navItems = [
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-grid h3 { color: #fff; font-size: 1.05rem; margin-bottom: 0.75rem; }
+    .footer-grid p, .footer-grid li { font-size: 0.9rem; opacity: 0.85; list-style: none; margin-bottom: 0.4rem; }
+    .footer-bottom { padding-top: 1.5rem; font-size: 0.825rem; opacity: 0.7; text-align: center; }
+
+    @media (max-width: 820px) {
+      .home-hero-grid, .activities-grid, .schedule-item, .timeline-item, .unit-detail {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <img src="/images/logo-sabilurrohman.png" alt="Logo Masjid Sabilurrohman" class="brand-logo" />
+        <div class="brand-text">
+          <strong>Masjid Sabilurrohman</strong>
+          <span>Kauman · Wiradesa · Pekalongan</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class={currentPath === item.href ? 'active' : ''}
+          >
+            {item.label}
+          </a>
+        ))}
+        <a href="/admin/login" class="nav-login">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="/images/logo-sabilurrohman.png" alt="Logo Masjid Sabilurrohman" />
+            <h3 style="margin-bottom: 0;">Masjid Sabilurrohman</h3>
+          </div>
+          <p>Kauman RT 05/RW 03, Kecamatan Wiradesa, Kabupaten Pekalongan, Jawa Tengah.</p>
+        </div>
+        <div>
+          <h3>Navigasi Utama</h3>
+          <ul>
+            <li><a href="/profil">Profil & Sejarah</a></li>
+            <li><a href="/unit">Unit & Lembaga</a></li>
+            <li><a href="/dakwah">Artikel Dakwah</a></li>
+            <li><a href="/agenda">Agenda Kegiatan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Partisipasi & Kontak</h3>
+          <ul>
+            <li><a href="/infaq">Program Infaq</a></li>
+            <li><a href="/laporan">Laporan Transparansi</a></li>
+            <li><a href="/galeri">Galeri Dokumentasi</a></li>
+            <li><a href="/kontak">Hubungi Takmir</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; {new Date().getFullYear()} Masjid Sabilurrohman Kauman Wiradesa. Pusat Pemberdayaan Umat menuju Ridho Allah.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
