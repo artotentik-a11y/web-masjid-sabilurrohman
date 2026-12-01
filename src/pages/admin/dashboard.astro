@@ -1,4 +1,4 @@
-﻿---
+---
 // src/pages/admin/dashboard.astro
 ---
 
@@ -674,6 +674,37 @@
         </tr>
       `).join('');
     }
+    document.getElementById('articleImageFile')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('articlePreviewImg').src = ev.target.result;
+        document.getElementById('articlePreviewBox').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('galleryFile')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('galleryPreviewImg').src = ev.target.result;
+        document.getElementById('galleryPreviewBox').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    [articleForm, agendaForm, galleryForm].forEach((frm) => {
+      frm?.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          frm.requestSubmit();
+        }
+      });
+    });
+
 
     function resetArticleForm() {
       articleForm.reset();
@@ -755,7 +786,7 @@
       document.getElementById('articleFormTitle').textContent = 'Edit Artikel';
       document.getElementById('articleSubmitBtn').textContent = 'Perbarui Artikel';
       articleCancelBtn.style.display = 'inline-block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      articleForm.scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('articleTitle')?.focus();
     };
 
     window.deleteArticle = async (id, title) => {
@@ -863,7 +894,7 @@
       document.getElementById('agendaFormTitle').textContent = 'Edit Agenda';
       document.getElementById('agendaSubmitBtn').textContent = 'Perbarui Agenda';
       agendaCancelBtn.style.display = 'inline-block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      articleForm.scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('articleTitle')?.focus();
     };
 
     window.deleteAgenda = async (id, title) => {
@@ -979,20 +1010,24 @@
       const item = galleriesCache.find((g) => g.id === id);
       if (!item) return;
       document.getElementById('galleryId').value = item.id;
-      document.getElementById('galleryTitle').value = item.title;
-      document.getElementById('galleryUrl').value = item.image_url;
-      document.getElementById('galleryExistingUrl').value = item.image_url;
+      document.getElementById('galleryTitle').value = item.title || '';
       document.getElementById('galleryCaption').value = item.caption || '';
+      document.getElementById('galleryUrl').value = item.image_url || '';
+      document.getElementById('galleryExistingUrl').value = item.image_url || '';
+      document.getElementById('galleryFile').value = '';
 
       if (item.image_url) {
         document.getElementById('galleryPreviewImg').src = item.image_url;
         document.getElementById('galleryPreviewBox').style.display = 'block';
+      } else {
+        document.getElementById('galleryPreviewBox').style.display = 'none';
       }
 
       document.getElementById('galleryFormTitle').textContent = 'Edit Foto Galeri';
       document.getElementById('gallerySubmitBtn').textContent = 'Perbarui Foto';
       galleryCancelBtn.style.display = 'inline-block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      galleryForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('galleryTitle')?.focus();
     };
 
     window.deleteGallery = async (id, title) => {
