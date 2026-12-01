@@ -1,18 +1,112 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const photos = [
- ['/images/mosque-hero.webp','Masjid Sabilurrohman','Dokumentasi bangunan masjid'],
- ['/images/prayer-hall.webp','Ruang salat','Fasilitas ibadah jamaah'],
- ['/images/library.webp','Perpustakaan','Ruang literasi masjid'],
- ['/images/ablution.webp','Tempat wudhu','Fasilitas jamaah'],
- ['/images/garden.webp','Taman masjid','Area hijau masjid'],
- ['/images/parking.webp','Area parkir','Area pelayanan jamaah'],
- ['/images/irmasa.webp','IRMASA','Kegiatan generasi muda'],
- ['/images/community-service.webp','Kegiatan sosial','Pelayanan masyarakat'],
- ['/images/digital-info.webp','Informasi digital','Media informasi masjid']
-];
 ---
-<BaseLayout title="Galeri" description="Dokumentasi foto fasilitas dan kegiatan Masjid Sabilurrohman.">
-<section class="page-hero"><div class="container"><span class="eyebrow">Jejak kebersamaan</span><h1>Ruang, kegiatan,<br/><em>dan cerita kebaikan.</em></h1><p>Foto-foto yang ditampilkan pada versi awal ini diambil dari materi profil Masjid Sabilurrohman yang diberikan pengurus.</p></div></section>
-<section class="content-section"><div class="container gallery-grid">{photos.map(([src,title,desc])=><figure class="gallery-card"><img src={src} alt={title} loading="lazy"/><figcaption><strong>{title}</strong><span>{desc}</span></figcaption></figure>)}</div></section>
+<BaseLayout title="Galeri Dokumentasi" description="Dokumentasi kegiatan dan lingkungan Masjid Sabilurrohman Kauman Wiradesa.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Arsip & Dokumentasi</span>
+      <h1>Ruang, kegiatan,<br/><em>dan cerita kebaikan.</em></h1>
+      <p>Dokumentasi lingkungan masjid, kegiatan ibadah, pengajian, serta aktivitas pemberdayaan jamaah Masjid Sabilurrohman.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <!-- Galeri Dinamis dari Supabase -->
+      <div id="dynamicGallerySection" style="margin-bottom: 3rem;">
+        <div class="section-head" style="margin-bottom: 1.5rem;">
+          <div>
+            <span class="eyebrow">Terbaru dari Pengurus</span>
+            <h2>Dokumentasi Kegiatan Masjid</h2>
+          </div>
+        </div>
+        <div id="galleryGridContainer" class="gallery-grid">
+          <div class="notice">Memuat dokumentasi terbaru...</div>
+        </div>
+      </div>
+
+      <!-- Galeri Profil Bawaan Masjid -->
+      <div class="section-head" style="margin-bottom: 1.5rem;">
+        <div>
+          <span class="eyebrow">Profil & Fasilitas</span>
+          <h2>Lingkungan Masjid Sabilurrohman</h2>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <img src="/images/mosque-hero.webp" alt="Masjid Sabilurrohman" />
+          <figcaption>
+            <strong>Masjid Sabilurrohman</strong>
+            <span>Dokumentasi bangunan masjid</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="/images/prayer-hall.webp" alt="Ruang salat" />
+          <figcaption>
+            <strong>Ruang salat</strong>
+            <span>Fasilitas ibadah jamaah</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="/images/library.webp" alt="Perpustakaan" />
+          <figcaption>
+            <strong>Perpustakaan</strong>
+            <span>Ruang literasi masjid</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="/images/ablution.webp" alt="Area Wudu" />
+          <figcaption>
+            <strong>Area Wudu & Sanitasi</strong>
+            <span>Fasilitas kebersihan jamaah</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="/images/parking.webp" alt="Halaman Masjid" />
+          <figcaption>
+            <strong>Halaman & Area Parkir</strong>
+            <span>Lingkungan luar masjid</span>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="/images/irmasa.webp" alt="Kegiatan Remaja" />
+          <figcaption>
+            <strong>Kegiatan Pemuda & Remaja</strong>
+            <span>Aktivitas keislaman dan sosial</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { supabase } from '../lib/supabase.js';
+
+    async function loadPublicGalleries() {
+      const container = document.getElementById('galleryGridContainer');
+      const section = document.getElementById('dynamicGallerySection');
+
+      const { data, error } = await supabase
+        .from('galleries')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error || !data || data.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+
+      container.innerHTML = data.map((item) => `
+        <figure class="gallery-card">
+          <img src="${item.image_url}" alt="${item.title}" loading="lazy" />
+          <figcaption>
+            <strong>${item.title}</strong>
+            <span>${item.caption || new Date(item.created_at).toLocaleDateString('id-ID', { dateStyle: 'long' })}</span>
+          </figcaption>
+        </figure>
+      `).join('');
+    }
+
+    loadPublicGalleries();
+  </script>
 </BaseLayout>

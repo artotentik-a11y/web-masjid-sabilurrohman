@@ -1,16 +1,237 @@
 ---
-// src/pages/admin/index.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0;url=/admin/login" />
-  <title>Mengalihkan ke Login Admin...</title>
-</head>
-<body>
-  <script>
-    window.location.replace('/admin/login');
-  </script>
-</body>
-</html>
+<BaseLayout
+  title="Beranda"
+  description="Website resmi Masjid Sabilurrohman Kauman Wiradesa. Pusat ibadah, dakwah, pendidikan Al-Qur’an, dan pemberdayaan umat."
+>
+  <!-- Hero Utama -->
+  <section class="home-hero">
+    <div class="container home-hero-grid">
+      <div class="home-hero-copy">
+        <span class="eyebrow">Masjid Sabilurrohman · Kauman, Wiradesa</span>
+        <h1>Rumah ibadah.<br/><em>Rumah tumbuhnya</em> kebaikan.</h1>
+        <p>
+          Menjadi pusat ibadah, dakwah, pendidikan, dan pemberdayaan umat.
+          Bersama jamaah, kita hidupkan masjid sebagai ruang belajar, bertumbuh, dan berbagi manfaat.
+        </p>
+        <div class="actions">
+          <a href="/profil" class="btn btn-primary">Mengenal Masjid ↗</a>
+          <a href="/infaq" class="btn btn-outline">Dukung kegiatan masjid</a>
+        </div>
+        <div class="hero-caption">
+          <span class="caption-dot"></span>
+          <span>Pusat Pemberdayaan Umat menuju Ridho Allah</span>
+        </div>
+      </div>
+
+      <div class="home-hero-media">
+        <img src="/images/mosque-hero.webp" alt="Tampak depan Masjid Sabilurrohman Kauman Wiradesa" />
+        <div class="hero-stamp">
+          <strong>RUANG</strong>
+          <span>IBADAH</span>
+          <span>& KEBAIKAN</span>
+        </div>
+        <div class="hero-image-label">
+          <strong>MASJID SABILURROHMAN</strong>
+          <span>Kauman · Wiradesa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strip Identitas -->
+  <section class="identity-strip">
+    <div class="container identity-inner">
+      <div>
+        <span class="identity-number">01</span>
+        <div>
+          <strong>Masjid sebagai pusat ibadah</strong>
+          <small>Ruang salat berjamaah dan kegiatan ibadah harian</small>
+        </div>
+      </div>
+      <div>
+        <span class="identity-number">02</span>
+        <div>
+          <strong>Pusat dakwah dan pendidikan</strong>
+          <small>Kajian rutin, literasi, dan pendidikan Al-Qur’an</small>
+        </div>
+      </div>
+      <div>
+        <span class="identity-number">03</span>
+        <div>
+          <strong>Pemberdayaan umat</strong>
+          <small>Pelayanan sosial, santunan, dan kemanusiaan</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Kami -->
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-photo-wrap">
+        <img src="/images/prayer-hall.webp" alt="Ruang utama salat Masjid Sabilurrohman" />
+        <span class="photo-index">Ruang utama salat Masjid Sabilurrohman Kauman Wiradesa</span>
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">Tentang Kami</span>
+        <h2>Memakmurkan masjid, memberdayakan umat.</h2>
+        <p>
+          Masjid Sabilurrohman Kauman merupakan rumah ibadah sekaligus pusat pembinaan keislaman
+          masyarakat Kauman dan sekitarnya di Kecamatan Wiradesa, Kabupaten Pekalongan.
+        </p>
+        <p>
+          Dengan semangat kebersamaan, takmir bersama seluruh unit amal usaha berupaya menghadirkan
+          layanan ibadah yang nyaman, kajian keilmuan yang mencerahkan, serta program sosial yang menyentuh kebutuhan jamaah.
+        </p>
+        <blockquote>
+          “Hanyalah yang memakmurkan masjid-masjid Allah ialah orang-orang yang beriman kepada Allah dan hari kemudian...”
+          <cite>— QS. At-Taubah: 18</cite>
+        </blockquote>
+        <a href="/profil" class="text-link">Baca sejarah & profil lengkap →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unit & Lembaga -->
+  <section class="section section-warm">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Unit & Lembaga</span>
+          <h2>Pilar penggerak dakwah & pendidikan</h2>
+        </div>
+        <p>Berbagai unit kegiatan yang bersinergi menghidupkan suasana keilmuan dan pelayanan jamaah.</p>
+      </div>
+
+      <div class="unit-grid">
+        <article class="unit-card">
+          <span class="unit-tag">Pendidikan Anak</span>
+          <h3>TPQ & Madrasah Diniyah</h3>
+          <p>Pembinaan baca tulis Al-Qur’an, hafalan surat pendek, dan penanaman akhlak mulia sejak dini.</p>
+        </article>
+        <article class="unit-card">
+          <span class="unit-tag">Kepemudaan</span>
+          <h3>IRMASA & IPM Kauman</h3>
+          <p>Wadah kreativitas remaja masjid dalam syiar Islam, bakti sosial, dan kajian kepemudaan.</p>
+        </article>
+        <article class="unit-card">
+          <span class="unit-tag">Kajian Muslimah</span>
+          <h3>Majelis Taklim Ibu-Ibu</h3>
+          <p>Forum silaturahmi, tadarus bersama, dan kajian fikih keluarga yang rutin diselenggarakan.</p>
+        </article>
+        <article class="unit-card">
+          <span class="unit-tag">Layanan Sosial</span>
+          <h3>UPZ & Pelayanan Umat</h3>
+          <p>Pengelolaan zakat, infaq, sedekah, serta layanan sosial dan kemanusiaan bagi warga sekitar.</p>
+        </article>
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <a href="/unit" class="btn btn-outline">Lihat semua unit masjid →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fasilitas Masjid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Sarana & Prasarana</span>
+          <h2>Fasilitas penunjang kenyamanan jamaah</h2>
+        </div>
+        <p>Lingkungan masjid yang bersih, tertata, dan ramah bagi seluruh kalangan jamaah.</p>
+      </div>
+
+      <div class="facility-grid">
+        <article class="facility-card">
+          <div class="facility-image">
+            <img src="/images/prayer-hall.webp" alt="Ruang Utama Salat" />
+            <span>Ibadah</span>
+          </div>
+          <div class="facility-copy">
+            <h3>Ruang Utama Salat</h3>
+            <p>Area salat yang luas, sejuk, dan tertata rapi untuk kenyamanan ibadah harian maupun salat Jumat.</p>
+          </div>
+        </article>
+        <article class="facility-card">
+          <div class="facility-image">
+            <img src="/images/ablution.webp" alt="Tempat Wudu & Sanitasi" />
+            <span>Kebersihan</span>
+          </div>
+          <div class="facility-copy">
+            <h3>Area Wudu Terpisah</h3>
+            <p>Fasilitas tempat wudu dan toilet terpisah antara jamaah putra dan putri yang terjaga kebersihannya.</p>
+          </div>
+        </article>
+        <article class="facility-card">
+          <div class="facility-image">
+            <img src="/images/library.webp" alt="Perpustakaan & Ruang Kajian" />
+            <span>Literasi</span>
+          </div>
+          <div class="facility-copy">
+            <h3>Ruang Belajar & Literasi</h3>
+            <p>Sarana pendukung kegiatan mengaji anak-anak, diskusi keislaman, dan koleksi bacaan islami.</p>
+          </div>
+        </article>
+        <article class="facility-card">
+          <div class="facility-image">
+            <img src="/images/parking.webp" alt="Halaman & Area Parkir" />
+            <span>Akses</span>
+          </div>
+          <div class="facility-copy">
+            <h3>Halaman & Area Parkir</h3>
+            <p>Akses jalan yang mudah dijangkau dengan area parkir kendaraan yang aman bagi jamaah.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sorotan Kegiatan -->
+  <section class="section activities-section">
+    <div class="container activities-grid">
+      <div class="activities-copy">
+        <span class="eyebrow" style="color: #fdba74;">Agenda & Syiar</span>
+        <h2>Menghidupkan masjid dengan kajian dan aksi sosial.</h2>
+        <p>
+          Ikuti jadwal pengajian rutin mingguan, kajian tematik bulanan, serta berbagai kegiatan sosial
+          dan peringatan hari besar Islam di Masjid Sabilurrohman.
+        </p>
+        <div class="actions">
+          <a href="/agenda" class="btn btn-light">Lihat Jadwal Agenda</a>
+          <a href="/dakwah" class="btn" style="border: 1.5px solid rgba(255,255,255,0.4); color: #fff;">Baca Artikel Dakwah</a>
+        </div>
+      </div>
+      <div class="activities-photos">
+        <img src="/images/irmasa.webp" alt="Kegiatan Remaja Masjid" />
+        <img src="/images/community-service.webp" alt="Bakti Sosial Masjid" />
+        <div class="activity-note">
+          <strong>Dokumentasi Kegiatan Jamaah</strong>
+          <span>Lihat arsip foto kegiatan masjid secara lengkap di halaman <a href="/galeri" style="text-decoration: underline;">Galeri</a>.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ajakan Infaq -->
+  <section class="section">
+    <div class="container">
+      <div class="donation-panel">
+        <div>
+          <span class="eyebrow">Infaq & Sedekah</span>
+          <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Ambil bagian dalam memakmurkan rumah Allah.</h2>
+          <p style="color: var(--muted); max-width: 580px;">
+            Dukungan infaq dan sedekah Anda disalurkan secara amanah untuk operasional ibadah, pendidikan Al-Qur’an, dan santunan sosial umat.
+          </p>
+        </div>
+        <div class="donation-action">
+          <a href="/infaq" class="btn btn-primary">Salurkan Infaq Sekarang →</a>
+          <small>Laporan penerimaan & penyaluran dapat dipantau secara terbuka di menu <a href="/laporan" style="color: var(--primary); font-weight: 600;">Laporan</a>.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
