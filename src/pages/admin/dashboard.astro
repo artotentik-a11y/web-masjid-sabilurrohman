@@ -8,19 +8,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard Admin — Masjid Sabilurrohman</title>
+  <link rel="icon" type="image/png" href="/images/logo-sabilurrohman.png" />
   <style>
     :root {
-      --primary: #1d4ed8;        /* Biru Utama */
-      --primary-dark: #1e3a8a;   /* Biru Tua (Hover) */
-      --primary-soft: #dbeafe;   /* Biru Lembut (Badge / Highlight) */
-      --accent: #ea580c;         /* Oranye Aksen */
-      --bg: #f8fafc;             /* Latar Halaman */
-      --card: #ffffff;           /* Latar Kartu */
-      --text: #0f172a;           /* Teks Utama */
-      --muted: #475569;          /* Teks Sekunder */
-      --border: #cbd5e1;         /* Garis Tepi */
-      --danger: #dc2626;         /* Merah Hapus/Error */
-      --success: #16a34a;        /* Hijau Sukses */
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #ea580c;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background-color: var(--bg); color: var(--text); padding-bottom: 3rem; }
@@ -62,8 +67,8 @@
     .brand span { font-size: 0.825rem; color: var(--muted); }
     .user-actions { display: flex; align-items: center; gap: 1rem; }
     .badge {
-      background: var(--primary-light);
-      color: var(--primary);
+      background: #ffedd5;
+      color: #c2410c;
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
       font-size: 0.75rem;
@@ -179,6 +184,7 @@
     .form-group label { display: block; font-size: 0.825rem; font-weight: 600; margin-bottom: 0.35rem; }
     .form-group input[type="text"],
     .form-group input[type="url"],
+    .form-group input[type="file"],
     .form-group input[type="datetime-local"],
     .form-group textarea {
       width: 100%;
@@ -187,10 +193,14 @@
       border-radius: 8px;
       font-size: 0.9rem;
       outline: none;
+      background: #fff;
     }
     .form-group input:focus,
     .form-group textarea:focus { border-color: var(--primary); }
     .checkbox-group { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; }
+    .help-text { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; }
+    .preview-box { margin-top: 0.5rem; display: none; }
+    .preview-box img { width: 100%; max-height: 150px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
 
     .btn-group { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
     .btn {
@@ -203,6 +213,7 @@
     }
     .btn-primary { background: var(--primary); color: #fff; flex: 1; }
     .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-secondary { background: #e2e8f0; color: var(--text); }
     .btn-secondary:hover { background: #cbd5e1; }
 
@@ -314,6 +325,7 @@
             <h3 id="articleFormTitle">Tambah Artikel Baru</h3>
             <form id="articleForm">
               <input type="hidden" id="articleId" />
+              <input type="hidden" id="articleExistingImage" />
               <div class="form-group">
                 <label for="articleTitle">Judul Artikel / Kajian</label>
                 <input type="text" id="articleTitle" required placeholder="Contoh: Keutamaan Shalat Berjamaah" />
@@ -325,6 +337,14 @@
               <div class="form-group">
                 <label for="articleAuthor">Nama Penulis / Pemateri</label>
                 <input type="text" id="articleAuthor" placeholder="Ustadz Ahmad" />
+              </div>
+              <div class="form-group">
+                <label for="articleImageFile">Foto Sampul Artikel (Opsional)</label>
+                <input type="file" id="articleImageFile" accept="image/*" />
+                <span class="help-text">Pilih foto dari HP atau komputer (JPG, PNG, WEBP).</span>
+                <div id="articlePreviewBox" class="preview-box">
+                  <img id="articlePreviewImg" src="" alt="Preview sampul artikel" />
+                </div>
               </div>
               <div class="form-group">
                 <label for="articleContent">Isi Materi / Artikel</label>
@@ -349,6 +369,7 @@
               <table>
                 <thead>
                   <tr>
+                    <th>Foto</th>
                     <th>Judul & Pemateri</th>
                     <th>Status</th>
                     <th>Tanggal</th>
@@ -356,7 +377,7 @@
                   </tr>
                 </thead>
                 <tbody id="articlesTableBody">
-                  <tr><td colspan="4">Memuat data artikel...</td></tr>
+                  <tr><td colspan="5">Memuat data artikel...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -421,13 +442,22 @@
             <h3 id="galleryFormTitle">Tambah Foto Galeri</h3>
             <form id="galleryForm">
               <input type="hidden" id="galleryId" />
+              <input type="hidden" id="galleryExistingUrl" />
               <div class="form-group">
                 <label for="galleryTitle">Judul Dokumentasi</label>
                 <input type="text" id="galleryTitle" required placeholder="Kerja Bakti Jamaah" />
               </div>
               <div class="form-group">
-                <label for="galleryUrl">URL Gambar</label>
-                <input type="text" id="galleryUrl" required placeholder="https://..." />
+                <label for="galleryFile">Pilih File Foto</label>
+                <input type="file" id="galleryFile" accept="image/*" />
+                <span class="help-text">Unggah langsung dari galeri HP atau folder komputer Anda.</span>
+                <div id="galleryPreviewBox" class="preview-box">
+                  <img id="galleryPreviewImg" src="" alt="Preview foto galeri" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="galleryUrl">Atau Tempel URL Gambar (Opsional)</label>
+                <input type="text" id="galleryUrl" placeholder="Otomatis terisi saat upload file foto" />
               </div>
               <div class="form-group">
                 <label for="galleryCaption">Keterangan Singkat (Caption)</label>
@@ -476,7 +506,7 @@
 
     function showToast(msg, isError = false) {
       toastEl.textContent = msg;
-      toastEl.style.background = isError ? '#dc2626' : '#0f766e';
+      toastEl.style.background = isError ? '#dc2626' : '#1d4ed8';
       toastEl.style.display = 'block';
       setTimeout(() => { toastEl.style.display = 'none'; }, 3500);
     }
@@ -490,6 +520,44 @@
         .replace(/[^\w\-]+/g, '')
         .replace(/\-\-+/g, '-');
     }
+
+    // Fungsi Helper Upload Foto ke Bucket Supabase 'masjid-media'
+    async function uploadImageToStorage(file, folder = 'umum') {
+      const ext = file.name.split('.').pop();
+      const cleanName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
+      const filePath = `${folder}/${cleanName}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('masjid-media')
+        .upload(filePath, file, { cacheControl: '3600', upsert: false });
+
+      if (uploadError) {
+        throw new Error(uploadError.message);
+      }
+
+      const { data } = supabase.storage
+        .from('masjid-media')
+        .getPublicUrl(filePath);
+
+      return data.publicUrl;
+    }
+
+    // Preview Gambar Lokal Sebelum Upload
+    function bindImagePreview(inputId, boxId, imgId) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      const img = document.getElementById(imgId);
+      input.addEventListener('change', () => {
+        const file = input.files?.[0];
+        if (file) {
+          img.src = URL.createObjectURL(file);
+          box.style.display = 'block';
+        }
+      });
+    }
+
+    bindImagePreview('articleImageFile', 'articlePreviewBox', 'articlePreviewImg');
+    bindImagePreview('galleryFile', 'galleryPreviewBox', 'galleryPreviewImg');
 
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -560,7 +628,7 @@
 
       const tbody = document.getElementById('articlesTableBody');
       if (error) {
-        tbody.innerHTML = `<tr><td colspan="4" style="color:red;">Gagal memuat: ${error.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="color:red;">Gagal memuat: ${error.message}</td></tr>`;
         return;
       }
 
@@ -568,12 +636,18 @@
       document.getElementById('countArticles').textContent = articlesCache.length;
 
       if (articlesCache.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4">Belum ada artikel dakwah.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5">Belum ada artikel dakwah.</td></tr>';
         return;
       }
 
       tbody.innerHTML = articlesCache.map((item) => `
         <tr>
+          <td>
+            ${item.image_url
+              ? `<img src="${item.image_url}" alt="${item.title}" class="thumb-img" />`
+              : `<div class="thumb-img" style="display:flex;align-items:center;justify-content:center;background:#f1f5f9;font-size:0.65rem;color:#64748b;">Tanpa Foto</div>`
+            }
+          </td>
           <td>
             <strong>${item.title}</strong><br/>
             <small style="color:#64748b;">Oleh: ${item.author_name || '-'} • /${item.slug}</small>
@@ -597,6 +671,8 @@
     function resetArticleForm() {
       articleForm.reset();
       document.getElementById('articleId').value = '';
+      document.getElementById('articleExistingImage').value = '';
+      document.getElementById('articlePreviewBox').style.display = 'none';
       document.getElementById('articleFormTitle').textContent = 'Tambah Artikel Baru';
       document.getElementById('articleSubmitBtn').textContent = 'Simpan Artikel';
       articleCancelBtn.style.display = 'none';
@@ -609,31 +685,46 @@
 
     articleForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const id = document.getElementById('articleId').value;
-      const title = document.getElementById('articleTitle').value.trim();
-      const rawSlug = document.getElementById('articleSlug').value.trim();
-      const slug = rawSlug ? slugify(rawSlug) : `${slugify(title)}-${Date.now().toString().slice(-4)}`;
-      const author_name = document.getElementById('articleAuthor').value.trim();
-      const content = document.getElementById('articleContent').value.trim();
-      const published = document.getElementById('articlePublished').checked;
+      const submitBtn = document.getElementById('articleSubmitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Menyimpan...';
 
-      const payload = { title, slug, author_name, content, published };
+      try {
+        const id = document.getElementById('articleId').value;
+        const title = document.getElementById('articleTitle').value.trim();
+        const rawSlug = document.getElementById('articleSlug').value.trim();
+        const slug = rawSlug ? slugify(rawSlug) : `${slugify(title)}-${Date.now().toString().slice(-4)}`;
+        const author_name = document.getElementById('articleAuthor').value.trim();
+        const content = document.getElementById('articleContent').value.trim();
+        const published = document.getElementById('articlePublished').checked;
 
-      let error;
-      if (id) {
-        ({ error } = await supabase.from('articles').update(payload).eq('id', id));
-      } else {
-        ({ error } = await supabase.from('articles').insert([payload]));
+        let image_url = document.getElementById('articleExistingImage').value || null;
+        const fileInput = document.getElementById('articleImageFile');
+        if (fileInput.files && fileInput.files[0]) {
+          submitBtn.textContent = 'Mengunggah foto...';
+          image_url = await uploadImageToStorage(fileInput.files[0], 'artikel');
+        }
+
+        const payload = { title, slug, author_name, content, published, image_url };
+
+        let error;
+        if (id) {
+          ({ error } = await supabase.from('articles').update(payload).eq('id', id));
+        } else {
+          ({ error } = await supabase.from('articles').insert([payload]));
+        }
+
+        if (error) throw new Error(error.message);
+
+        showToast(id ? 'Artikel berhasil diperbarui!' : 'Artikel baru berhasil ditambahkan!');
+        resetArticleForm();
+        await loadArticles();
+      } catch (err) {
+        showToast(`Gagal: ${err.message}`, true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = document.getElementById('articleId').value ? 'Perbarui Artikel' : 'Simpan Artikel';
       }
-
-      if (error) {
-        showToast(`Gagal menyimpan artikel: ${error.message}`, true);
-        return;
-      }
-
-      showToast(id ? 'Artikel berhasil diperbarui!' : 'Artikel baru berhasil ditambahkan!');
-      resetArticleForm();
-      await loadArticles();
     });
 
     window.editArticle = (id) => {
@@ -645,6 +736,14 @@
       document.getElementById('articleAuthor').value = item.author_name || '';
       document.getElementById('articleContent').value = item.content;
       document.getElementById('articlePublished').checked = item.published;
+      document.getElementById('articleExistingImage').value = item.image_url || '';
+
+      if (item.image_url) {
+        document.getElementById('articlePreviewImg').src = item.image_url;
+        document.getElementById('articlePreviewBox').style.display = 'block';
+      } else {
+        document.getElementById('articlePreviewBox').style.display = 'none';
+      }
 
       document.getElementById('articleFormTitle').textContent = 'Edit Artikel';
       document.getElementById('articleSubmitBtn').textContent = 'Perbarui Artikel';
@@ -815,6 +914,8 @@
     function resetGalleryForm() {
       galleryForm.reset();
       document.getElementById('galleryId').value = '';
+      document.getElementById('galleryExistingUrl').value = '';
+      document.getElementById('galleryPreviewBox').style.display = 'none';
       document.getElementById('galleryFormTitle').textContent = 'Tambah Foto Galeri';
       document.getElementById('gallerySubmitBtn').textContent = 'Simpan Foto';
       galleryCancelBtn.style.display = 'none';
@@ -824,28 +925,47 @@
 
     galleryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const id = document.getElementById('galleryId').value;
-      const title = document.getElementById('galleryTitle').value.trim();
-      const image_url = document.getElementById('galleryUrl').value.trim();
-      const caption = document.getElementById('galleryCaption').value.trim();
+      const submitBtn = document.getElementById('gallerySubmitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Menyimpan...';
 
-      const payload = { title, image_url, caption };
+      try {
+        const id = document.getElementById('galleryId').value;
+        const title = document.getElementById('galleryTitle').value.trim();
+        const caption = document.getElementById('galleryCaption').value.trim();
+        const fileInput = document.getElementById('galleryFile');
 
-      let error;
-      if (id) {
-        ({ error } = await supabase.from('galleries').update(payload).eq('id', id));
-      } else {
-        ({ error } = await supabase.from('galleries').insert([payload]));
+        let image_url = document.getElementById('galleryUrl').value.trim() || document.getElementById('galleryExistingUrl').value;
+
+        if (fileInput.files && fileInput.files[0]) {
+          submitBtn.textContent = 'Mengunggah foto...';
+          image_url = await uploadImageToStorage(fileInput.files[0], 'galeri');
+        }
+
+        if (!image_url) {
+          throw new Error('Silakan pilih file foto dari perangkat atau masukkan URL gambar.');
+        }
+
+        const payload = { title, image_url, caption };
+
+        let error;
+        if (id) {
+          ({ error } = await supabase.from('galleries').update(payload).eq('id', id));
+        } else {
+          ({ error } = await supabase.from('galleries').insert([payload]));
+        }
+
+        if (error) throw new Error(error.message);
+
+        showToast(id ? 'Data galeri berhasil diperbarui!' : 'Foto galeri berhasil ditambahkan!');
+        resetGalleryForm();
+        await loadGalleries();
+      } catch (err) {
+        showToast(`Gagal: ${err.message}`, true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = document.getElementById('galleryId').value ? 'Perbarui Foto' : 'Simpan Foto';
       }
-
-      if (error) {
-        showToast(`Gagal menyimpan galeri: ${error.message}`, true);
-        return;
-      }
-
-      showToast(id ? 'Data galeri berhasil diperbarui!' : 'Foto galeri berhasil ditambahkan!');
-      resetGalleryForm();
-      await loadGalleries();
     });
 
     window.editGallery = (id) => {
@@ -854,7 +974,13 @@
       document.getElementById('galleryId').value = item.id;
       document.getElementById('galleryTitle').value = item.title;
       document.getElementById('galleryUrl').value = item.image_url;
+      document.getElementById('galleryExistingUrl').value = item.image_url;
       document.getElementById('galleryCaption').value = item.caption || '';
+
+      if (item.image_url) {
+        document.getElementById('galleryPreviewImg').src = item.image_url;
+        document.getElementById('galleryPreviewBox').style.display = 'block';
+      }
 
       document.getElementById('galleryFormTitle').textContent = 'Edit Foto Galeri';
       document.getElementById('gallerySubmitBtn').textContent = 'Perbarui Foto';
