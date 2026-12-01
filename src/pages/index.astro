@@ -1,63 +1,16 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-const facilities = [
-  { title: 'Ruang salat', text: 'Ruang ibadah dilengkapi sistem audio, kipas angin, AC, dan karpet yang bersih.', image: '/images/prayer-hall.webp', alt: 'Ruang salat Masjid Sabilurrohman' },
-  { title: 'Perpustakaan masjid', text: 'Ruang belajar dengan koleksi buku keislaman, pendidikan, dan sosial.', image: '/images/library.webp', alt: 'Jamaah membaca di perpustakaan masjid' },
-  { title: 'Area wudhu dan toilet', text: 'Fasilitas pria dan wanita terpisah untuk menjaga privasi jamaah.', image: '/images/ablution.webp', alt: 'Area wudhu dan toilet masjid' },
-  { title: 'Area parkir', text: 'Area yang mendukung jamaah dan musafir untuk singgah, beristirahat, dan salat.', image: '/images/parking.webp', alt: 'Area parkir Masjid Sabilurrohman' },
-  { title: 'Taman masjid', text: 'Ruang hijau di sisi masjid yang menambah suasana sejuk dan asri.', image: '/images/garden.webp', alt: 'Taman di sisi Masjid Sabilurrohman' },
-  { title: 'Informasi digital dan CCTV', text: 'Sarana keamanan dan media informasi jadwal salat serta pengumuman.', image: '/images/digital-info.webp', alt: 'Layar informasi digital masjid' },
-];
-const units = [
-  { title: 'Majelis Taklim Sabilurrohman', text: 'Wadah pembinaan keislaman, peningkatan ilmu agama, dan penguatan ukhuwah jamaah perempuan.', tag: 'Pembinaan jamaah' },
-  { title: 'IRMASA', text: 'Organisasi remaja masjid yang menggerakkan kegiatan kepemudaan, dakwah kreatif, dan pembinaan generasi muda.', tag: 'Generasi muda' },
-  { title: 'Ma’had Tahfizhul Qur’an', text: 'Unit pendidikan pesantren yang berfokus pada pembinaan Al-Qur’an dan pengkaderan guru tahsin-tahfizh.', tag: 'Pendidikan Al-Qur’an' },
-  { title: 'Sabilurrohman Peduli', text: 'Gerakan sosial dan kemanusiaan melalui bantuan sembako, santunan, dan respons terhadap bencana.', tag: 'Sosial kemanusiaan' },
-];
 ---
-<BaseLayout title="Beranda" description="Website resmi Masjid Sabilurrohman Kauman Wiradesa. Pusat ibadah, dakwah, pendidikan Al-Qur’an, pelayanan jamaah, dan pemberdayaan umat.">
-  <section class="home-hero">
-    <div class="container home-hero-grid">
-      <div class="home-hero-copy">
-        <span class="eyebrow">Masjid Sabilurrohman · Kauman, Wiradesa</span>
-        <h1>Rumah ibadah.<br/><em>Rumah tumbuhnya</em><br/>kebaikan.</h1>
-        <p>Menjadi pusat ibadah, dakwah, pendidikan, dan pemberdayaan umat. Bersama jamaah, kita hidupkan masjid sebagai ruang belajar, bertumbuh, dan berbagi manfaat.</p>
-        <div class="actions"><a class="btn btn-primary" href="/profil">Mengenal Masjid <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="/infaq">Dukung kegiatan masjid</a></div>
-        <div class="hero-caption"><span class="caption-dot"></span> Pusat Pemberdayaan Umat menuju Ridho Allah</div>
-      </div>
-      <div class="home-hero-media">
-        <img src="/images/mosque-hero.webp" alt="Tampak depan Masjid Sabilurrohman Kauman Wiradesa" fetchpriority="high" />
-        <div class="hero-image-label"><span>MASJID SABILURROHMAN</span><strong>Kauman · Wiradesa</strong></div>
-        <div class="hero-stamp"><span>RUANG</span><strong>IBADAH</strong><span>& KEBAIKAN</span></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="identity-strip"><div class="container identity-inner">
-    <div><span class="identity-number">01</span><span><strong>Masjid sebagai pusat ibadah</strong><small>Ruang salat dan kegiatan jamaah</small></span></div>
-    <div><span class="identity-number">02</span><span><strong>Pusat dakwah dan pendidikan</strong><small>Kajian, literasi, dan pendidikan Al-Qur’an</small></span></div>
-    <div><span class="identity-number">03</span><span><strong>Pemberdayaan umat</strong><small>Pelayanan sosial dan kemanusiaan</small></span></div>
-  </div></section>
-
-  <section class="section home-about"><div class="container about-grid">
-    <div class="about-photo-wrap"><img src="/images/prayer-hall.webp" alt="Interior ruang salat Masjid Sabilurrohman" loading="lazy"/><span class="photo-index">SABILURROHMAN · KAUMAN</span></div>
-    <div class="about-copy"><span class="eyebrow">Tentang kami</span><h2>Memakmurkan masjid, memberdayakan umat.</h2><p class="lead">Masjid Sabilurrohman Kauman merupakan rumah ibadah sekaligus ruang bersama untuk menguatkan keimanan, menumbuhkan ilmu, dan menghadirkan manfaat bagi masyarakat.</p><p>Peresmian masjid pada 6 Juni 2015 menjadi salah satu momentum penting perjalanan masjid dalam berkhidmat kepada jamaah dan masyarakat sekitar.</p><blockquote>“Menjadikan Masjid Sabilurrohman sebagai Pusat Pemberdayaan Umat menuju Ridho Allah Subhanahu Wata’ala.”<cite>Visi Masjid Sabilurrohman</cite></blockquote><a class="text-link" href="/profil">Selengkapnya tentang masjid <span>→</span></a></div>
-  </div></section>
-
-  <section class="section section-warm"><div class="container">
-    <div class="section-head"><div><span class="eyebrow">Bertumbuh bersama</span><h2>Empat ikhtiar, satu rumah kebaikan.</h2></div><p>Unit dan unsur pembantu masjid hadir untuk memperluas manfaat dakwah, pendidikan, pembinaan generasi, dan kepedulian sosial.</p></div>
-    <div class="unit-grid">{units.map((unit, i) => <a class="unit-card" href="/unit"><span class="unit-count">0{i+1}</span><span class="unit-tag">{unit.tag}</span><h3>{unit.title}</h3><p>{unit.text}</p><span class="unit-arrow">↗</span></a>)}</div>
-  </div></section>
-
-  <section class="section"><div class="container">
-    <div class="section-head"><div><span class="eyebrow">Ruang pelayanan jamaah</span><h2>Fasilitas untuk beribadah dan belajar.</h2></div><a class="text-link" href="/profil">Lihat profil masjid →</a></div>
-    <div class="facility-grid">{facilities.map((item, i) => <article class="facility-card"><div class="facility-image"><img src={item.image} alt={item.alt} loading="lazy"/><span>0{i+1}</span></div><div class="facility-copy"><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div>
-  </div></section>
-
-  <section class="section activities-section"><div class="container activities-grid">
-    <div class="activities-copy"><span class="eyebrow">Kegiatan dan pelayanan</span><h2>Masjid yang hidup bersama masyarakat.</h2><p>Profil masjid mencatat kegiatan ibadah berjamaah, pengajian rutin, Tabligh Akbar, Jum’at Berkah, Kampoeng Ramadhan, Syiar Qurban, layanan konseling, dan donor darah.</p><a class="btn btn-light" href="/agenda">Jelajahi kegiatan <span>↗</span></a></div>
-    <div class="activities-photos"><img class="activity-main" src="/images/irmasa.webp" alt="Aktivitas remaja masjid dan IRMASA" loading="lazy"/><img class="activity-side" src="/images/community-service.webp" alt="Kegiatan pelayanan masyarakat" loading="lazy"/><div class="activity-note"><strong>Dakwah · Pendidikan · Sosial</strong><span>Bergerak bersama jamaah dan masyarakat</span></div></div>
-  </div></section>
-
-  <section class="section donation-section"><div class="container donation-panel"><div><span class="eyebrow">Partisipasi jamaah</span><h2>Rawat rumah ibadah, kuatkan gerakan kebaikan.</h2><p>Dukungan jamaah membantu keberlangsungan kegiatan ibadah, pendidikan, dakwah, dan pelayanan sosial Masjid Sabilurrohman.</p></div><div class="donation-action"><a class="btn btn-primary" href="/infaq">Kenali program infaq <span>↗</span></a><small>Informasi kanal donasi akan ditampilkan setelah diverifikasi pengurus.</small></div></div></section>
-</BaseLayout>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Astro</title>
+	</head>
+	<body>
+		<h1>Astro</h1>
+	</body>
+</html>

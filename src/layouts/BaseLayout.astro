@@ -27,6 +27,7 @@ const navItems = [
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title} — Masjid Sabilurrohman Kauman Wiradesa</title>
   <meta name="description" content={description} />
+  <link rel="icon" type="image/png" href="/images/logo-sabilurrohman.png" />
   <style is:global>
     :root {
       --primary: #1d4ed8;        /* Biru Utama (tombol, strip identitas, judul aksen) */
@@ -72,12 +73,23 @@ const navItems = [
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 72px;
+      min-height: 76px;
       gap: 1rem;
       flex-wrap: wrap;
       padding: 0.75rem 1.5rem;
     }
     .brand {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+    .brand-text {
       display: flex;
       flex-direction: column;
     }
@@ -104,9 +116,12 @@ const navItems = [
       background: var(--primary-soft);
     }
     .nav-login {
-      border: 1px solid var(--primary);
-      color: var(--primary) !important;
+      border: 1px solid var(--accent);
+      color: var(--accent) !important;
       margin-left: 0.25rem;
+    }
+    .nav-login:hover {
+      background: #ffedd5 !important;
     }
 
     /* Typography & Section Helpers */
@@ -192,7 +207,7 @@ const navItems = [
     }
     .hero-stamp {
       position: absolute; top: 1rem; right: 1rem;
-      background: var(--primary); color: #fff; padding: 0.65rem 0.9rem; border-radius: 10px;
+      background: var(--accent); color: #fff; padding: 0.65rem 0.9rem; border-radius: 10px;
       display: flex; flex-direction: column; text-align: center; font-size: 0.72rem;
     }
 
@@ -200,8 +215,8 @@ const navItems = [
     .identity-strip { background: var(--primary); color: #fff; padding: 2rem 0; }
     .identity-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
     .identity-inner > div { display: flex; align-items: center; gap: 1rem; }
-    .identity-number { font-size: 1.5rem; font-weight: 800; color: #99f6e4; }
-    .identity-inner small { display: block; opacity: 0.85; font-size: 0.85rem; }
+    .identity-number { font-size: 1.5rem; font-weight: 800; color: #fdba74; }
+    .identity-inner small { display: block; opacity: 0.88; font-size: 0.85rem; }
 
     /* About & Profil */
     .about-grid, .profile-intro, .vision-grid, .contact-grid, .report-layout, .donation-intro, .editorial-grid {
@@ -258,7 +273,7 @@ const navItems = [
     .facility-image img { width: 100%; height: 190px; object-fit: cover; }
     .facility-image span {
       position: absolute; top: 0.75rem; left: 0.75rem;
-      background: rgba(0,0,0,0.65); color: #fff; font-size: 0.75rem; font-weight: 700;
+      background: rgba(15,23,42,0.75); color: #fff; font-size: 0.75rem; font-weight: 700;
       padding: 0.2rem 0.5rem; border-radius: 6px;
     }
     .facility-copy { padding: 1.25rem; }
@@ -275,7 +290,7 @@ const navItems = [
 
     .donation-panel {
       background: var(--warm);
-      border: 1px solid var(--border);
+      border: 1px solid #fed7aa;
       border-radius: 16px;
       padding: 2.5rem;
       display: flex;
@@ -339,93 +354,33 @@ const navItems = [
     .notice {
       margin-top: 1.5rem;
       padding: 1rem 1.25rem;
-      background: #fefce8;
-      border: 1px solid #fef08a;
-      color: #854d0e;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
       border-radius: 10px;
       font-size: 0.875rem;
     }
 
     /* Footer */
     .site-footer {
-      background: #141c1a;
-      color: #d1d9d6;
+      background: #0f172a;
+      color: #cbd5e1;
       padding: 3.5rem 0 2rem;
       margin-top: 2rem;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .footer-brand img {
+      height: 40px;
+      width: auto;
+      background: #fff;
+      padding: 4px;
+      border-radius: 8px;
     }
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 2rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .footer-grid h3 { color: #fff; font-size: 1.05rem; margin-bottom: 0.75rem; }
-    .footer-grid p, .footer-grid li { font-size: 0.9rem; opacity: 0.85; list-style: none; margin-bottom: 0.4rem; }
-    .footer-bottom { padding-top: 1.5rem; font-size: 0.825rem; opacity: 0.7; text-align: center; }
-
-    @media (max-width: 820px) {
-      .home-hero-grid, .activities-grid, .schedule-item, .timeline-item, .unit-detail {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/" class="brand">
-        <strong>Masjid Sabilurrohman</strong>
-        <span>Kauman · Wiradesa · Pekalongan</span>
-      </a>
-      <nav class="main-nav">
-        {navItems.map((item) => (
-          <a
-            href={item.href}
-            class={currentPath === item.href ? 'active' : ''}
-          >
-            {item.label}
-          </a>
-        ))}
-        <a href="/admin/login" class="nav-login">Admin</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <slot />
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h3>Masjid Sabilurrohman</h3>
-          <p>Kauman RT 05/RW 03, Kecamatan Wiradesa, Kabupaten Pekalongan, Jawa Tengah.</p>
-        </div>
-        <div>
-          <h3>Navigasi Utama</h3>
-          <ul>
-            <li><a href="/profil">Profil & Sejarah</a></li>
-            <li><a href="/unit">Unit & Lembaga</a></li>
-            <li><a href="/dakwah">Artikel Dakwah</a></li>
-            <li><a href="/agenda">Agenda Kegiatan</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Partisipasi & Kontak</h3>
-          <ul>
-            <li><a href="/infaq">Program Infaq</a></li>
-            <li><a href="/laporan">Laporan Transparansi</a></li>
-            <li><a href="/galeri">Galeri Dokumentasi</a></li>
-            <li><a href="/kontak">Hubungi Takmir</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        &copy; {new Date().getFullYear()} Masjid Sabilurrohman Kauman Wiradesa. Pusat Pemberdayaan Umat menuju Ridho Allah.
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
