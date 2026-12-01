@@ -1,4 +1,4 @@
----
+﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Dakwah & Artikel" description="Kegiatan dakwah dan pengajian Masjid Sabilurrohman Kauman Wiradesa.">
@@ -38,6 +38,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <button id="closeArticleModal" style="float:right; background:#fee2e2; color:#dc2626; border:none; padding:0.4rem 0.85rem; border-radius:6px; font-weight:700; cursor:pointer;">Tutup ✕</button>
       <span class="unit-tag" id="modalAuthor">Pemateri</span>
       <h2 id="modalTitle" style="margin:0.75rem 0 1rem; font-size:1.5rem;"></h2>
+      <img id="modalImage" src="" alt="Foto artikel" style="display:none; width:100%; max-height:320px; object-fit:cover; border-radius:10px; margin-bottom:1.25rem;" />
       <div id="modalBody" style="white-space:pre-line; line-height:1.75; color:#334155;"></div>
     </div>
   </div>
@@ -53,6 +54,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       if (!item) return;
       document.getElementById('modalTitle').textContent = item.title;
       document.getElementById('modalAuthor').textContent = `${item.author_name || 'Takmir Masjid'} · ${new Date(item.created_at).toLocaleDateString('id-ID', { dateStyle: 'long' })}`;
+      
+      const modalImg = document.getElementById('modalImage');
+      if (item.image_url) {
+        modalImg.src = item.image_url;
+        modalImg.style.display = 'block';
+      } else {
+        modalImg.style.display = 'none';
+      }
+
       document.getElementById('modalBody').textContent = item.content;
       modal.style.display = 'flex';
     };
@@ -76,17 +86,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       loadedArticles = data;
       container.innerHTML = data.map((item) => `
-        <div style="padding:1rem; border:1px solid var(--border); border-radius:8px; background:#fff;">
-          <small style="opacity:0.7; display:block; margin-bottom:0.25rem;">
-            ${new Date(item.created_at).toLocaleDateString('id-ID', { dateStyle: 'medium' })} · ${item.author_name || 'Takmir'}
-          </small>
-          <h3 style="font-size:1.05rem; margin-bottom:0.4rem;">${item.title}</h3>
-          <p style="font-size:0.9rem; opacity:0.85; margin-bottom:0.65rem;">
-            ${item.content.substring(0, 110)}${item.content.length > 110 ? '...' : ''}
-          </p>
-          <button onclick="readArticle('${item.id}')" style="background:none; border:none; padding:0; color:var(--primary); font-weight:700; cursor:pointer; font-size:0.9rem;">
-            Baca selengkapnya →
-          </button>
+        <div style="border:1px solid var(--border); border-radius:10px; background:#fff; overflow:hidden;">
+          ${item.image_url ? `<img src="${item.image_url}" alt="${item.title}" style="width:100%; height:160px; object-fit:cover;" />` : ''}
+          <div style="padding:1rem;">
+            <small style="opacity:0.7; display:block; margin-bottom:0.25rem;">
+              ${new Date(item.created_at).toLocaleDateString('id-ID', { dateStyle: 'medium' })} · ${item.author_name || 'Takmir'}
+            </small>
+            <h3 style="font-size:1.05rem; margin-bottom:0.4rem;">${item.title}</h3>
+            <p style="font-size:0.9rem; opacity:0.85; margin-bottom:0.65rem;">
+              ${item.content.substring(0, 110)}${item.content.length > 110 ? '...' : ''}
+            </p>
+            <button onclick="readArticle('${item.id}')" style="background:none; border:none; padding:0; color:var(--primary); font-weight:700; cursor:pointer; font-size:0.9rem;">
+              Baca selengkapnya →
+            </button>
+          </div>
         </div>
       `).join('');
     }
