@@ -651,8 +651,8 @@
         <tr>
           <td>
             ${item.image_url
-              ? `<img src="${item.image_url}" alt="${item.title}" class="thumb-img" />`
-              : `<div class="thumb-img" style="display:flex;align-items:center;justify-content:center;background:#f1f5f9;font-size:0.65rem;color:#64748b;">Tanpa Foto</div>`
+              ? `<img src="${item.image_url}" alt="${item.title}" class="thumb-img" style="width:64px;height:48px;max-width:64px;object-fit:cover;border-radius:6px;" />`
+              : `<div class="thumb-img" style="width:64px;height:48px;max-width:64px;object-fit:cover;border-radius:6px;" style="display:flex;align-items:center;justify-content:center;background:#f1f5f9;font-size:0.65rem;color:#64748b;">Tanpa Foto</div>`
             }
           </td>
           <td>
@@ -903,7 +903,7 @@
 
       tbody.innerHTML = galleriesCache.map((item) => `
         <tr>
-          <td><img src="${item.image_url}" alt="${item.title}" class="thumb-img" onerror="this.src='https://placehold.co/80x60?text=Foto'" /></td>
+          <td><img src="${item.image_url}" alt="${item.title}" class="thumb-img" style="width:64px;height:48px;max-width:64px;object-fit:cover;border-radius:6px;" onerror="this.src='https://placehold.co/80x60?text=Foto'" /></td>
           <td>
             <strong>${item.title}</strong><br/>
             <small style="color:#64748b;">${item.caption || '-'}</small>
