@@ -1,0 +1,887 @@
+---
+// src/pages/admin/dashboard.astro
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin — Masjid Sabilurrohman</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding-bottom: 3rem; }
+
+    #authLoader {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      gap: 0.75rem;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 4px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #dashboardContent { display: none; }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand h1 { font-size: 1.25rem; color: var(--primary); }
+    .brand span { font-size: 0.825rem; color: var(--muted); }
+    .user-actions { display: flex; align-items: center; gap: 1rem; }
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .btn-logout {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-logout:hover { background: #fecaca; }
+
+    main { max-width: 1150px; margin: 1.75rem auto; padding: 0 1.25rem; }
+
+    .welcome-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .welcome-box h2 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+    .welcome-box p { color: var(--muted); font-size: 0.875rem; }
+    .public-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .public-links a {
+      font-size: 0.8rem;
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .stat-card .label { font-size: 0.825rem; color: var(--muted); margin-bottom: 0.35rem; font-weight: 500; }
+    .stat-card .value { font-size: 1.75rem; font-weight: 700; color: var(--primary); }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .crud-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .crud-layout { grid-template-columns: 1fr; }
+    }
+
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .panel-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 1.15rem;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.825rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .form-group input[type="text"],
+    .form-group input[type="url"],
+    .form-group input[type="datetime-local"],
+    .form-group textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--primary); }
+    .checkbox-group { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; }
+
+    .btn-group { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
+    .btn {
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; flex: 1; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    .table-responsive { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; color: var(--muted); }
+    .status-pill {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .status-pub { background: var(--success-bg); color: var(--success); }
+    .status-draft { background: var(--warning-bg); color: var(--warning); }
+
+    .action-btns { display: flex; gap: 0.4rem; }
+    .btn-sm {
+      padding: 0.35rem 0.6rem;
+      font-size: 0.775rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-edit { background: var(--warning-bg); color: var(--warning); }
+    .btn-del { background: var(--danger-bg); color: var(--danger); }
+    .thumb-img { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+
+    #toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #1e293b;
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+      display: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div id="authLoader">
+    <div class="spinner"></div>
+    <p style="font-size: 0.9rem; color: #64748b;">Memverifikasi sesi dan hak akses pengelola...</p>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="dashboardContent">
+    <header>
+      <div class="brand">
+        <h1>Dashboard Masjid Sabilurrohman</h1>
+        <span id="userEmail">memuat...</span>
+      </div>
+      <div class="user-actions">
+        <span id="userRole" class="badge">ROLE</span>
+        <button id="logoutBtn" class="btn-logout">Keluar</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="welcome-box">
+        <div>
+          <h2>Assalamu'alaikum, <span id="userName">Pengelola</span></h2>
+          <p>Kelola konten artikel dakwah, jadwal agenda kegiatan, dan dokumentasi galeri masjid.</p>
+        </div>
+        <div class="public-links">
+          <a href="/" target="_blank">Beranda ↗</a>
+          <a href="/dakwah" target="_blank">Dakwah ↗</a>
+          <a href="/agenda" target="_blank">Agenda ↗</a>
+          <a href="/galeri" target="_blank">Galeri ↗</a>
+        </div>
+      </div>
+
+      <div class="grid-stats">
+        <div class="stat-card">
+          <div class="label">Total Artikel / Dakwah</div>
+          <div class="value" id="countArticles">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Total Agenda Masjid</div>
+          <div class="value" id="countAgendas">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Total Foto Galeri</div>
+          <div class="value" id="countGalleries">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Profil Pengelola</div>
+          <div class="value" id="countProfiles">0</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-articles">Kelola Artikel / Dakwah</button>
+        <button class="tab-btn" data-tab="tab-agendas">Kelola Agenda Masjid</button>
+        <button class="tab-btn" data-tab="tab-galleries">Kelola Galeri Foto</button>
+      </div>
+
+      <!-- 1. TAB ARTIKEL / DAKWAH -->
+      <section id="tab-articles" class="tab-panel active">
+        <div class="crud-layout">
+          <div class="panel-card">
+            <h3 id="articleFormTitle">Tambah Artikel Baru</h3>
+            <form id="articleForm">
+              <input type="hidden" id="articleId" />
+              <div class="form-group">
+                <label for="articleTitle">Judul Artikel / Kajian</label>
+                <input type="text" id="articleTitle" required placeholder="Contoh: Keutamaan Shalat Berjamaah" />
+              </div>
+              <div class="form-group">
+                <label for="articleSlug">Slug URL (otomatis jika dikosongkan)</label>
+                <input type="text" id="articleSlug" placeholder="keutamaan-shalat-berjamaah" />
+              </div>
+              <div class="form-group">
+                <label for="articleAuthor">Nama Penulis / Pemateri</label>
+                <input type="text" id="articleAuthor" placeholder="Ustadz Ahmad" />
+              </div>
+              <div class="form-group">
+                <label for="articleContent">Isi Materi / Artikel</label>
+                <textarea id="articleContent" rows="6" required placeholder="Tulis isi artikel dakwah di sini..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-group">
+                  <input type="checkbox" id="articlePublished" checked />
+                  Terbitkan langsung ke publik
+                </label>
+              </div>
+              <div class="btn-group">
+                <button type="submit" id="articleSubmitBtn" class="btn btn-primary">Simpan Artikel</button>
+                <button type="button" id="articleCancelBtn" class="btn btn-secondary" style="display:none;">Batal</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3>Daftar Artikel & Dakwah</h3>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Judul & Pemateri</th>
+                    <th>Status</th>
+                    <th>Tanggal</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="articlesTableBody">
+                  <tr><td colspan="4">Memuat data artikel...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TAB AGENDA MASJID -->
+      <section id="tab-agendas" class="tab-panel">
+        <div class="crud-layout">
+          <div class="panel-card">
+            <h3 id="agendaFormTitle">Tambah Agenda Baru</h3>
+            <form id="agendaForm">
+              <input type="hidden" id="agendaId" />
+              <div class="form-group">
+                <label for="agendaTitle">Nama Kegiatan / Agenda</label>
+                <input type="text" id="agendaTitle" required placeholder="Kajian Rutin Malam Jumat" />
+              </div>
+              <div class="form-group">
+                <label for="agendaDate">Waktu Pelaksanaan</label>
+                <input type="datetime-local" id="agendaDate" required />
+              </div>
+              <div class="form-group">
+                <label for="agendaLocation">Lokasi</label>
+                <input type="text" id="agendaLocation" value="Masjid Sabilurrohman" required />
+              </div>
+              <div class="form-group">
+                <label for="agendaDesc">Keterangan / Deskripsi</label>
+                <textarea id="agendaDesc" rows="4" placeholder="Detail acara, pemateri, atau catatan untuk jamaah..."></textarea>
+              </div>
+              <div class="btn-group">
+                <button type="submit" id="agendaSubmitBtn" class="btn btn-primary">Simpan Agenda</button>
+                <button type="button" id="agendaCancelBtn" class="btn btn-secondary" style="display:none;">Batal</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3>Daftar Agenda Masjid</h3>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kegiatan & Lokasi</th>
+                    <th>Waktu</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="agendasTableBody">
+                  <tr><td colspan="3">Memuat data agenda...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TAB GALERI FOTO -->
+      <section id="tab-galleries" class="tab-panel">
+        <div class="crud-layout">
+          <div class="panel-card">
+            <h3 id="galleryFormTitle">Tambah Foto Galeri</h3>
+            <form id="galleryForm">
+              <input type="hidden" id="galleryId" />
+              <div class="form-group">
+                <label for="galleryTitle">Judul Dokumentasi</label>
+                <input type="text" id="galleryTitle" required placeholder="Kerja Bakti Jamaah" />
+              </div>
+              <div class="form-group">
+                <label for="galleryUrl">URL Gambar</label>
+                <input type="text" id="galleryUrl" required placeholder="https://..." />
+              </div>
+              <div class="form-group">
+                <label for="galleryCaption">Keterangan Singkat (Caption)</label>
+                <textarea id="galleryCaption" rows="3" placeholder="Deskripsi kegiatan pada foto..."></textarea>
+              </div>
+              <div class="btn-group">
+                <button type="submit" id="gallerySubmitBtn" class="btn btn-primary">Simpan Foto</button>
+                <button type="button" id="galleryCancelBtn" class="btn btn-secondary" style="display:none;">Batal</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3>Daftar Galeri Foto</h3>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Foto</th>
+                    <th>Judul & Keterangan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="galleriesTableBody">
+                  <tr><td colspan="3">Memuat data galeri...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    import { supabase } from '../../lib/supabase.js';
+
+    let currentProfile = null;
+    let articlesCache = [];
+    let agendasCache = [];
+    let galleriesCache = [];
+
+    const authLoader = document.getElementById('authLoader');
+    const dashboardContent = document.getElementById('dashboardContent');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg, isError = false) {
+      toastEl.textContent = msg;
+      toastEl.style.background = isError ? '#dc2626' : '#0f766e';
+      toastEl.style.display = 'block';
+      setTimeout(() => { toastEl.style.display = 'none'; }, 3500);
+    }
+
+    function slugify(text) {
+      return text
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/[^\w\-]+/g, '')
+        .replace(/\-\-+/g, '-');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    async function initDashboard() {
+      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError || !session) {
+        window.location.replace('/admin/login');
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from('profiles')
+        .select('id, email, full_name, role, is_active')
+        .eq('id', session.user.id)
+        .single();
+
+      if (profileError || !profile || !profile.is_active) {
+        await supabase.auth.signOut();
+        window.location.replace('/admin/login');
+        return;
+      }
+
+      currentProfile = profile;
+      document.getElementById('userEmail').textContent = profile.email || session.user.email;
+      document.getElementById('userName').textContent = profile.full_name || 'Pengelola';
+      document.getElementById('userRole').textContent = profile.role.replace('_', ' ');
+
+      if (profile.full_name) {
+        document.getElementById('articleAuthor').value = profile.full_name;
+      }
+
+      await refreshAllData();
+
+      authLoader.style.display = 'none';
+      dashboardContent.style.display = 'block';
+    }
+
+    async function refreshAllData() {
+      await Promise.all([
+        loadArticles(),
+        loadAgendas(),
+        loadGalleries(),
+        loadProfilesCount()
+      ]);
+    }
+
+    async function loadProfilesCount() {
+      const { count } = await supabase.from('profiles').select('*', { count: 'exact', head: true });
+      document.getElementById('countProfiles').textContent = count ?? 0;
+    }
+
+    // CRUD ARTIKEL
+    const articleForm = document.getElementById('articleForm');
+    const articleCancelBtn = document.getElementById('articleCancelBtn');
+
+    async function loadArticles() {
+      const { data, error } = await supabase
+        .from('articles')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      const tbody = document.getElementById('articlesTableBody');
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:red;">Gagal memuat: ${error.message}</td></tr>`;
+        return;
+      }
+
+      articlesCache = data || [];
+      document.getElementById('countArticles').textContent = articlesCache.length;
+
+      if (articlesCache.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4">Belum ada artikel dakwah.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = articlesCache.map((item) => `
+        <tr>
+          <td>
+            <strong>${item.title}</strong><br/>
+            <small style="color:#64748b;">Oleh: ${item.author_name || '-'} • /${item.slug}</small>
+          </td>
+          <td>
+            <span class="status-pill ${item.published ? 'status-pub' : 'status-draft'}">
+              ${item.published ? 'Terbit' : 'Draf'}
+            </span>
+          </td>
+          <td>${new Date(item.created_at).toLocaleDateString('id-ID')}</td>
+          <td>
+            <div class="action-btns">
+              <button class="btn-sm btn-edit" onclick="editArticle('${item.id}')">Edit</button>
+              <button class="btn-sm btn-del" onclick="deleteArticle('${item.id}', '${item.title.replace(/'/g, "\\'")}')">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function resetArticleForm() {
+      articleForm.reset();
+      document.getElementById('articleId').value = '';
+      document.getElementById('articleFormTitle').textContent = 'Tambah Artikel Baru';
+      document.getElementById('articleSubmitBtn').textContent = 'Simpan Artikel';
+      articleCancelBtn.style.display = 'none';
+      if (currentProfile?.full_name) {
+        document.getElementById('articleAuthor').value = currentProfile.full_name;
+      }
+    }
+
+    articleCancelBtn.addEventListener('click', resetArticleForm);
+
+    articleForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('articleId').value;
+      const title = document.getElementById('articleTitle').value.trim();
+      const rawSlug = document.getElementById('articleSlug').value.trim();
+      const slug = rawSlug ? slugify(rawSlug) : `${slugify(title)}-${Date.now().toString().slice(-4)}`;
+      const author_name = document.getElementById('articleAuthor').value.trim();
+      const content = document.getElementById('articleContent').value.trim();
+      const published = document.getElementById('articlePublished').checked;
+
+      const payload = { title, slug, author_name, content, published };
+
+      let error;
+      if (id) {
+        ({ error } = await supabase.from('articles').update(payload).eq('id', id));
+      } else {
+        ({ error } = await supabase.from('articles').insert([payload]));
+      }
+
+      if (error) {
+        showToast(`Gagal menyimpan artikel: ${error.message}`, true);
+        return;
+      }
+
+      showToast(id ? 'Artikel berhasil diperbarui!' : 'Artikel baru berhasil ditambahkan!');
+      resetArticleForm();
+      await loadArticles();
+    });
+
+    window.editArticle = (id) => {
+      const item = articlesCache.find((a) => a.id === id);
+      if (!item) return;
+      document.getElementById('articleId').value = item.id;
+      document.getElementById('articleTitle').value = item.title;
+      document.getElementById('articleSlug').value = item.slug;
+      document.getElementById('articleAuthor').value = item.author_name || '';
+      document.getElementById('articleContent').value = item.content;
+      document.getElementById('articlePublished').checked = item.published;
+
+      document.getElementById('articleFormTitle').textContent = 'Edit Artikel';
+      document.getElementById('articleSubmitBtn').textContent = 'Perbarui Artikel';
+      articleCancelBtn.style.display = 'inline-block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteArticle = async (id, title) => {
+      if (!confirm(`Yakin ingin menghapus artikel "${title}"?`)) return;
+      const { error } = await supabase.from('articles').delete().eq('id', id);
+      if (error) {
+        showToast(`Gagal menghapus artikel: ${error.message}`, true);
+        return;
+      }
+      showToast('Artikel berhasil dihapus.');
+      await loadArticles();
+    };
+
+    // CRUD AGENDA
+    const agendaForm = document.getElementById('agendaForm');
+    const agendaCancelBtn = document.getElementById('agendaCancelBtn');
+
+    async function loadAgendas() {
+      const { data, error } = await supabase
+        .from('agendas')
+        .select('*')
+        .order('event_date', { ascending: false });
+
+      const tbody = document.getElementById('agendasTableBody');
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="3" style="color:red;">Gagal memuat: ${error.message}</td></tr>`;
+        return;
+      }
+
+      agendasCache = data || [];
+      document.getElementById('countAgendas').textContent = agendasCache.length;
+
+      if (agendasCache.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3">Belum ada agenda masjid.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = agendasCache.map((item) => `
+        <tr>
+          <td>
+            <strong>${item.title}</strong><br/>
+            <small style="color:#64748b;">Lokasi: ${item.location || '-'}</small>
+          </td>
+          <td>${new Date(item.event_date).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })} WIB</td>
+          <td>
+            <div class="action-btns">
+              <button class="btn-sm btn-edit" onclick="editAgenda('${item.id}')">Edit</button>
+              <button class="btn-sm btn-del" onclick="deleteAgenda('${item.id}', '${item.title.replace(/'/g, "\\'")}')">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function resetAgendaForm() {
+      agendaForm.reset();
+      document.getElementById('agendaId').value = '';
+      document.getElementById('agendaLocation').value = 'Masjid Sabilurrohman';
+      document.getElementById('agendaFormTitle').textContent = 'Tambah Agenda Baru';
+      document.getElementById('agendaSubmitBtn').textContent = 'Simpan Agenda';
+      agendaCancelBtn.style.display = 'none';
+    }
+
+    agendaCancelBtn.addEventListener('click', resetAgendaForm);
+
+    agendaForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('agendaId').value;
+      const title = document.getElementById('agendaTitle').value.trim();
+      const rawDate = document.getElementById('agendaDate').value;
+      const event_date = new Date(rawDate).toISOString();
+      const location = document.getElementById('agendaLocation').value.trim();
+      const description = document.getElementById('agendaDesc').value.trim();
+
+      const payload = { title, event_date, location, description };
+
+      let error;
+      if (id) {
+        ({ error } = await supabase.from('agendas').update(payload).eq('id', id));
+      } else {
+        ({ error } = await supabase.from('agendas').insert([payload]));
+      }
+
+      if (error) {
+        showToast(`Gagal menyimpan agenda: ${error.message}`, true);
+        return;
+      }
+
+      showToast(id ? 'Agenda berhasil diperbarui!' : 'Agenda baru berhasil ditambahkan!');
+      resetAgendaForm();
+      await loadAgendas();
+    });
+
+    window.editAgenda = (id) => {
+      const item = agendasCache.find((a) => a.id === id);
+      if (!item) return;
+      document.getElementById('agendaId').value = item.id;
+      document.getElementById('agendaTitle').value = item.title;
+      const dt = new Date(item.event_date);
+      const localIso = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      document.getElementById('agendaDate').value = localIso;
+      document.getElementById('agendaLocation').value = item.location || '';
+      document.getElementById('agendaDesc').value = item.description || '';
+
+      document.getElementById('agendaFormTitle').textContent = 'Edit Agenda';
+      document.getElementById('agendaSubmitBtn').textContent = 'Perbarui Agenda';
+      agendaCancelBtn.style.display = 'inline-block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteAgenda = async (id, title) => {
+      if (!confirm(`Yakin ingin menghapus agenda "${title}"?`)) return;
+      const { error } = await supabase.from('agendas').delete().eq('id', id);
+      if (error) {
+        showToast(`Gagal menghapus agenda: ${error.message}`, true);
+        return;
+      }
+      showToast('Agenda berhasil dihapus.');
+      await loadAgendas();
+    };
+
+    // CRUD GALERI
+    const galleryForm = document.getElementById('galleryForm');
+    const galleryCancelBtn = document.getElementById('galleryCancelBtn');
+
+    async function loadGalleries() {
+      const { data, error } = await supabase
+        .from('galleries')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      const tbody = document.getElementById('galleriesTableBody');
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="3" style="color:red;">Gagal memuat: ${error.message}</td></tr>`;
+        return;
+      }
+
+      galleriesCache = data || [];
+      document.getElementById('countGalleries').textContent = galleriesCache.length;
+
+      if (galleriesCache.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3">Belum ada foto di galeri.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = galleriesCache.map((item) => `
+        <tr>
+          <td><img src="${item.image_url}" alt="${item.title}" class="thumb-img" onerror="this.src='https://placehold.co/80x60?text=Foto'" /></td>
+          <td>
+            <strong>${item.title}</strong><br/>
+            <small style="color:#64748b;">${item.caption || '-'}</small>
+          </td>
+          <td>
+            <div class="action-btns">
+              <button class="btn-sm btn-edit" onclick="editGallery('${item.id}')">Edit</button>
+              <button class="btn-sm btn-del" onclick="deleteGallery('${item.id}', '${item.title.replace(/'/g, "\\'")}')">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function resetGalleryForm() {
+      galleryForm.reset();
+      document.getElementById('galleryId').value = '';
+      document.getElementById('galleryFormTitle').textContent = 'Tambah Foto Galeri';
+      document.getElementById('gallerySubmitBtn').textContent = 'Simpan Foto';
+      galleryCancelBtn.style.display = 'none';
+    }
+
+    galleryCancelBtn.addEventListener('click', resetGalleryForm);
+
+    galleryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('galleryId').value;
+      const title = document.getElementById('galleryTitle').value.trim();
+      const image_url = document.getElementById('galleryUrl').value.trim();
+      const caption = document.getElementById('galleryCaption').value.trim();
+
+      const payload = { title, image_url, caption };
+
+      let error;
+      if (id) {
+        ({ error } = await supabase.from('galleries').update(payload).eq('id', id));
+      } else {
+        ({ error } = await supabase.from('galleries').insert([payload]));
+      }
+
+      if (error) {
+        showToast(`Gagal menyimpan galeri: ${error.message}`, true);
+        return;
+      }
+
+      showToast(id ? 'Data galeri berhasil diperbarui!' : 'Foto galeri berhasil ditambahkan!');
+      resetGalleryForm();
+      await loadGalleries();
+    });
+
+    window.editGallery = (id) => {
+      const item = galleriesCache.find((g) => g.id === id);
+      if (!item) return;
+      document.getElementById('galleryId').value = item.id;
+      document.getElementById('galleryTitle').value = item.title;
+      document.getElementById('galleryUrl').value = item.image_url;
+      document.getElementById('galleryCaption').value = item.caption || '';
+
+      document.getElementById('galleryFormTitle').textContent = 'Edit Foto Galeri';
+      document.getElementById('gallerySubmitBtn').textContent = 'Perbarui Foto';
+      galleryCancelBtn.style.display = 'inline-block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteGallery = async (id, title) => {
+      if (!confirm(`Yakin ingin menghapus foto "${title}" dari galeri?`)) return;
+      const { error } = await supabase.from('galleries').delete().eq('id', id);
+      if (error) {
+        showToast(`Gagal menghapus galeri: ${error.message}`, true);
+        return;
+      }
+      showToast('Foto berhasil dihapus dari galeri.');
+      await loadGalleries();
+    };
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      window.location.replace('/admin/login');
+    });
+
+    initDashboard();
+  </script>
+</body>
+</html>

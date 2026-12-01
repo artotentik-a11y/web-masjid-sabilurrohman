@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const programs = [
+ ['Operasional dan pemeliharaan masjid','Mendukung kenyamanan fasilitas dan keberlangsungan pelayanan ibadah.'],
+ ['Pendidikan Al-Qur’an','Mendukung kegiatan pembinaan dan pendidikan Al-Qur’an.'],
+ ['Dakwah dan kegiatan jamaah','Mendukung pengajian, pembinaan, dan program keumatan.'],
+ ['Sosial dan kemanusiaan','Mendukung bantuan sosial dan kepedulian kepada masyarakat.']
+];
+---
+<BaseLayout title="Infaq & Donasi" description="Informasi program infaq dan donasi Masjid Sabilurrohman.">
+<section class="page-hero"><div class="container"><span class="eyebrow">Ambil bagian dalam kebaikan</span><h1>Rawat rumah ibadah,<br/><em>kuatkan manfaatnya.</em></h1><p>Partisipasi jamaah membantu keberlangsungan ibadah, pendidikan, dakwah, dan pelayanan sosial Masjid Sabilurrohman.</p></div></section>
+<section class="content-section"><div class="container"><div class="donation-intro"><div><span class="eyebrow">Program dukungan</span><h2>Infaq untuk kebermanfaatan bersama.</h2><p>Profil masjid menggambarkan kegiatan pendidikan, dakwah, pelayanan jamaah, dan sosial kemanusiaan. Dukungan infaq dapat menjadi bagian dari ikhtiar menjaga keberlangsungan program-program tersebut.</p></div><div class="donation-illustration"> <span>INFAQ</span><strong>Jariyah<br/>Kebaikan</strong><small>Masjid Sabilurrohman</small></div></div><div class="program-grid">{programs.map(([title,desc])=><article class="program-card"><span class="program-mark">✳</span><h3>{title}</h3><p>{desc}</p></article>)}</div><div class="notice">Kanal pembayaran, QRIS, nomor rekening, dan kontak konfirmasi belum ditampilkan. Informasi tersebut harus diverifikasi dan disahkan pengurus sebelum website menerima atau mengarahkan pembayaran.</div></div></section>
+</BaseLayout>

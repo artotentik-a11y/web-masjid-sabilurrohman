@@ -1,0 +1,237 @@
+---
+// src/pages/admin/login.astro
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Admin — Masjid Sabilurrohman</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .card {
+      background: var(--card);
+      width: 100%;
+      max-width: 400px;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    }
+    .header { text-align: center; margin-bottom: 1.75rem; }
+    .header h1 { font-size: 1.4rem; color: var(--primary); margin-bottom: 0.35rem; }
+    .header p { font-size: 0.875rem; color: var(--muted); }
+    .form-group { margin-bottom: 1.15rem; }
+    label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.4rem; }
+    input {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus { border-color: var(--primary); }
+    .btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .forgot-link {
+      display: block;
+      text-align: right;
+      font-size: 0.825rem;
+      color: var(--primary);
+      margin-top: -0.5rem;
+      margin-bottom: 1.25rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+    }
+    .forgot-link:hover { text-decoration: underline; }
+    .alert {
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: none;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .alert.error { display: block; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .alert.success { display: block; background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .back-home:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1>Masjid Sabilurrohman</h1>
+      <p>Panel Masuk Pengelola & Administrator</p>
+    </div>
+
+    <div id="alertBox" class="alert"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email Pengelola</label>
+        <input type="email" id="email" required placeholder="admin@masjidsabilurrohman.id" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="password">Kata Sandi</label>
+        <input type="password" id="password" required placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <button type="button" id="forgotBtn" class="forgot-link">Lupa kata sandi?</button>
+      <button type="submit" id="submitBtn" class="btn">Masuk ke Dashboard</button>
+    </form>
+
+    <a href="/" class="back-home">← Kembali ke Beranda Website</a>
+  </div>
+
+  <script>
+    import { supabase } from '../../lib/supabase.js';
+
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const submitBtn = document.getElementById('submitBtn');
+    const forgotBtn = document.getElementById('forgotBtn');
+    const alertBox = document.getElementById('alertBox');
+
+    function showAlert(message, type = 'error') {
+      alertBox.textContent = message;
+      alertBox.className = `alert ${type}`;
+    }
+
+    async function checkExistingSession() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('is_active')
+          .eq('id', session.user.id)
+          .maybeSingle();
+
+        if (profile && profile.is_active) {
+          window.location.href = '/admin/dashboard';
+        }
+      }
+    }
+    checkExistingSession();
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alertBox.className = 'alert';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Memeriksa kredensial...';
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+
+      if (error) {
+        showAlert(`Login gagal: ${error.message}`, 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Masuk ke Dashboard';
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from('profiles')
+        .select('id, role, is_active')
+        .eq('id', data.user.id)
+        .maybeSingle();
+
+      if (profileError) {
+        await supabase.auth.signOut();
+        showAlert(`Error database (${import.meta.env.PUBLIC_SUPABASE_URL}): ${profileError.message}`, 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Masuk ke Dashboard';
+        return;
+      }
+
+      if (!profile) {
+        await supabase.auth.signOut();
+        showAlert(`Akun (UID: ${data.user.id}) tidak ditemukan di tabel profiles pada ${import.meta.env.PUBLIC_SUPABASE_URL}.`, 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Masuk ke Dashboard';
+        return;
+      }
+
+      if (!profile.is_active) {
+        await supabase.auth.signOut();
+        showAlert('Akses ditolak: Status akun pengelola Anda sedang dinonaktifkan.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Masuk ke Dashboard';
+        return;
+      }
+
+      window.location.href = '/admin/dashboard';
+    });
+
+    forgotBtn.addEventListener('click', async () => {
+      const email = emailInput.value.trim();
+      if (!email) {
+        showAlert('Masukkan alamat email pengelola Anda terlebih dahulu.', 'error');
+        emailInput.focus();
+        return;
+      }
+
+      forgotBtn.disabled = true;
+      const redirectUrl = `${window.location.origin}/admin/reset-password`;
+
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: redirectUrl,
+      });
+
+      forgotBtn.disabled = false;
+
+      if (error) {
+        showAlert(`Gagal mengirim email pemulihan: ${error.message}`, 'error');
+      } else {
+        showAlert('Tautan pemulihan kata sandi telah dikirim ke email Anda.', 'success');
+      }
+    });
+  </script>
+</body>
+</html>

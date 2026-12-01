@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const units = [
+ {n:'01',title:'Majelis Taklim Masjid Sabilurrohman',tag:'Pembinaan jamaah',image:'/images/prayer-hall.webp',text:'Wadah kegiatan keagamaan yang beranggotakan ibu-ibu jamaah. Majelis Taklim berperan dalam pembinaan keislaman, peningkatan ilmu agama, dan mempererat ukhuwah di kalangan jamaah perempuan. Kegiatannya mencakup kajian, pembelajaran agama, pengelolaan konsumsi acara masjid, dan partisipasi dalam kegiatan sosial.'},
+ {n:'02',title:'IRMASA',tag:'Generasi muda',image:'/images/irmasa.webp',text:'Ikatan Remaja Masjid Sabilurrohman Kauman merupakan organisasi remaja dan pemuda di lingkungan Kauman. IRMASA menjadi motor kegiatan kepemudaan, dakwah kreatif, dan pembinaan generasi muda Islami. Profil masjid mencatat kolaborasi dengan Pemuda Muhammadiyah, Nasyiatul Aisyiyah, dan Ikatan Pelajar Muhammadiyah Kauman.'},
+ {n:'03',title:'Ma’had Tahfizhul Qur’an Sabilurrohman',tag:'Pendidikan Al-Qur’an',image:'/images/library.webp',text:'Unit pendidikan pesantren di bawah naungan Masjid Sabilurrohman Kauman Wiradesa Pekalongan. Fokusnya adalah pengkaderan guru tahsin-tahfizh Al-Qur’an, imam masjid, dan dai yang memasyarakat. Dalam dokumen profil, MTQ disebut diasuh oleh KH. Nadhim, BA.'},
+ {n:'04',title:'Sabilurrohman Peduli',tag:'Sosial kemanusiaan',image:'/images/community-service.webp',text:'Unsur pembantu takmir yang berfokus pada misi sosial dan kemanusiaan. Kegiatannya meliputi penyaluran bantuan kepada masyarakat yang membutuhkan, pembagian sembako, santunan, serta respons terhadap bencana.'}
+];
+---
+<BaseLayout title="Unit & Lembaga" description="Unit dan unsur pembantu takmir Masjid Sabilurrohman Kauman Wiradesa.">
+<section class="page-hero"><div class="container"><span class="eyebrow">Bergerak dalam kebersamaan</span><h1>Empat ruang pengabdian,<br/><em>satu rumah kebaikan.</em></h1><p>Unit dan unsur pembantu takmir yang menghidupkan pembinaan jamaah, generasi muda, pendidikan Al-Qur’an, dan kepedulian sosial.</p></div></section>
+<section class="content-section"><div class="container unit-detail-list">{units.map(u=><article class="unit-detail"><img src={u.image} alt={u.title} loading="lazy"/><div><span class="unit-tag">{u.tag}</span><h2>{u.title}</h2><p>{u.text}</p></div><span class="unit-count">{u.n}</span></article>)}</div></section>
+</BaseLayout>

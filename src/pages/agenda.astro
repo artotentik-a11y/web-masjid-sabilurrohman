@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const weekly = [
+ ['Ahad malam Senin · ba’da Maghrib','Pengajian Kitab Bulughul Maram','Diasuh oleh KH. Nadhim, BA. Profil menyebut pengajian ini berlangsung sejak 2015.'],
+ ['Malam Rabu','Pengajian Kitab Himpunan Putusan Tarjih Muhammadiyah','Pengajian rutin kajian tarjih Muhammadiyah.'],
+ ['Tanggal 24 setiap bulan','Pengajian PATLIKURAN','Pengajian tematik bulanan.'],
+ ['Senin sore · ba’da Ashar','Pengajian ibu-ibu jamaah','Kegiatan yang tergabung dalam Majelis Taklim Sabilurrohman.'],
+ ['Sabtu malam Ahad','Pengajian mingguan IPM Kauman','Kegiatan pengajian mingguan Ikatan Pelajar Muhammadiyah Kauman.']
+];
+const programs = [
+ ['Kampoeng Ramadhan','Rangkaian ibadah, kajian, dan kegiatan sosial Ramadhan, termasuk tarawih, kultum, tadarus, i’tikaf, buka bersama, berbagi takjil, dan penyaluran zakat fitrah.'],
+ ['Syiar Qurban','Program penyemarak Idul Adha yang menurut profil telah diselenggarakan secara konsisten sejak 2014.'],
+ ['Tabligh Akbar','Kegiatan dakwah yang menghadirkan tokoh dan ulama serta pimpinan Muhammadiyah.'],
+ ['Pra Kampoeng Ramadhan','Kegiatan menyambut Ramadhan melalui Festival Anak Sholih Sholihah dan jalan sehat jamaah.'],
+ ['Takbir Keliling Kreatif','Kegiatan IRMASA untuk menghidupkan suasana Idul Adha dengan partisipasi dan kreativitas generasi muda.']
+];
+---
+<BaseLayout title="Agenda Kegiatan" description="Informasi kegiatan rutin dan program Masjid Sabilurrohman.">
+<section class="page-hero"><div class="container"><span class="eyebrow">Catat dan ikuti</span><h1>Masjid hidup dalam<br/><em>ibadah dan kebersamaan.</em></h1><p>Rangkuman kegiatan yang tercantum dalam dokumen profil Masjid Sabilurrohman. Jadwal aktual dapat berubah dan perlu dikonfirmasi kepada pengurus.</p></div></section>
+<section class="section"><div class="container"><div class="section-head"><div><span class="eyebrow">Kegiatan rutin</span><h2>Pengajian dan pembinaan</h2></div></div><div class="schedule-list">{weekly.map(([time,title,desc])=><article class="schedule-item"><span class="schedule-time">{time}</span><div><h3>{title}</h3><p>{desc}</p></div></article>)}</div><div class="notice">Informasi jadwal di atas disalin dari dokumen profil masjid dan belum dianggap sebagai kalender kegiatan terkini. Mohon konfirmasi pengurus sebelum jamaah datang.</div></div></section>
+<section class="section section-warm"><div class="container"><div class="section-head"><div><span class="eyebrow">Program tahunan dan khusus</span><h2>Agenda yang menggerakkan jamaah</h2></div></div><div class="program-grid">{programs.map(([title,desc])=><article class="program-card"><span class="program-mark">✳</span><h3>{title}</h3><p>{desc}</p></article>)}</div></div></section>
+</BaseLayout>

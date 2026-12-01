@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const photos = [
+ ['/images/mosque-hero.webp','Masjid Sabilurrohman','Dokumentasi bangunan masjid'],
+ ['/images/prayer-hall.webp','Ruang salat','Fasilitas ibadah jamaah'],
+ ['/images/library.webp','Perpustakaan','Ruang literasi masjid'],
+ ['/images/ablution.webp','Tempat wudhu','Fasilitas jamaah'],
+ ['/images/garden.webp','Taman masjid','Area hijau masjid'],
+ ['/images/parking.webp','Area parkir','Area pelayanan jamaah'],
+ ['/images/irmasa.webp','IRMASA','Kegiatan generasi muda'],
+ ['/images/community-service.webp','Kegiatan sosial','Pelayanan masyarakat'],
+ ['/images/digital-info.webp','Informasi digital','Media informasi masjid']
+];
+---
+<BaseLayout title="Galeri" description="Dokumentasi foto fasilitas dan kegiatan Masjid Sabilurrohman.">
+<section class="page-hero"><div class="container"><span class="eyebrow">Jejak kebersamaan</span><h1>Ruang, kegiatan,<br/><em>dan cerita kebaikan.</em></h1><p>Foto-foto yang ditampilkan pada versi awal ini diambil dari materi profil Masjid Sabilurrohman yang diberikan pengurus.</p></div></section>
+<section class="content-section"><div class="container gallery-grid">{photos.map(([src,title,desc])=><figure class="gallery-card"><img src={src} alt={title} loading="lazy"/><figcaption><strong>{title}</strong><span>{desc}</span></figcaption></figure>)}</div></section>
+</BaseLayout>
