@@ -2,6 +2,95 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Dakwah & Artikel" description="Kegiatan dakwah dan pengajian Masjid Sabilurrohman Kauman Wiradesa.">
-<section class="page-hero"><div class="container"><span class="eyebrow">Ilmu yang menghidupkan</span><h1>Dakwah yang membina,<br/><em>ilmu yang mencerahkan.</em></h1><p>Ruang informasi pengajian, materi keislaman, dan publikasi dakwah Masjid Sabilurrohman.</p></div></section>
-<section class="content-section"><div class="container editorial-grid"><article class="editorial-feature"><img src="/images/prayer-hall.webp" alt="Ruang utama Masjid Sabilurrohman"/><div><span class="unit-tag">Pengajian rutin</span><h2>Belajar agama, menguatkan kehidupan berjamaah.</h2><p>Profil masjid mencatat pengajian Kitab Bulughul Maram, Himpunan Putusan Tarjih Muhammadiyah, PATLIKURAN, pengajian ibu-ibu Majelis Taklim, dan pengajian mingguan IPM Kauman.</p><a class="text-link" href="/agenda">Lihat daftar kegiatan →</a></div></article><aside class="editorial-aside"><span class="eyebrow">Ruang publikasi</span><h2>Artikel dan materi dakwah</h2><p>Artikel, rekaman kajian, materi khutbah, dan dokumentasi dakwah akan dipublikasikan setelah konten disiapkan serta disetujui pengelola.</p><div class="notice">Belum ada artikel yang dipublikasikan pada versi ini. Modul pengelolaan artikel akan dihubungkan dengan dashboard admin pada tahap backend.</div></aside></div></section>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Ilmu yang menghidupkan</span>
+      <h1>Dakwah yang membina,<br/><em>ilmu yang mencerahkan.</em></h1>
+      <p>Ruang informasi pengajian, materi keislaman, dan publikasi dakwah Masjid Sabilurrohman.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container editorial-grid">
+      <article class="editorial-feature">
+        <img src="/images/prayer-hall.webp" alt="Ruang utama Masjid Sabilurrohman"/>
+        <div>
+          <span class="unit-tag">Pengajian rutin</span>
+          <h2>Belajar agama, menguatkan kehidupan berjamaah.</h2>
+          <p>Profil masjid mencatat pengajian Kitab Bulughul Maram, Himpunan Putusan Tarjih Muhammadiyah, PATLIKURAN, pengajian ibu-ibu Majelis Taklim, dan pengajian mingguan IPM Kauman.</p>
+          <a class="text-link" href="/agenda">Lihat daftar kegiatan →</a>
+        </div>
+      </article>
+
+      <aside class="editorial-aside">
+        <span class="eyebrow">Ruang publikasi</span>
+        <h2>Artikel dan materi dakwah</h2>
+        <div id="articlesContainer" style="display:flex; flex-direction:column; gap:1rem; margin-top:1rem;">
+          <div class="notice">Memuat artikel dakwah dari database...</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Modal Baca Artikel Lengkap -->
+  <div id="articleModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.7); z-index:99; align-items:center; justify-content:center; padding:1rem;">
+    <div style="background:#fff; max-width:720px; width:100%; max-height:85vh; overflow-y:auto; border-radius:12px; padding:2rem; position:relative; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);">
+      <button id="closeArticleModal" style="float:right; background:#fee2e2; color:#dc2626; border:none; padding:0.4rem 0.85rem; border-radius:6px; font-weight:700; cursor:pointer;">Tutup ✕</button>
+      <span class="unit-tag" id="modalAuthor">Pemateri</span>
+      <h2 id="modalTitle" style="margin:0.75rem 0 1rem; font-size:1.5rem;"></h2>
+      <div id="modalBody" style="white-space:pre-line; line-height:1.75; color:#334155;"></div>
+    </div>
+  </div>
+
+  <script>
+    import { supabase } from '../lib/supabase.js';
+
+    let loadedArticles = [];
+    const modal = document.getElementById('articleModal');
+
+    window.readArticle = (id) => {
+      const item = loadedArticles.find((a) => a.id === id);
+      if (!item) return;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalAuthor').textContent = `${item.author_name || 'Takmir Masjid'} · ${new Date(item.created_at).toLocaleDateString('id-ID', { dateStyle: 'long' })}`;
+      document.getElementById('modalBody').textContent = item.content;
+      modal.style.display = 'flex';
+    };
+
+    document.getElementById('closeArticleModal').addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    async function fetchArticles() {
+      const container = document.getElementById('articlesContainer');
+      const { data, error } = await supabase
+        .from('articles')
+        .select('*')
+        .eq('published', true)
+        .order('created_at', { ascending: false });
+
+      if (error || !data || data.length === 0) {
+        container.innerHTML = `<div class="notice">Belum ada artikel yang dipublikasikan. Silakan tambahkan melalui Dashboard Admin.</div>`;
+        return;
+      }
+
+      loadedArticles = data;
+      container.innerHTML = data.map((item) => `
+        <div style="padding:1rem; border:1px solid var(--border); border-radius:8px; background:#fff;">
+          <small style="opacity:0.7; display:block; margin-bottom:0.25rem;">
+            ${new Date(item.created_at).toLocaleDateString('id-ID', { dateStyle: 'medium' })} · ${item.author_name || 'Takmir'}
+          </small>
+          <h3 style="font-size:1.05rem; margin-bottom:0.4rem;">${item.title}</h3>
+          <p style="font-size:0.9rem; opacity:0.85; margin-bottom:0.65rem;">
+            ${item.content.substring(0, 110)}${item.content.length > 110 ? '...' : ''}
+          </p>
+          <button onclick="readArticle('${item.id}')" style="background:none; border:none; padding:0; color:var(--primary); font-weight:700; cursor:pointer; font-size:0.9rem;">
+            Baca selengkapnya →
+          </button>
+        </div>
+      `).join('');
+    }
+
+    fetchArticles();
+  </script>
 </BaseLayout>
