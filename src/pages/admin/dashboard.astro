@@ -242,8 +242,15 @@
     }
     .btn-edit { background: var(--warning-bg); color: var(--warning); }
     .btn-del { background: var(--danger-bg); color: var(--danger); }
-    .thumb-img { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
-
+    .thumb-img {
+  width: 64px !important;
+  height: 48px !important;
+  max-width: 64px !important;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  display: block;
+}
     #toast {
       position: fixed;
       bottom: 1.5rem;
