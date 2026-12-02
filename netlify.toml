@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/dakwah"
+  query = { artikel = ":artikel" }
+  to = "/.netlify/functions/dakwah-share"
+  status = 200
