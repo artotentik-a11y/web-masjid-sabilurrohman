@@ -576,11 +576,7 @@
     });
 
     async function initDashboard() {
-      const t0 = performance.now();
-      const logStep = (label) => console.log([Dashboard Timing] :  ms);
-      logStep('mulai initDashboard');
       const { data: { session }, error: sessionError } = await supabase.auth.getSession();
-      logStep('selesai getSession');
       if (sessionError || !session) {
         window.location.replace('/admin/login');
         return;
@@ -591,7 +587,6 @@
         .select('id, email, full_name, role, is_active')
         .eq('id', session.user.id)
         .single();
-      logStep('selesai query profiles');
 
       if (profileError || !profile || !profile.is_active) {
         await supabase.auth.signOut();
@@ -608,17 +603,11 @@
         document.getElementById('articleAuthor').value = profile.full_name;
       }
 
-      logStep('tampilkan dashboardContent');
       authLoader.style.display = 'none';
       dashboardContent.style.display = 'block';
 
       refreshAllData();
-
-      logStep('tampilkan dashboardContent');
-      authLoader.style.display = 'none';
-      dashboardContent.style.display = 'block';
     }
-
     async function refreshAllData() {
       await Promise.all([
         loadArticles(),
