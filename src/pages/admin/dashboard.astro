@@ -1111,15 +1111,113 @@
     }
 
     function resetYtForm() {
-      ytVideoForm?.reset();
-      document.getElementById('ytVideoIdRow').value = '';
-      document.getElementById('ytSortOrder').value = '1';
-      document.getElementById('ytFormTitle').textContent = 'Tambah Video YouTube';
-      document.getElementById('ytSubmitBtn').textContent = 'Simpan Video';
+      if (ytVideoForm) ytVideoForm.reset();
+      const idEl = document.getElementById('ytVideoIdRow');
+      const ordEl = document.getElementById('ytSortOrder');
+      const titleEl = document.getElementById('ytFormTitle');
+      const btnEl = document.getElementById('ytSubmitBtn');
+      if (idEl) idEl.value = '';
+      if (ordEl) ordEl.value = '1';
+      if (titleEl) titleEl.textContent = 'Tambah Video YouTube';
+      if (btnEl) btnEl.textContent = 'Simpan Video';
       if (ytCancelBtn) ytCancelBtn.style.display = 'none';
     }
 
-    ytCancelBtn?.addEventListener('click', resetYtForm);
+    if (ytCancelBtn) {
+      ytCancelBtn.addEventListener('click', resetYtForm);
+    }
+
+    function renderYtAdminItems(listEl, items) {
+      listEl.replaceChildren();
+
+      items.forEach((vid) => {
+        const row = document.createElement('div');
+        row.style.border = '1px solid #e2e8f0';
+        row.style.borderRadius = '8px';
+        row.style.padding = '0.75rem';
+        row.style.background = '#fff';
+        row.style.display = 'flex';
+        row.style.justifyContent = 'space-between';
+        row.style.gap = '0.75rem';
+        row.style.alignItems = 'flex-start';
+
+        const infoBox = document.createElement('div');
+        infoBox.style.minWidth = '0';
+
+        const badge = document.createElement('span');
+        badge.style.display = 'inline-block';
+        badge.style.fontSize = '0.72rem';
+        badge.style.fontWeight = '700';
+        badge.style.background = '#e0f2fe';
+        badge.style.color = '#0369a1';
+        badge.style.padding = '0.15rem 0.45rem';
+        badge.style.borderRadius = '4px';
+        badge.style.marginBottom = '0.25rem';
+        badge.textContent = 'Urutan #' + (vid.sort_order ?? 1) + ' · ID: ' + (vid.youtube_id || '');
+
+        const strongTitle = document.createElement('strong');
+        strongTitle.style.display = 'block';
+        strongTitle.style.fontSize = '0.95rem';
+        strongTitle.style.color = '#0f172a';
+        strongTitle.textContent = vid.title || '';
+
+        const smallCap = document.createElement('small');
+        smallCap.style.color = '#64748b';
+        smallCap.style.display = 'block';
+        smallCap.style.marginTop = '0.2rem';
+        smallCap.textContent = vid.caption || '-';
+
+        infoBox.appendChild(badge);
+        infoBox.appendChild(strongTitle);
+        infoBox.appendChild(smallCap);
+
+        const actionBox = document.createElement('div');
+        actionBox.style.display = 'flex';
+        actionBox.style.gap = '0.4rem';
+        actionBox.style.flexShrink = '0';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.style.background = '#eff6ff';
+        editBtn.style.color = '#1d4ed8';
+        editBtn.style.border = '1px solid #bfdbfe';
+        editBtn.style.padding = '0.3rem 0.6rem';
+        editBtn.style.borderRadius = '6px';
+        editBtn.style.fontSize = '0.8rem';
+        editBtn.style.fontWeight = '600';
+        editBtn.style.cursor = 'pointer';
+        editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', () => window.editYtVideo(vid.id));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.style.background = '#fef2f2';
+        delBtn.style.color = '#dc2626';
+        delBtn.style.border = '1px solid #fecaca';
+        delBtn.style.padding = '0.3rem 0.6rem';
+        delBtn.style.borderRadius = '6px';
+        delBtn.style.fontSize = '0.8rem';
+        delBtn.style.fontWeight = '600';
+        delBtn.style.cursor = 'pointer';
+        delBtn.textContent = 'Hapus';
+        delBtn.addEventListener('click', () => window.deleteYtVideo(vid.id));
+
+        actionBox.appendChild(editBtn);
+        actionBox.appendChild(delBtn);
+
+        row.appendChild(infoBox);
+        row.appendChild(actionBox);
+        listEl.appendChild(row);
+      });
+    }
+
+    function showYtNotice(listEl, message) {
+      listEl.replaceChildren();
+      const box = document.createElement('div');
+      box.className = 'notice';
+      box.textContent = message;
+      listEl.appendChild(box);
+    }
 
     async function loadYoutubeVideosAdmin() {
       const listEl = document.getElementById('ytVideosList');
@@ -1132,31 +1230,17 @@
         .order('created_at', { ascending: false });
 
       if (error) {
-        listEl.innerHTML = <div class="notice">Pastikan tabel <strong>youtube_videos</strong> sudah dibuat di Supabase. ()</div>;
+        showYtNotice(listEl, 'Pastikan tabel youtube_videos sudah dibuat di Supabase. (' + error.message + ')');
         return;
       }
 
       ytVideosCache = data || [];
       if (ytVideosCache.length === 0) {
-        listEl.innerHTML = <div class="notice">Belum ada video YouTube tersimpan. Tambahkan lewat form di samping.</div>;
+        showYtNotice(listEl, 'Belum ada video YouTube tersimpan. Tambahkan lewat form di samping.');
         return;
       }
 
-      listEl.innerHTML = ytVideosCache.map((vid) => 
-        <div style="border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem; background:#fff; display:flex; justify-content:space-between; gap:0.75rem; align-items:flex-start;">
-          <div style="min-width:0;">
-            <span style="display:inline-block; font-size:0.72rem; font-weight:700; background:#e0f2fe; color:#0369a1; padding:0.15rem 0.45rem; border-radius:4px; margin-bottom:0.25rem;">
-              Urutan # + (vid.sort_order ?? 1) +  · ID:  + vid.youtube_id + 
-            </span>
-            <strong style="display:block; font-size:0.95rem; color:#0f172a;"> + vid.title + </strong>
-            <small style="color:#64748b; display:block; margin-top:0.2rem;"> + (vid.caption || '-') + </small>
-          </div>
-          <div style="display:flex; gap:0.4rem; flex-shrink:0;">
-            <button type="button" onclick="editYtVideo(' + vid.id + ')" style="background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:0.3rem 0.6rem; border-radius:6px; font-size:0.8rem; font-weight:600; cursor:pointer;">Edit</button>
-            <button type="button" onclick="deleteYtVideo(' + vid.id + ')" style="background:#fef2f2; color:#dc2626; border:1px solid #fecaca; padding:0.3rem 0.6rem; border-radius:6px; font-size:0.8rem; font-weight:600; cursor:pointer;">Hapus</button>
-          </div>
-        </div>
-      ).join('');
+      renderYtAdminItems(listEl, ytVideosCache);
     }
 
     window.editYtVideo = (id) => {
@@ -1184,41 +1268,43 @@
       loadYoutubeVideosAdmin();
     };
 
-    ytVideoForm?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const rowId = document.getElementById('ytVideoIdRow').value;
-      const title = document.getElementById('ytTitle').value.trim();
-      const rawUrlOrId = document.getElementById('ytUrlOrId').value.trim();
-      const youtubeId = parseYoutubeIdInput(rawUrlOrId);
-      const sortOrder = Number(document.getElementById('ytSortOrder').value) || 1;
-      const caption = document.getElementById('ytCaption').value.trim();
+    if (ytVideoForm) {
+      ytVideoForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const rowId = document.getElementById('ytVideoIdRow').value;
+        const title = document.getElementById('ytTitle').value.trim();
+        const rawUrlOrId = document.getElementById('ytUrlOrId').value.trim();
+        const youtubeId = parseYoutubeIdInput(rawUrlOrId);
+        const sortOrder = Number(document.getElementById('ytSortOrder').value) || 1;
+        const caption = document.getElementById('ytCaption').value.trim();
 
-      if (!title || !youtubeId) {
-        showToast('Judul dan Link/ID YouTube wajib diisi.', true);
-        return;
-      }
+        if (!title || !youtubeId) {
+          showToast('Judul dan Link/ID YouTube wajib diisi.', true);
+          return;
+        }
 
-      const payload = {
-        title,
-        youtube_id: youtubeId,
-        sort_order: sortOrder,
-        caption,
-        is_active: true
-      };
+        const payload = {
+          title,
+          youtube_id: youtubeId,
+          sort_order: sortOrder,
+          caption,
+          is_active: true
+        };
 
-      const { error } = rowId
-        ? await supabase.from('youtube_videos').update(payload).eq('id', rowId)
-        : await supabase.from('youtube_videos').insert([payload]);
+        const { error } = rowId
+          ? await supabase.from('youtube_videos').update(payload).eq('id', rowId)
+          : await supabase.from('youtube_videos').insert([payload]);
 
-      if (error) {
-        showToast('Gagal menyimpan video: ' + error.message, true);
-        return;
-      }
+        if (error) {
+          showToast('Gagal menyimpan video: ' + error.message, true);
+          return;
+        }
 
-      showToast(rowId ? 'Video YouTube diperbarui.' : 'Video YouTube ditambahkan.');
-      resetYtForm();
-      loadYoutubeVideosAdmin();
-    });
+        showToast(rowId ? 'Video YouTube diperbarui.' : 'Video YouTube ditambahkan.');
+        resetYtForm();
+        loadYoutubeVideosAdmin();
+      });
+    }
 
     loadYoutubeVideosAdmin();
 </script>
