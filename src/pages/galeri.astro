@@ -1,112 +1,625 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Galeri Dokumentasi" description="Dokumentasi kegiatan dan lingkungan Masjid Sabilurrohman Kauman Wiradesa.">
+<BaseLayout title="Galeri Dokumentasi & Arsip" description="Album dokumentasi foto dan arsip video kegiatan Masjid Sabilurrohman Kauman Wiradesa.">
+  <style>
+    .gal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.9rem 1.1rem;
+      background: #ffffff;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 12px;
+      margin-bottom: 1.75rem;
+    }
+    .gal-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .gal-pill {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .gal-pill:hover {
+      border-color: var(--primary, #0f766e);
+      color: var(--primary, #0f766e);
+    }
+    .gal-pill.active {
+      background: var(--primary, #0f766e);
+      border-color: var(--primary, #0f766e);
+      color: #ffffff;
+    }
+    .gal-album-block {
+      margin-bottom: 2.75rem;
+    }
+    .gal-album-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 2px solid var(--primary, #0f766e);
+    }
+    .gal-album-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .gal-album-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+    }
+    .gal-album-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #f0fdfa;
+      color: var(--primary, #0f766e);
+      border: 1px solid #99f6e4;
+    }
+    .gal-album-desc {
+      font-size: 0.86rem;
+      color: #64748b;
+      margin: 0;
+    }
+    .gal-media-card {
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .gal-media-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.28);
+    }
+    .gal-media-thumb-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .gal-media-type-badge {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      z-index: 2;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+    }
+    .gal-media-type-badge.video {
+      background: rgba(185, 28, 28, 0.9);
+    }
+    .gal-video-play-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .gal-video-play-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+    .gal-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.86);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .gal-lightbox-box {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.25rem;
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45);
+    }
+    .gal-lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .gal-lightbox-media img,
+    .gal-lightbox-media video {
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #0f172a;
+      display: block;
+    }
+    .gal-lightbox-iframe-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .gal-lightbox-iframe-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+  </style>
+
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">Arsip & Dokumentasi</span>
-      <h1>Ruang, kegiatan,<br/><em>dan cerita kebaikan.</em></h1>
-      <p>Dokumentasi lingkungan masjid, kegiatan ibadah, pengajian, serta aktivitas pemberdayaan jamaah Masjid Sabilurrohman.</p>
+      <span class="eyebrow">Arsip &amp; Dokumentasi</span>
+      <h1>Ruang, kegiatan,<br/><em>dan jejak sejarah masjid.</em></h1>
+      <p>Koleksi album foto dan arsip video kegiatan ibadah, pembangunan, pengajian, serta lingkungan Masjid Sabilurrohman Kauman Wiradesa.</p>
     </div>
   </section>
 
   <section class="content-section">
     <div class="container">
-      <!-- Galeri Dinamis dari Supabase -->
-      <div id="dynamicGallerySection" style="margin-bottom: 3rem;">
-        <div class="section-head" style="margin-bottom: 1.5rem;">
-          <div>
-            <span class="eyebrow">Terbaru dari Pengurus</span>
-            <h2>Dokumentasi Kegiatan Masjid</h2>
-          </div>
+      <!-- Filter Album & Jenis Arsip -->
+      <div class="gal-toolbar" aria-label="Filter Album Galeri">
+        <div id="albumFilterPills" class="gal-filter-pills">
+          <button type="button" class="gal-pill active" data-album-filter="ALL">Semua Album</button>
+          <button type="button" class="gal-pill" data-album-filter="VIDEO_ONLY">Arsip Video</button>
         </div>
-        <div id="galleryGridContainer" class="gallery-grid">
-          <div class="notice">Memuat dokumentasi terbaru...</div>
-        </div>
+        <span id="galTotalCounter" style="font-size:0.82rem; color:#64748b; font-weight:600;">Memuat arsip...</span>
       </div>
 
-      <!-- Galeri Profil Bawaan Masjid -->
-      <div class="section-head" style="margin-bottom: 1.5rem;">
-        <div>
-          <span class="eyebrow">Profil & Fasilitas</span>
-          <h2>Lingkungan Masjid Sabilurrohman</h2>
-        </div>
-      </div>
-      <div class="gallery-grid">
-        <figure class="gallery-card">
-          <img src="/images/mosque-hero.webp" alt="Masjid Sabilurrohman" />
-          <figcaption>
-            <strong>Masjid Sabilurrohman</strong>
-            <span>Dokumentasi bangunan masjid</span>
-          </figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <img src="/images/prayer-hall.webp" alt="Ruang salat" />
-          <figcaption>
-            <strong>Ruang salat</strong>
-            <span>Fasilitas ibadah jamaah</span>
-          </figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <img src="/images/library.webp" alt="Perpustakaan" />
-          <figcaption>
-            <strong>Perpustakaan</strong>
-            <span>Ruang literasi masjid</span>
-          </figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <img src="/images/ablution.webp" alt="Area Wudu" />
-          <figcaption>
-            <strong>Area Wudu & Sanitasi</strong>
-            <span>Fasilitas kebersihan jamaah</span>
-          </figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <img src="/images/parking.webp" alt="Halaman Masjid" />
-          <figcaption>
-            <strong>Halaman & Area Parkir</strong>
-            <span>Lingkungan luar masjid</span>
-          </figcaption>
-        </figure>
-        <figure class="gallery-card">
-          <img src="/images/irmasa.webp" alt="Kegiatan Remaja" />
-          <figcaption>
-            <strong>Kegiatan Pemuda & Remaja</strong>
-            <span>Aktivitas keislaman dan sosial</span>
-          </figcaption>
-        </figure>
+      <!-- Kontainer Album Dinamis & Arsip -->
+      <div id="albumsContainer">
+        <div class="notice">Memuat album foto dan arsip video Masjid Sabilurrohman...</div>
       </div>
     </div>
   </section>
 
+  <!-- Lightbox Foto & Pemutar Video -->
+  <div id="galLightbox" class="gal-lightbox" role="dialog" aria-modal="true" aria-labelledby="galLightboxTitle">
+    <div class="gal-lightbox-box">
+      <div class="gal-lightbox-top">
+        <div>
+          <span id="galLightboxAlbum" class="gal-album-badge">Album</span>
+          <h3 id="galLightboxTitle" style="margin:0.35rem 0 0; font-size:1.15rem; color:#0f172a;"></h3>
+        </div>
+        <button type="button" id="closeGalLightbox" style="background:#fee2e2; color:#dc2626; border:none; padding:0.42rem 0.85rem; border-radius:8px; font-weight:700; cursor:pointer;">
+          Tutup ✕
+        </button>
+      </div>
+      <div id="galLightboxMedia" class="gal-lightbox-media"></div>
+      <p id="galLightboxCaption" style="margin:0.85rem 0 0; font-size:0.9rem; color:#475569; line-height:1.6;"></p>
+    </div>
+  </div>
+
   <script>
     import { supabase } from '../lib/supabase.js';
 
-    async function loadPublicGalleries() {
-      const container = document.getElementById('galleryGridContainer');
-      const section = document.getElementById('dynamicGallerySection');
+    const staticEnvironmentAlbum = {
+      name: 'Lingkungan & Fasilitas Masjid',
+      description: 'Dokumentasi ruang ibadah, perpustakaan, area wudu, dan lingkungan Masjid Sabilurrohman.',
+      items: [
+        {
+          id: 'env-1',
+          type: 'photo',
+          album: 'Lingkungan & Fasilitas Masjid',
+          title: 'Masjid Sabilurrohman',
+          caption: 'Dokumentasi bangunan utama Masjid Sabilurrohman Kauman Wiradesa',
+          src: '/images/mosque-hero.webp'
+        },
+        {
+          id: 'env-2',
+          type: 'photo',
+          album: 'Lingkungan & Fasilitas Masjid',
+          title: 'Ruang Salat Utama',
+          caption: 'Fasilitas ibadah jamaah Masjid Sabilurrohman',
+          src: '/images/prayer-hall.webp'
+        },
+        {
+          id: 'env-3',
+          type: 'photo',
+          album: 'Lingkungan & Fasilitas Masjid',
+          title: 'Perpustakaan Masjid',
+          caption: 'Ruang literasi dan bacaan keislaman jamaah',
+          src: '/images/library.webp'
+        },
+        {
+          id: 'env-4',
+          type: 'photo',
+          album: 'Lingkungan & Fasilitas Masjid',
+          title: 'Area Wudu & Sanitasi',
+          caption: 'Fasilitas kebersihan dan bersuci jamaah',
+          src: '/images/ablution.webp'
+        },
+        {
+          id: 'env-5',
+          type: 'photo',
+          album: 'Lingkungan & Fasilitas Masjid',
+          title: 'Halaman & Area Parkir',
+          caption: 'Lingkungan luar dan halaman masjid',
+          src: '/images/parking.webp'
+        },
+        {
+          id: 'env-6',
+          type: 'photo',
+          album: 'Lingkungan & Fasilitas Masjid',
+          title: 'Kegiatan Pemuda & Remaja',
+          caption: 'Aktivitas keislaman dan sosial IRMASA',
+          src: '/images/irmasa.webp'
+        }
+      ]
+    };
 
-      const { data, error } = await supabase
+    let allMediaItems = [];
+    let activeFilter = 'ALL';
+
+    function extractYoutubeId(input) {
+      if (!input) return '';
+      const trimmed = String(input).trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube-nocookie\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+        /youtu\.be\/([a-zA-Z0-9_-]{11})/
+      ];
+      for (const re of patterns) {
+        const m = trimmed.match(re);
+        if (m && m[1]) return m[1];
+      }
+      return '';
+    }
+
+    function parseAlbumAndTitle(row, defaultAlbum = 'Dokumentasi Kegiatan Masjid') {
+      const explicitAlbum = (row.album || row.category || '').trim();
+      const rawTitle = (row.title || 'Dokumentasi Masjid').trim();
+      const bracketMatch = rawTitle.match(/^\[([^\]]+)\]\s*(.+)$/);
+      if (bracketMatch) {
+        return {
+          album: explicitAlbum || bracketMatch[1].trim(),
+          title: bracketMatch[2].trim()
+        };
+      }
+      return {
+        album: explicitAlbum || defaultAlbum,
+        title: rawTitle
+      };
+    }
+
+    function isVideoUrl(url) {
+      if (!url) return false;
+      return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(String(url));
+    }
+
+    function openLightbox(item) {
+      const box = document.getElementById('galLightbox');
+      const mediaWrap = document.getElementById('galLightboxMedia');
+      const titleEl = document.getElementById('galLightboxTitle');
+      const albumEl = document.getElementById('galLightboxAlbum');
+      const capEl = document.getElementById('galLightboxCaption');
+
+      if (!box || !mediaWrap) return;
+
+      albumEl.textContent = item.album || 'Dokumentasi';
+      titleEl.textContent = item.title || '';
+      capEl.textContent = item.caption || '';
+      mediaWrap.replaceChildren();
+
+      if (item.type === 'youtube' && item.youtubeId) {
+        const frameWrap = document.createElement('div');
+        frameWrap.className = 'gal-lightbox-iframe-wrap';
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(item.youtubeId) + '?autoplay=1';
+        iframe.title = item.title || 'Arsip Video Masjid';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        frameWrap.appendChild(iframe);
+        mediaWrap.appendChild(frameWrap);
+      } else if (item.type === 'video-file') {
+        const videoEl = document.createElement('video');
+        videoEl.src = item.src;
+        videoEl.controls = true;
+        videoEl.autoplay = true;
+        mediaWrap.appendChild(videoEl);
+      } else {
+        const imgEl = document.createElement('img');
+        imgEl.src = item.src;
+        imgEl.alt = item.title || 'Foto Dokumentasi';
+        mediaWrap.appendChild(imgEl);
+      }
+
+      box.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      const box = document.getElementById('galLightbox');
+      const mediaWrap = document.getElementById('galLightboxMedia');
+      if (mediaWrap) mediaWrap.replaceChildren();
+      if (box) box.style.display = 'none';
+    }
+
+    document.getElementById('closeGalLightbox')?.addEventListener('click', closeLightbox);
+    document.getElementById('galLightbox')?.addEventListener('click', (e) => {
+      if (e.target.id === 'galLightbox') closeLightbox();
+    });
+
+    function renderAlbumsView() {
+      const container = document.getElementById('albumsContainer');
+      const counterEl = document.getElementById('galTotalCounter');
+      if (!container) return;
+
+      let filtered = allMediaItems;
+      if (activeFilter === 'VIDEO_ONLY') {
+        filtered = allMediaItems.filter((it) => it.type === 'youtube' || it.type === 'video-file');
+      } else if (activeFilter !== 'ALL') {
+        filtered = allMediaItems.filter((it) => it.album === activeFilter);
+      }
+
+      if (counterEl) {
+        counterEl.textContent = filtered.length + ' Dokumentasi Ditampilkan';
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="notice">Belum ada dokumentasi pada kategori ini.</div>';
+        return;
+      }
+
+      const grouped = new Map();
+      filtered.forEach((item) => {
+        const key = item.album || 'Dokumentasi Kegiatan Masjid';
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(item);
+      });
+
+      container.replaceChildren();
+
+      grouped.forEach((items, albumName) => {
+        const section = document.createElement('section');
+        section.className = 'gal-album-block';
+
+        const head = document.createElement('div');
+        head.className = 'gal-album-head';
+
+        const titleGroup = document.createElement('div');
+        titleGroup.className = 'gal-album-title-group';
+
+        const h2 = document.createElement('h2');
+        h2.className = 'gal-album-title';
+        h2.textContent = albumName;
+
+        const badge = document.createElement('span');
+        badge.className = 'gal-album-badge';
+        badge.textContent = items.length + ' Item';
+
+        titleGroup.appendChild(h2);
+        titleGroup.appendChild(badge);
+        head.appendChild(titleGroup);
+
+        if (albumName === staticEnvironmentAlbum.name) {
+          const desc = document.createElement('p');
+          desc.className = 'gal-album-desc';
+          desc.textContent = staticEnvironmentAlbum.description;
+          head.appendChild(desc);
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'gallery-grid';
+
+        items.forEach((item) => {
+          const fig = document.createElement('figure');
+          fig.className = 'gallery-card gal-media-card';
+          fig.tabIndex = 0;
+          fig.setAttribute('role', 'button');
+
+          const thumbWrap = document.createElement('div');
+          thumbWrap.className = 'gal-media-thumb-wrap';
+
+          const isVid = item.type === 'youtube' || item.type === 'video-file';
+          const typeBadge = document.createElement('span');
+          typeBadge.className = 'gal-media-type-badge' + (isVid ? ' video' : '');
+          typeBadge.textContent = isVid ? 'Video Arsip' : 'Foto';
+          thumbWrap.appendChild(typeBadge);
+
+          if (item.type === 'video-file') {
+            const vidPreview = document.createElement('video');
+            vidPreview.src = item.src;
+            vidPreview.muted = true;
+            vidPreview.preload = 'metadata';
+            vidPreview.style.cssText = 'width:100%; height:220px; object-fit:cover; display:block;';
+            thumbWrap.appendChild(vidPreview);
+          } else {
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.alt = item.title || 'Dokumentasi Masjid';
+            img.loading = 'lazy';
+            thumbWrap.appendChild(img);
+          }
+
+          if (isVid) {
+            const playOverlay = document.createElement('div');
+            playOverlay.className = 'gal-video-play-icon';
+            playOverlay.innerHTML = '<span class="gal-video-play-circle">▶</span>';
+            thumbWrap.appendChild(playOverlay);
+          }
+
+          const cap = document.createElement('figcaption');
+          const strong = document.createElement('strong');
+          strong.textContent = item.title || '';
+          const span = document.createElement('span');
+          span.textContent = item.caption || '';
+
+          cap.appendChild(strong);
+          cap.appendChild(span);
+
+          fig.appendChild(thumbWrap);
+          fig.appendChild(cap);
+
+          const triggerOpen = () => openLightbox(item);
+          fig.addEventListener('click', triggerOpen);
+          fig.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              triggerOpen();
+            }
+          });
+
+          grid.appendChild(fig);
+        });
+
+        section.appendChild(head);
+        section.appendChild(grid);
+        container.appendChild(section);
+      });
+    }
+
+    function buildFilterPills() {
+      const pillsWrap = document.getElementById('albumFilterPills');
+      if (!pillsWrap) return;
+
+      const albumNames = Array.from(new Set(allMediaItems.map((it) => it.album).filter(Boolean)));
+      pillsWrap.replaceChildren();
+
+      const presets = [
+        { key: 'ALL', label: 'Semua Album' },
+        { key: 'VIDEO_ONLY', label: 'Arsip Video' },
+        ...albumNames.map((name) => ({ key: name, label: name }))
+      ];
+
+      presets.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gal-pill' + (activeFilter === p.key ? ' active' : '');
+        btn.textContent = p.label;
+        btn.addEventListener('click', () => {
+          activeFilter = p.key;
+          pillsWrap.querySelectorAll('.gal-pill').forEach((el) => el.classList.remove('active'));
+          btn.classList.add('active');
+          renderAlbumsView();
+        });
+        pillsWrap.appendChild(btn);
+      });
+    }
+
+    async function initGalleryAlbums() {
+      const combined = [];
+
+      // 1. Ambil foto & media dari tabel galleries
+      const { data: galleryRows } = await supabase
         .from('galleries')
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (error || !data || data.length === 0) {
-        section.style.display = 'none';
-        return;
+      if (Array.isArray(galleryRows)) {
+        galleryRows.forEach((row) => {
+          const parsed = parseAlbumAndTitle(row, 'Dokumentasi Kegiatan Masjid');
+          const url = row.image_url || row.media_url || '';
+          const ytId = extractYoutubeId(url);
+          const dateLabel = row.created_at
+            ? new Date(row.created_at).toLocaleDateString('id-ID', { dateStyle: 'long' })
+            : '';
+
+          if (ytId) {
+            combined.push({
+              id: 'gal-' + row.id,
+              type: 'youtube',
+              youtubeId: ytId,
+              album: parsed.album,
+              title: parsed.title,
+              caption: row.caption || dateLabel,
+              src: 'https://i.ytimg.com/vi/' + encodeURIComponent(ytId) + '/hqdefault.jpg'
+            });
+          } else if (isVideoUrl(url)) {
+            combined.push({
+              id: 'gal-' + row.id,
+              type: 'video-file',
+              album: parsed.album,
+              title: parsed.title,
+              caption: row.caption || dateLabel,
+              src: url
+            });
+          } else if (url) {
+            combined.push({
+              id: 'gal-' + row.id,
+              type: 'photo',
+              album: parsed.album,
+              title: parsed.title,
+              caption: row.caption || dateLabel,
+              src: url
+            });
+          }
+        });
       }
 
-      container.innerHTML = data.map((item) => `
-        <figure class="gallery-card">
-          <img src="${item.image_url}" alt="${item.title}" loading="lazy" />
-          <figcaption>
-            <strong>${item.title}</strong>
-            <span>${item.caption || new Date(item.created_at).toLocaleDateString('id-ID', { dateStyle: 'long' })}</span>
-          </figcaption>
-        </figure>
-      `).join('');
+      // 2. Ambil arsip video dari tabel youtube_videos
+      const { data: ytRows } = await supabase
+        .from('youtube_videos')
+        .select('*')
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false });
+
+      if (Array.isArray(ytRows)) {
+        ytRows
+          .filter((row) => row.is_active !== false)
+          .forEach((row) => {
+            const parsed = parseAlbumAndTitle(row, 'Arsip Video Sabilurrohman TV');
+            const ytId = extractYoutubeId(row.youtube_id || row.video_id || row.youtube_url || row.url || '');
+            if (ytId) {
+              combined.push({
+                id: 'yt-' + row.id,
+                type: 'youtube',
+                youtubeId: ytId,
+                album: parsed.album,
+                title: parsed.title,
+                caption: row.caption || 'Dokumentasi Video Masjid Sabilurrohman',
+                src: 'https://i.ytimg.com/vi/' + encodeURIComponent(ytId) + '/hqdefault.jpg'
+              });
+            }
+          });
+      }
+
+      // 3. Gabungkan album bawaan Lingkungan & Fasilitas Masjid
+      combined.push(...staticEnvironmentAlbum.items);
+
+      allMediaItems = combined;
+      buildFilterPills();
+      renderAlbumsView();
     }
 
-    loadPublicGalleries();
+    initGalleryAlbums();
   </script>
 </BaseLayout>
