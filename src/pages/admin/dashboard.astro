@@ -323,6 +323,7 @@
         <button class="tab-btn active" data-tab="tab-articles">Kelola Artikel / Dakwah</button>
         <button class="tab-btn" data-tab="tab-agendas">Kelola Agenda Masjid</button>
         <button class="tab-btn" data-tab="tab-galleries">Kelola Galeri Foto</button>
+        <button class="tab-btn" data-tab="tab-youtube">Kelola Video YouTube</button>
       </div>
 
       <!-- 1. TAB ARTIKEL / DAKWAH -->
@@ -496,6 +497,49 @@
           </div>
         </div>
       </section>
+          <!-- TAB 4: KELOLA VIDEO YOUTUBE -->
+      <section id="tab-youtube" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3 id="ytFormTitle">Tambah Video YouTube</h3>
+            <form id="ytVideoForm">
+              <input type="hidden" id="ytVideoIdRow" />
+              <div class="form-group">
+                <label for="ytTitle">Judul Video</label>
+                <input type="text" id="ytTitle" required placeholder="Contoh: Kajian Rutin Masjid Sabilurrohman" />
+              </div>
+              <div class="form-group">
+                <label for="ytUrlOrId">Link atau ID Video YouTube</label>
+                <input type="text" id="ytUrlOrId" required placeholder="Tempel link youtube.com/watch?v=..., youtu.be/..., atau ID 11 karakter" />
+                <small style="color:#64748b; display:block; margin-top:0.25rem;">ID video akan diambil otomatis saat disimpan.</small>
+              </div>
+              <div class="form-group">
+                <label for="ytSortOrder">Urutan Tampil</label>
+                <input type="number" id="ytSortOrder" value="1" min="1" />
+              </div>
+              <div class="form-group">
+                <label for="ytCaption">Keterangan Singkat (Opsional)</label>
+                <textarea id="ytCaption" rows="3" placeholder="Ringkasan atau pemateri/waktu kegiatan..."></textarea>
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="submit" id="ytSubmitBtn" class="btn btn-primary">Simpan Video</button>
+                <button type="button" id="ytCancelBtn" class="btn btn-secondary" style="display:none;">Batal Edit</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Daftar Video YouTube</h3>
+            <p style="font-size:0.85rem; color:#64748b; margin-bottom:0.75rem;">
+              Video aktif akan muncul di halaman <strong>/dakwah</strong> pada bagian Video YouTube Masjid Sabilurrohman.
+            </p>
+            <div id="ytVideosList" style="display:flex; flex-direction:column; gap:0.75rem;">
+              <div class="notice">Memuat daftar video YouTube...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -1047,6 +1091,136 @@
     });
 
     initDashboard();
-  </script>
+      const ytVideoForm = document.getElementById('ytVideoForm');
+    const ytCancelBtn = document.getElementById('ytCancelBtn');
+    let ytVideosCache = [];
+
+    function parseYoutubeIdInput(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+      const reList = [
+        /(?:youtube\.com\/watch\?v=|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube-nocookie\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+        /youtu\.be\/([a-zA-Z0-9_-]{11})/
+      ];
+      for (const re of reList) {
+        const match = s.match(re);
+        if (match && match[1]) return match[1];
+      }
+      return s;
+    }
+
+    function resetYtForm() {
+      ytVideoForm?.reset();
+      document.getElementById('ytVideoIdRow').value = '';
+      document.getElementById('ytSortOrder').value = '1';
+      document.getElementById('ytFormTitle').textContent = 'Tambah Video YouTube';
+      document.getElementById('ytSubmitBtn').textContent = 'Simpan Video';
+      if (ytCancelBtn) ytCancelBtn.style.display = 'none';
+    }
+
+    ytCancelBtn?.addEventListener('click', resetYtForm);
+
+    async function loadYoutubeVideosAdmin() {
+      const listEl = document.getElementById('ytVideosList');
+      if (!listEl) return;
+
+      const { data, error } = await supabase
+        .from('youtube_videos')
+        .select('*')
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        listEl.innerHTML = <div class="notice">Pastikan tabel <strong>youtube_videos</strong> sudah dibuat di Supabase. ()</div>;
+        return;
+      }
+
+      ytVideosCache = data || [];
+      if (ytVideosCache.length === 0) {
+        listEl.innerHTML = <div class="notice">Belum ada video YouTube tersimpan. Tambahkan lewat form di samping.</div>;
+        return;
+      }
+
+      listEl.innerHTML = ytVideosCache.map((vid) => 
+        <div style="border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem; background:#fff; display:flex; justify-content:space-between; gap:0.75rem; align-items:flex-start;">
+          <div style="min-width:0;">
+            <span style="display:inline-block; font-size:0.72rem; font-weight:700; background:#e0f2fe; color:#0369a1; padding:0.15rem 0.45rem; border-radius:4px; margin-bottom:0.25rem;">
+              Urutan # + (vid.sort_order ?? 1) +  · ID:  + vid.youtube_id + 
+            </span>
+            <strong style="display:block; font-size:0.95rem; color:#0f172a;"> + vid.title + </strong>
+            <small style="color:#64748b; display:block; margin-top:0.2rem;"> + (vid.caption || '-') + </small>
+          </div>
+          <div style="display:flex; gap:0.4rem; flex-shrink:0;">
+            <button type="button" onclick="editYtVideo(' + vid.id + ')" style="background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:0.3rem 0.6rem; border-radius:6px; font-size:0.8rem; font-weight:600; cursor:pointer;">Edit</button>
+            <button type="button" onclick="deleteYtVideo(' + vid.id + ')" style="background:#fef2f2; color:#dc2626; border:1px solid #fecaca; padding:0.3rem 0.6rem; border-radius:6px; font-size:0.8rem; font-weight:600; cursor:pointer;">Hapus</button>
+          </div>
+        </div>
+      ).join('');
+    }
+
+    window.editYtVideo = (id) => {
+      const item = ytVideosCache.find((v) => String(v.id) === String(id));
+      if (!item) return;
+      document.getElementById('ytVideoIdRow').value = item.id;
+      document.getElementById('ytTitle').value = item.title || '';
+      document.getElementById('ytUrlOrId').value = item.youtube_id || '';
+      document.getElementById('ytSortOrder').value = item.sort_order ?? 1;
+      document.getElementById('ytCaption').value = item.caption || '';
+      document.getElementById('ytFormTitle').textContent = 'Edit Video YouTube';
+      document.getElementById('ytSubmitBtn').textContent = 'Perbarui Video';
+      if (ytCancelBtn) ytCancelBtn.style.display = 'inline-block';
+      document.getElementById('ytTitle').focus();
+    };
+
+    window.deleteYtVideo = async (id) => {
+      if (!confirm('Hapus video YouTube ini dari daftar?')) return;
+      const { error } = await supabase.from('youtube_videos').delete().eq('id', id);
+      if (error) {
+        showToast('Gagal menghapus video: ' + error.message, true);
+        return;
+      }
+      showToast('Video YouTube dihapus.');
+      loadYoutubeVideosAdmin();
+    };
+
+    ytVideoForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rowId = document.getElementById('ytVideoIdRow').value;
+      const title = document.getElementById('ytTitle').value.trim();
+      const rawUrlOrId = document.getElementById('ytUrlOrId').value.trim();
+      const youtubeId = parseYoutubeIdInput(rawUrlOrId);
+      const sortOrder = Number(document.getElementById('ytSortOrder').value) || 1;
+      const caption = document.getElementById('ytCaption').value.trim();
+
+      if (!title || !youtubeId) {
+        showToast('Judul dan Link/ID YouTube wajib diisi.', true);
+        return;
+      }
+
+      const payload = {
+        title,
+        youtube_id: youtubeId,
+        sort_order: sortOrder,
+        caption,
+        is_active: true
+      };
+
+      const { error } = rowId
+        ? await supabase.from('youtube_videos').update(payload).eq('id', rowId)
+        : await supabase.from('youtube_videos').insert([payload]);
+
+      if (error) {
+        showToast('Gagal menyimpan video: ' + error.message, true);
+        return;
+      }
+
+      showToast(rowId ? 'Video YouTube diperbarui.' : 'Video YouTube ditambahkan.');
+      resetYtForm();
+      loadYoutubeVideosAdmin();
+    });
+
+    loadYoutubeVideosAdmin();
+</script>
 </body>
 </html>
