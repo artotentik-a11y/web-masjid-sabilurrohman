@@ -8,7 +8,7 @@
           "key": "artikel"
         }
       ],
-      "destination": "/api/dakwah-share"
+      "destination": "/dakwah-share"
     },
     {
       "source": "/dakwah/",
@@ -18,7 +18,7 @@
           "key": "artikel"
         }
       ],
-      "destination": "/api/dakwah-share"
+      "destination": "/dakwah-share"
     },
     {
       "source": "/dakwah",
@@ -28,7 +28,7 @@
           "key": "id"
         }
       ],
-      "destination": "/api/dakwah-share"
+      "destination": "/dakwah-share"
     },
     {
       "source": "/dakwah/",
@@ -38,7 +38,7 @@
           "key": "id"
         }
       ],
-      "destination": "/api/dakwah-share"
+      "destination": "/dakwah-share"
     }
   ]
 }
