@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Dakwah & Artikel" description="Kegiatan dakwah dan pengajian Masjid Sabilurrohman Kauman Wiradesa.">
+<BaseLayout title="Dakwah & Artikel" description="Kegiatan dakwah, khutbah Jumat, dan pengajian Masjid Sabilurrohman Kauman Wiradesa.">
   <style>
     .portal-articles-section {
-      margin-top: 2rem;
+      margin-top: 2.25rem;
     }
     .portal-section-header {
       display: flex;
@@ -105,6 +105,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       padding: 0.18rem 0.5rem;
       border-radius: 4px;
     }
+    .portal-cat-badge.khutbah {
+      background: #1d4ed8;
+    }
     .portal-date-text {
       color: #64748b;
       font-weight: 500;
@@ -127,6 +130,51 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       align-items: center;
       gap: 0.85rem;
       flex-wrap: wrap;
+    }
+
+    .yt-showcase-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+      background: #fff;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    @media (max-width: 860px) {
+      .yt-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .yt-player-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+    .yt-player-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .yt-playlist-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .yt-playlist-btn:hover,
+    .yt-playlist-btn.active {
+      border-color: var(--primary, #0f766e);
+      background: #f0fdfa;
     }
 
     .article-reader-card {
@@ -238,7 +286,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <span class="eyebrow">Ilmu yang menghidupkan</span>
       <h1>Dakwah yang membina,<br/><em>ilmu yang mencerahkan.</em></h1>
-      <p>Ruang informasi pengajian, materi keislaman, dan publikasi dakwah Masjid Sabilurrohman.</p>
+      <p>Ruang informasi pengajian, khutbah Jumat, materi keislaman, dan publikasi dakwah Masjid Sabilurrohman.</p>
     </div>
   </section>
 
@@ -306,24 +354,72 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <aside class="editorial-aside">
         <span class="eyebrow">Ruang publikasi</span>
-        <h2>Kajian &amp; informasi masjid</h2>
+        <h2>Kajian, Khutbah &amp; Video</h2>
         <p style="font-size:0.9rem; color:#475569; margin-top:0.4rem;">
-          Pilih artikel pada grid di bawah untuk membaca naskah lengkap beserta tombol bagikan ke WhatsApp, Facebook, dan X.
+          Baca artikel kajian, naskah khutbah Jumat, atau simak dokumentasi video dakwah Masjid Sabilurrohman.
         </p>
-        <a class="text-link" href="#daftar-artikel-dakwah" style="margin-top:0.75rem; display:inline-block;">
-          Ke daftar artikel →
-        </a>
+        <div style="display:flex; gap:0.85rem; flex-wrap:wrap; margin-top:0.75rem;">
+          <a class="text-link" href="#daftar-artikel-dakwah">Artikel Dakwah →</a>
+          <a class="text-link" href="#kolom-khutbah-jumat">Khutbah Jumat →</a>
+          <a class="text-link" href="#video-youtube-masjid">Video YouTube →</a>
+        </div>
       </aside>
     </div>
 
+    <!-- 1. Grid 2 Kolom Artikel & Materi Dakwah -->
     <div class="container portal-articles-section" id="daftar-artikel-dakwah">
       <div class="portal-section-header">
         <h2 class="portal-section-title">Artikel dan Materi Dakwah</h2>
-        <span class="portal-section-sub">Publikasi terbaru Masjid Sabilurrohman</span>
+        <span class="portal-section-sub">Publikasi kajian &amp; informasi Masjid Sabilurrohman</span>
       </div>
 
       <div id="articlesContainer" class="portal-grid-2col">
         <div class="notice" style="grid-column: 1 / -1;">Memuat artikel dakwah dari database...</div>
+      </div>
+    </div>
+
+    <!-- 2. Kolom Khusus Khutbah Jumat -->
+    <div class="container portal-articles-section" id="kolom-khutbah-jumat">
+      <div class="portal-section-header">
+        <h2 class="portal-section-title">Khutbah Jumat</h2>
+        <span class="portal-section-sub">Naskah &amp; ringkasan khutbah Jumat Masjid Sabilurrohman</span>
+      </div>
+
+      <div id="khutbahContainer" class="portal-grid-2col">
+        <div class="notice" style="grid-column: 1 / -1;">Memuat naskah khutbah Jumat...</div>
+      </div>
+    </div>
+
+    <!-- 3. Video YouTube Masjid Sabilurrohman -->
+    <div class="container portal-articles-section" id="video-youtube-masjid">
+      <div class="portal-section-header">
+        <h2 class="portal-section-title">Video YouTube Masjid Sabilurrohman</h2>
+        <span class="portal-section-sub">Dokumentasi kajian, kegiatan, &amp; siaran masjid</span>
+      </div>
+
+      <div class="yt-showcase-grid">
+        <div>
+          <div class="yt-player-frame">
+            <iframe
+              id="ytPlayerFrame"
+              src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
+              title="Video YouTube Masjid Sabilurrohman"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:0.75rem;">
+            <div>
+              <strong id="ytActiveTitle" style="font-size:1rem; color:#0f172a; display:block;">Kajian &amp; Kegiatan Masjid Sabilurrohman</strong>
+              <span id="ytActiveCaption" style="font-size:0.84rem; color:#64748b;">Ganti ID video di skrip `ytVideos` dengan video resmi kanal YouTube Masjid Sabilurrohman.</span>
+            </div>
+            <a id="ytWatchExternalLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="text-link">
+              Buka di YouTube ↗
+            </a>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.65rem;" id="ytPlaylistContainer"></div>
       </div>
     </div>
   </section>
@@ -342,10 +438,64 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <script>
     import { supabase } from '../lib/supabase.js';
 
+    // Daftar video YouTube Masjid Sabilurrohman (ganti `id` dengan kode video YouTube asli Anda, misal 11 karakter setelah v= atau youtu.be/)
+    const ytVideos = [
+      {
+        id: 'dQw4w9WgXcQ',
+        title: 'Dokumentasi Kajian & Kegiatan Masjid Sabilurrohman',
+        caption: 'Pilih daftar video di samping untuk memutar tayangan kajian dan kegiatan masjid.'
+      },
+      {
+        id: 'dQw4w9WgXcQ',
+        title: 'Pengajian Rutin & Khutbah Jumat Kauman Wiradesa',
+        caption: 'Materi pembinaan umat dan kegiatan jamaah Masjid Sabilurrohman.'
+      }
+    ];
+
     let loadedArticles = [];
     let activeArticle = null;
     const modal = document.getElementById('articleModal');
     const readerSectionWrapper = document.getElementById('readerSectionWrapper');
+
+    function renderYoutubePlaylist() {
+      const playlistEl = document.getElementById('ytPlaylistContainer');
+      const iframeEl = document.getElementById('ytPlayerFrame');
+      const titleEl = document.getElementById('ytActiveTitle');
+      const captionEl = document.getElementById('ytActiveCaption');
+      const extLinkEl = document.getElementById('ytWatchExternalLink');
+
+      if (!playlistEl || ytVideos.length === 0) return;
+
+      const selectVideo = (idx) => {
+        const vid = ytVideos[idx];
+        if (!vid) return;
+        if (iframeEl) iframeEl.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid.id)}`;
+        if (titleEl) titleEl.textContent = vid.title;
+        if (captionEl) captionEl.textContent = vid.caption || '';
+        if (extLinkEl) extLinkEl.href = `https://www.youtube.com/watch?v=${encodeURIComponent(vid.id)}`;
+
+        playlistEl.querySelectorAll('.yt-playlist-btn').forEach((btn, bIdx) => {
+          btn.classList.toggle('active', bIdx === idx);
+        });
+      };
+
+      playlistEl.innerHTML = ytVideos.map((vid, idx) => `
+        <button type="button" class="yt-playlist-btn ${idx === 0 ? 'active' : ''}" data-yt-index="${idx}">
+          <span style="display:block; font-size:0.72rem; font-weight:700; color:var(--primary, #0f766e); text-transform:uppercase; margin-bottom:0.2rem;">
+            Video #${idx + 1}
+          </span>
+          <strong style="display:block; font-size:0.92rem; color:#0f172a; line-height:1.35;">${vid.title}</strong>
+        </button>
+      `).join('');
+
+      playlistEl.querySelectorAll('.yt-playlist-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectVideo(Number(btn.dataset.ytIndex));
+        });
+      });
+
+      selectVideo(0);
+    }
 
     function getArticleShareUrl(article) {
       const baseUrl = `${window.location.origin}${window.location.pathname}`;
@@ -478,8 +628,48 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       modal.style.display = 'none';
     });
 
+    function buildCardHtml(item, isKhutbah = false) {
+      const rawCat = item.category || item.topic || (isKhutbah ? 'Khutbah Jumat' : 'Artikel Dakwah');
+      const formattedDate = new Date(item.created_at).toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+      const thumbHtml = item.image_url
+        ? `<img src="${item.image_url}" alt="${item.title}" loading="lazy" />`
+        : `<span class="portal-thumb-fallback">${isKhutbah ? 'Khutbah<br/>Jumat' : 'Masjid<br/>Sabilurrohman'}</span>`;
+
+      return `
+        <article class="portal-news-card" data-article-id="${item.id}">
+          <div class="portal-thumb-box">
+            ${thumbHtml}
+          </div>
+          <div class="portal-news-body">
+            <div class="portal-news-meta">
+              <span class="portal-cat-badge ${isKhutbah ? 'khutbah' : ''}">${rawCat}</span>
+              <span class="portal-date-text">${formattedDate}</span>
+            </div>
+            <h3 class="portal-news-title">${item.title}</h3>
+            <p class="portal-news-excerpt">
+              ${item.content.substring(0, 105)}${item.content.length > 105 ? '...' : ''}
+            </p>
+            <div class="portal-news-actions">
+              <button onclick="selectArticle('${item.id}')" style="background:none; border:none; padding:0; color:var(--primary, #0f766e); font-weight:700; cursor:pointer; font-size:0.86rem;">
+                Baca artikel →
+              </button>
+              <button onclick="readArticle('${item.id}')" style="background:none; border:none; padding:0; color:#475569; font-weight:600; cursor:pointer; font-size:0.82rem;">
+                Pop-up
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
     async function fetchArticles() {
       const container = document.getElementById('articlesContainer');
+      const khutbahEl = document.getElementById('khutbahContainer');
+
       const { data, error } = await supabase
         .from('articles')
         .select('*')
@@ -488,47 +678,31 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       if (error || !data || data.length === 0) {
         container.innerHTML = `<div class="notice" style="grid-column: 1 / -1;">Belum ada artikel yang dipublikasikan. Silakan tambahkan melalui Dashboard Admin.</div>`;
+        if (khutbahEl) {
+          khutbahEl.innerHTML = `<div class="notice" style="grid-column: 1 / -1;">Belum ada naskah Khutbah Jumat. Tambahkan artikel dengan kategori atau judul bertema Khutbah Jumat melalui Dashboard Admin.</div>`;
+        }
         return;
       }
 
       loadedArticles = data;
-      container.innerHTML = data.map((item) => {
-        const categoryLabel = item.category || item.topic || 'Artikel Dakwah';
-        const formattedDate = new Date(item.created_at).toLocaleDateString('id-ID', {
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric'
-        });
-        const thumbHtml = item.image_url
-          ? `<img src="${item.image_url}" alt="${item.title}" loading="lazy" />`
-          : `<span class="portal-thumb-fallback">Masjid<br/>Sabilurrohman</span>`;
 
-        return `
-          <article class="portal-news-card" data-article-id="${item.id}">
-            <div class="portal-thumb-box">
-              ${thumbHtml}
-            </div>
-            <div class="portal-news-body">
-              <div class="portal-news-meta">
-                <span class="portal-cat-badge">${categoryLabel}</span>
-                <span class="portal-date-text">${formattedDate}</span>
-              </div>
-              <h3 class="portal-news-title">${item.title}</h3>
-              <p class="portal-news-excerpt">
-                ${item.content.substring(0, 105)}${item.content.length > 105 ? '...' : ''}
-              </p>
-              <div class="portal-news-actions">
-                <button onclick="selectArticle('${item.id}')" style="background:none; border:none; padding:0; color:var(--primary, #0f766e); font-weight:700; cursor:pointer; font-size:0.86rem;">
-                  Baca artikel →
-                </button>
-                <button onclick="readArticle('${item.id}')" style="background:none; border:none; padding:0; color:#475569; font-weight:600; cursor:pointer; font-size:0.82rem;">
-                  Pop-up
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+      const isKhutbahItem = (item) => {
+        const hay = `${item.category || ''} ${item.topic || ''} ${item.title || ''}`.toLowerCase();
+        return hay.includes('khutbah') || hay.includes('jumat') || hay.includes("jum'at");
+      };
+
+      const khutbahItems = data.filter(isKhutbahItem);
+      const generalArticles = data.filter((item) => !isKhutbahItem(item));
+
+      container.innerHTML = generalArticles.length > 0
+        ? generalArticles.map((item) => buildCardHtml(item, false)).join('')
+        : data.map((item) => buildCardHtml(item, false)).join('');
+
+      if (khutbahEl) {
+        khutbahEl.innerHTML = khutbahItems.length > 0
+          ? khutbahItems.map((item) => buildCardHtml(item, true)).join('')
+          : `<div class="notice" style="grid-column: 1 / -1;">Belum ada naskah Khutbah Jumat. Saat menambahkan artikel baru di Dashboard Admin, gunakan kata "Khutbah Jumat" pada judul/kategori agar otomatis tampil di kolom ini.</div>`;
+      }
 
       const params = new URLSearchParams(window.location.search);
       const requestedId = params.get('artikel');
@@ -540,6 +714,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       }
     }
 
+    renderYoutubePlaylist();
     fetchArticles();
   </script>
 </BaseLayout>
