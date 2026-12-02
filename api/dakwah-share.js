@@ -1,155 +1,130 @@
-import fs from 'node:fs';
-import path from 'node:path';
+﻿const SITE_ORIGIN = "https://masjidsabilurrohman.or.id";
+const DEFAULT_TITLE = "Dakwah & Artikel — Masjid Sabilurrohman Kauman Wiradesa";
+const DEFAULT_DESC =
+  "Ruang informasi pengajian, materi keislaman, dan publikasi dakwah Masjid Sabilurrohman.";
+const DEFAULT_IMAGE = `${SITE_ORIGIN}/og-dakwah.jpg`;
 
-const SITE_ORIGIN = 'https://masjidsabilurrohman.or.id';
-const DEFAULT_IMAGE = `${SITE_ORIGIN}/images/mosque-hero.webp`;
-const DEFAULT_TITLE = 'Dakwah & Artikel — Masjid Sabilurrohman Kauman Wiradesa';
-const DEFAULT_DESC = 'Portal dakwah, khutbah Jumat, dan kajian keislaman Masjid Sabilurrohman Kauman Wiradesa.';
-
-function escapeAttr(str) {
-  return String(str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+function escapeHtml(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 }
 
-function extractFirstParagraph(article) {
-  const raw =
-    article.excerpt ||
-    article.summary ||
-    article.deskripsi ||
-    article.ringkasan ||
-    article.content ||
-    article.body ||
-    article.isi ||
-    '';
-
-  if (!raw) return DEFAULT_DESC;
-
-  const htmlParagraphMatch = String(raw).match(/<p[^>]*>([\s\S]*?)<\/p>/i);
-  const sourceText = htmlParagraphMatch ? htmlParagraphMatch[1] : String(raw);
-
-  const plain = sourceText
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/\s+/g, ' ')
+function stripHtmlAndExcerpt(content = "", maxLen = 160) {
+  const clean = String(content)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
-
-  if (!plain) return DEFAULT_DESC;
-  return plain.length > 195 ? `${plain.slice(0, 192).trim()}...` : plain;
+  if (!clean) return DEFAULT_DESC;
+  return clean.length > maxLen ? `${clean.slice(0, maxLen - 1).trim()}…` : clean;
 }
 
-function resolveImageUrl(article) {
-  const rawUrl =
-    article.image_url ||
-    article.cover_url ||
-    article.thumbnail_url ||
-    article.gambar_url ||
-    article.foto_url ||
-    '';
-
-  if (!rawUrl || typeof rawUrl !== 'string') return DEFAULT_IMAGE;
+function resolveImageUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return DEFAULT_IMAGE;
   const trimmed = rawUrl.trim();
   if (!trimmed) return DEFAULT_IMAGE;
   if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  return `${SITE_ORIGIN}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
-}
-
-async function fetchArticleByParam(param) {
-  const supabaseUrl = process.env.PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
-  const anonKey = process.env.PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
-  if (!supabaseUrl || !anonKey || !param) return null;
-
-  const base = supabaseUrl.replace(/\/+$/, '');
-  const headers = {
-    apikey: anonKey,
-    Authorization: `Bearer ${anonKey}`,
-    Accept: 'application/json',
-  };
-
-  try {
-    const byIdRes = await fetch(`${base}/rest/v1/articles?id=eq.${encodeURIComponent(param)}&select=*&limit=1`, { headers });
-    if (byIdRes.ok) {
-      const rowsById = await byIdRes.json();
-      if (Array.isArray(rowsById) && rowsById[0]) return rowsById[0];
-    }
-
-    const bySlugRes = await fetch(`${base}/rest/v1/articles?slug=eq.${encodeURIComponent(param)}&select=*&limit=1`, { headers });
-    if (bySlugRes.ok) {
-      const rowsBySlug = await bySlugRes.json();
-      if (Array.isArray(rowsBySlug) && rowsBySlug[0]) return rowsBySlug[0];
-    }
-  } catch {
-    return null;
-  }
-
-  return null;
+  return `${SITE_ORIGIN}${trimmed.startsWith("/") ? "" : "/"}${trimmed}`;
 }
 
 export default async function handler(req, res) {
-  const distHtmlPath = path.resolve(process.cwd(), 'dist/dakwah/index.html');
-  let html = '';
+  const urlObj = new URL(req.url || "/", SITE_ORIGIN);
+  const articleId =
+    urlObj.searchParams.get("artikel") || urlObj.searchParams.get("id") || "";
 
-  try {
-    html = fs.readFileSync(distHtmlPath, 'utf8');
-  } catch {
-    res.status(500).send('Halaman /dakwah belum di-build.');
-    return;
+  const canonicalUrl = articleId
+    ? `${SITE_ORIGIN}/dakwah?artikel=${encodeURIComponent(articleId)}`
+    : `${SITE_ORIGIN}/dakwah/`;
+
+  const supabaseUrl =
+    process.env.PUBLIC_SUPABASE_URL ||
+    process.env.SUPABASE_URL ||
+    "https://qpaxokryaffbeoxkuyao.supabase.co";
+  const supabaseKey =
+    process.env.PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || "";
+
+  let title = DEFAULT_TITLE;
+  let description = DEFAULT_DESC;
+  let image = DEFAULT_IMAGE;
+
+  if (articleId && supabaseUrl && supabaseKey) {
+    try {
+      const endpoint = new URL(`${supabaseUrl}/rest/v1/articles`);
+      endpoint.searchParams.set("select", "*");
+      endpoint.searchParams.set("id", `eq.${articleId}`);
+      endpoint.searchParams.set("published", "eq.true");
+      endpoint.searchParams.set("limit", "1");
+
+      const response = await fetch(endpoint.toString(), {
+        headers: {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+        },
+      });
+
+      if (response.ok) {
+        const rows = await response.json();
+        const article = Array.isArray(rows) ? rows[0] : null;
+
+        if (article) {
+          title = article.title
+            ? `${article.title} — Masjid Sabilurrohman`
+            : DEFAULT_TITLE;
+
+          const rawSummary =
+            article.excerpt ||
+            article.summary ||
+            article.ringkasan ||
+            article.content ||
+            "";
+          description = stripHtmlAndExcerpt(rawSummary);
+
+          const rawImage =
+            article.image_url ||
+            article.cover_url ||
+            article.thumbnail_url ||
+            article.gambar_url ||
+            article.image ||
+            "";
+          image = resolveImageUrl(rawImage);
+        }
+      }
+    } catch {
+      // Gunakan metadata default jika fetch gagal
+    }
   }
 
-  const reqUrl = new URL(req.url || '/dakwah', SITE_ORIGIN);
-  const artikelParam = (req.query && req.query.artikel)
-    ? String(req.query.artikel)
-    : (reqUrl.searchParams.get('artikel') || '');
+  const html = `<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}" />
 
-  if (!artikelParam) {
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=120');
-    res.status(200).send(html);
-    return;
-  }
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Masjid Sabilurrohman Kauman Wiradesa" />
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
+  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+  <meta property="og:image" content="${escapeHtml(image)}" />
 
-  const article = await fetchArticleByParam(artikelParam);
-  const rawTitle = article && (article.title || article.judul) ? String(article.title || article.judul) : '';
-  const title = rawTitle
-    ? `${rawTitle} — Masjid Sabilurrohman Kauman Wiradesa`
-    : DEFAULT_TITLE;
-  const description = article ? extractFirstParagraph(article) : DEFAULT_DESC;
-  const imageUrl = article ? resolveImageUrl(article) : DEFAULT_IMAGE;
-  const pageUrl = `${SITE_ORIGIN}/dakwah?artikel=${encodeURIComponent(artikelParam)}`;
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(title)}" />
+  <meta name="twitter:description" content="${escapeHtml(description)}" />
+  <meta name="twitter:image" content="${escapeHtml(image)}" />
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttr(title)}</title>`);
-  html = html.replace(
-    /<meta\s+property="og:title"[^>]*>/i,
-    `<meta property="og:title" content="${escapeAttr(title)}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:description"[^>]*>/i,
-    `<meta property="og:description" content="${escapeAttr(description)}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:image"[^>]*>/i,
-    `<meta property="og:image" content="${escapeAttr(imageUrl)}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:url"[^>]*>/i,
-    `<meta property="og:url" content="${escapeAttr(pageUrl)}" />`
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:title"[^>]*>/i,
-    `<meta name="twitter:title" content="${escapeAttr(title)}" />`
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:description"[^>]*>/i,
-    `<meta name="twitter:description" content="${escapeAttr(description)}" />`
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:image"[^>]*>/i,
-    `<meta name="twitter:image" content="${escapeAttr(imageUrl)}" />`
-  );
+  <meta http-equiv="refresh" content="0;url=${escapeHtml(canonicalUrl)}" />
+</head>
+<body>
+  <p>Mengalihkan ke <a href="${escapeHtml(canonicalUrl)}">${escapeHtml(canonicalUrl)}</a>…</p>
+  <script>window.location.replace(${JSON.stringify(canonicalUrl)});</script>
+</body>
+</html>`;
 
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-store, max-age=0');
-  res.status(200).send(html);
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+  return res.status(200).send(html);
 }
