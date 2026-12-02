@@ -1,7 +1,117 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Dakwah & Artikel" description="Kegiatan dakwah dan pengajian Masjid Sabilurrohman Kauman Wiradesa.">
+  <style>
+    .article-reader-card {
+      background: #fff;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
+    }
+    .article-breadcrumb {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .article-breadcrumb a {
+      color: var(--primary, #0f766e);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .article-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .article-headline {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.22;
+      color: #0f172a;
+      margin: 0 0 0.85rem;
+      font-weight: 800;
+    }
+    .article-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+    .article-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .article-hero-img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      background: #f1f5f9;
+    }
+    .share-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 0;
+      margin-bottom: 1.25rem;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .share-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    .share-fb { background: #3b5998; }
+    .share-tw { background: #55acee; }
+    .share-wa { background: #25d366; }
+    .share-copy { background: #334155; }
+    .article-content-body {
+      white-space: pre-line;
+      line-height: 1.8;
+      font-size: 1rem;
+      color: #1e293b;
+    }
+    .article-list-card {
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .article-list-card.active {
+      border-color: var(--primary, #0f766e);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.15);
+    }
+  </style>
+
   <section class="page-hero">
     <div class="container">
       <span class="eyebrow">Ilmu yang menghidupkan</span>
@@ -12,15 +122,60 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <section class="content-section">
     <div class="container editorial-grid">
-      <article class="editorial-feature">
-        <img src="/images/prayer-hall.webp" alt="Ruang utama Masjid Sabilurrohman"/>
-        <div>
-          <span class="unit-tag">Pengajian rutin</span>
-          <h2>Belajar agama, menguatkan kehidupan berjamaah.</h2>
-          <p>Profil masjid mencatat pengajian Kitab Bulughul Maram, Himpunan Putusan Tarjih Muhammadiyah, PATLIKURAN, pengajian ibu-ibu Majelis Taklim, dan pengajian mingguan IPM Kauman.</p>
-          <a class="text-link" href="/agenda">Lihat daftar kegiatan →</a>
-        </div>
-      </article>
+      <div id="mainArticleColumn">
+        <article class="editorial-feature" id="defaultFeatureArticle">
+          <img src="/images/prayer-hall.webp" alt="Ruang utama Masjid Sabilurrohman"/>
+          <div>
+            <span class="unit-tag">Pengajian rutin</span>
+            <h2>Belajar agama, menguatkan kehidupan berjamaah.</h2>
+            <p>Profil masjid mencatat pengajian Kitab Bulughul Maram, Himpunan Putusan Tarjih Muhammadiyah, PATLIKURAN, pengajian ibu-ibu Majelis Taklim, dan pengajian mingguan IPM Kauman.</p>
+            <a class="text-link" href="/agenda">Lihat daftar kegiatan →</a>
+          </div>
+        </article>
+
+        <article id="featuredArticleView" class="article-reader-card" style="display:none; margin-top:1.5rem;">
+          <nav class="article-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Beranda</a>
+            <span>›</span>
+            <a href="/dakwah">Dakwah &amp; Artikel</a>
+            <span id="readerBreadcrumbCategory">› Publikasi</span>
+          </nav>
+
+          <h2 id="readerTitle" class="article-headline"></h2>
+
+          <div class="article-meta-bar">
+            <div class="article-meta-left">
+              <span>oleh <strong id="readerAuthor">Takmir Masjid</strong></span>
+              <span>—</span>
+              <span id="readerDate"></span>
+              <span id="readerCategoryBadge" class="unit-tag" style="margin-left:0.25rem;">Dakwah</span>
+            </div>
+            <button type="button" id="openFullModalBtn" class="text-link" style="background:none; border:none; cursor:pointer; padding:0; font-weight:600;">
+              Mode baca lebar ↗
+            </button>
+          </div>
+
+          <img id="readerImage" src="" alt="Foto artikel" class="article-hero-img" style="display:none;" />
+
+          <div class="share-strip" aria-label="Bagikan artikel">
+            <a id="shareFbLink" href="#" target="_blank" rel="noopener noreferrer" class="share-btn share-fb">
+              f Share on Facebook
+            </a>
+            <a id="shareTwLink" href="#" target="_blank" rel="noopener noreferrer" class="share-btn share-tw">
+              𝕏 Share on X
+            </a>
+            <a id="shareWaLink" href="#" target="_blank" rel="noopener noreferrer" class="share-btn share-wa">
+              Share on WhatsApp
+            </a>
+            <button type="button" id="copyShareLinkBtn" class="share-btn share-copy">
+              Salin Tautan
+            </button>
+            <span id="copyFeedback" style="font-size:0.82rem; color:#15803d; font-weight:600;"></span>
+          </div>
+
+          <div id="readerBody" class="article-content-body"></div>
+        </article>
+      </div>
 
       <aside class="editorial-aside">
         <span class="eyebrow">Ruang publikasi</span>
@@ -34,12 +189,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <!-- Modal Baca Artikel Lengkap -->
   <div id="articleModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.7); z-index:99; align-items:center; justify-content:center; padding:1rem;">
-    <div style="background:#fff; max-width:720px; width:100%; max-height:85vh; overflow-y:auto; border-radius:12px; padding:2rem; position:relative; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);">
+    <div style="background:#fff; max-width:760px; width:100%; max-height:88vh; overflow-y:auto; border-radius:12px; padding:2rem; position:relative; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);">
       <button id="closeArticleModal" style="float:right; background:#fee2e2; color:#dc2626; border:none; padding:0.4rem 0.85rem; border-radius:6px; font-weight:700; cursor:pointer;">Tutup ✕</button>
       <span class="unit-tag" id="modalAuthor">Pemateri</span>
-      <h2 id="modalTitle" style="margin:0.75rem 0 1rem; font-size:1.5rem;"></h2>
-      <img id="modalImage" src="" alt="Foto artikel" style="display:none; width:100%; max-height:320px; object-fit:cover; border-radius:10px; margin-bottom:1.25rem;" />
-      <div id="modalBody" style="white-space:pre-line; line-height:1.75; color:#334155;"></div>
+      <h2 id="modalTitle" style="margin:0.75rem 0 1rem; font-size:1.55rem;"></h2>
+      <img id="modalImage" src="" alt="Foto artikel" style="display:none; width:100%; max-height:360px; object-fit:cover; border-radius:10px; margin-bottom:1.25rem;" />
+      <div id="modalBody" style="white-space:pre-line; line-height:1.8; color:#334155;"></div>
     </div>
   </div>
 
@@ -47,17 +202,84 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     import { supabase } from '../lib/supabase.js';
 
     let loadedArticles = [];
+    let activeArticle = null;
     const modal = document.getElementById('articleModal');
 
-    window.readArticle = (id) => {
-      const item = loadedArticles.find((a) => a.id === id);
+    function getArticleShareUrl(article) {
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      return `${baseUrl}?artikel=${encodeURIComponent(article.id)}`;
+    }
+
+    function updateShareLinks(article) {
+      const shareUrl = getArticleShareUrl(article);
+      const shareText = `${article.title} — Masjid Sabilurrohman`;
+      const encodedUrl = encodeURIComponent(shareUrl);
+      const encodedText = encodeURIComponent(shareText);
+
+      const fbLink = document.getElementById('shareFbLink');
+      const twLink = document.getElementById('shareTwLink');
+      const waLink = document.getElementById('shareWaLink');
+
+      if (fbLink) fbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+      if (twLink) twLink.href = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedText}`;
+      if (waLink) waLink.href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
+    }
+
+    function renderArticleInReader(item) {
       if (!item) return;
+      activeArticle = item;
+
+      const readerCard = document.getElementById('featuredArticleView');
+      const categoryLabel = item.category || item.topic || 'Dakwah & Publikasi';
+      const formattedDate = new Date(item.created_at).toLocaleDateString('id-ID', { dateStyle: 'long' });
+
+      document.getElementById('readerBreadcrumbCategory').textContent = `› ${categoryLabel}`;
+      document.getElementById('readerTitle').textContent = item.title;
+      document.getElementById('readerAuthor').textContent = item.author_name || 'Takmir Masjid';
+      document.getElementById('readerDate').textContent = formattedDate;
+      document.getElementById('readerCategoryBadge').textContent = categoryLabel;
+      document.getElementById('readerBody').textContent = item.content;
+
+      const readerImg = document.getElementById('readerImage');
+      if (item.image_url) {
+        readerImg.src = item.image_url;
+        readerImg.alt = item.title;
+        readerImg.style.display = 'block';
+      } else {
+        readerImg.style.display = 'none';
+      }
+
+      updateShareLinks(item);
+      readerCard.style.display = 'block';
+
+      document.querySelectorAll('.article-list-card').forEach((card) => {
+        card.classList.toggle('active', card.dataset.articleId === String(item.id));
+      });
+
+      const nextUrl = `${window.location.pathname}?artikel=${encodeURIComponent(item.id)}`;
+      window.history.replaceState({}, '', nextUrl);
+    }
+
+    window.selectArticle = (id, shouldScroll = true) => {
+      const item = loadedArticles.find((a) => String(a.id) === String(id));
+      if (!item) return;
+      renderArticleInReader(item);
+      if (shouldScroll) {
+        document.getElementById('featuredArticleView')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    window.readArticle = (id) => {
+      const item = loadedArticles.find((a) => String(a.id) === String(id));
+      if (!item) return;
+      renderArticleInReader(item);
       document.getElementById('modalTitle').textContent = item.title;
       document.getElementById('modalAuthor').textContent = `${item.author_name || 'Takmir Masjid'} · ${new Date(item.created_at).toLocaleDateString('id-ID', { dateStyle: 'long' })}`;
-      
+
       const modalImg = document.getElementById('modalImage');
       if (item.image_url) {
         modalImg.src = item.image_url;
+        modalImg.alt = item.title;
         modalImg.style.display = 'block';
       } else {
         modalImg.style.display = 'none';
@@ -66,6 +288,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       document.getElementById('modalBody').textContent = item.content;
       modal.style.display = 'flex';
     };
+
+    document.getElementById('openFullModalBtn')?.addEventListener('click', () => {
+      if (activeArticle) {
+        window.readArticle(activeArticle.id);
+      }
+    });
+
+    document.getElementById('copyShareLinkBtn')?.addEventListener('click', async () => {
+      if (!activeArticle) return;
+      const url = getArticleShareUrl(activeArticle);
+      const feedback = document.getElementById('copyFeedback');
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const tempInput = document.createElement('input');
+        tempInput.value = url;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+      if (feedback) {
+        feedback.textContent = 'Tautan disalin!';
+        setTimeout(() => { feedback.textContent = ''; }, 2500);
+      }
+    });
 
     document.getElementById('closeArticleModal').addEventListener('click', () => {
       modal.style.display = 'none';
@@ -86,7 +334,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       loadedArticles = data;
       container.innerHTML = data.map((item) => `
-        <div style="border:1px solid var(--border); border-radius:10px; background:#fff; overflow:hidden;">
+        <div class="article-list-card" data-article-id="${item.id}">
           ${item.image_url ? `<img src="${item.image_url}" alt="${item.title}" style="width:100%; height:160px; object-fit:cover;" />` : ''}
           <div style="padding:1rem;">
             <small style="opacity:0.7; display:block; margin-bottom:0.25rem;">
@@ -96,12 +344,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <p style="font-size:0.9rem; opacity:0.85; margin-bottom:0.65rem;">
               ${item.content.substring(0, 110)}${item.content.length > 110 ? '...' : ''}
             </p>
-            <button onclick="readArticle('${item.id}')" style="background:none; border:none; padding:0; color:var(--primary); font-weight:700; cursor:pointer; font-size:0.9rem;">
-              Baca selengkapnya →
-            </button>
+            <div style="display:flex; align-items:center; gap:0.9rem; flex-wrap:wrap;">
+              <button onclick="selectArticle('${item.id}')" style="background:none; border:none; padding:0; color:var(--primary, #0f766e); font-weight:700; cursor:pointer; font-size:0.9rem;">
+                Baca artikel →
+              </button>
+              <button onclick="readArticle('${item.id}')" style="background:none; border:none; padding:0; color:#475569; font-weight:600; cursor:pointer; font-size:0.85rem;">
+                Pop-up
+              </button>
+            </div>
           </div>
         </div>
       `).join('');
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedId = params.get('artikel');
+      const targetArticle = requestedId
+        ? data.find((a) => String(a.id) === String(requestedId)) || data[0]
+        : data[0];
+
+      if (targetArticle) {
+        renderArticleInReader(targetArticle);
+      }
     }
 
     fetchArticles();
