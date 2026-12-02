@@ -134,14 +134,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     .yt-showcase-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.95fr);
+      grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.95fr);
       gap: 1.25rem;
       align-items: start;
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #e2e8f0;
       border-radius: 14px;
       padding: 1.25rem;
-      box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.25);
     }
     @media (max-width: 900px) {
       .yt-showcase-grid {
@@ -154,7 +153,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       border-radius: 10px;
       overflow: hidden;
       background: #0f172a;
-      border: 1px solid #1e293b;
     }
     .yt-player-frame iframe {
       width: 100%;
@@ -184,7 +182,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
-      transition: background 0.2s;
     }
     .yt-watch-btn:hover {
       background: #115e59;
@@ -194,16 +191,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
     }
     .yt-playlist-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.55rem;
       border-bottom: 1px solid #e2e8f0;
     }
     .yt-playlist-heading {
@@ -219,82 +214,77 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       font-weight: 700;
       color: #0f766e;
       background: #ccfbf1;
-      padding: 0.12rem 0.45rem;
+      padding: 0.14rem 0.5rem;
       border-radius: 999px;
     }
     .yt-playlist-scroll {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      max-height: 330px;
+      gap: 0.5rem;
+      max-height: 340px;
       overflow-y: auto;
-      padding-right: 0.15rem;
     }
-    .yt-playlist-btn {
+    .yt-playlist-row {
       width: 100%;
-      text-align: left;
+      box-sizing: border-box;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 0.45rem 0.55rem;
       cursor: pointer;
-      display: flex;
-      flex-direction: row;
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
+      text-align: left;
       transition: border-color 0.18s, background 0.18s;
     }
-    .yt-playlist-btn:hover {
+    .yt-playlist-row:hover {
       border-color: #0f766e;
       background: #f8fafc;
     }
-    .yt-playlist-btn.active {
+    .yt-playlist-row.active {
       border-color: #0f766e;
       background: #f0fdfa;
       box-shadow: inset 3px 0 0 #0f766e;
     }
-    .yt-thumb-mini {
-      width: 84px;
-      height: 48px;
-      min-width: 84px;
-      max-width: 84px;
-      flex: 0 0 84px;
+    .yt-thumb-box {
+      width: 88px;
+      height: 50px;
       border-radius: 5px;
       overflow: hidden;
       background: #0f172a;
-      border: 1px solid #cbd5e1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      position: relative;
     }
-    .yt-thumb-mini img {
-      width: 84px;
-      height: 48px;
-      max-width: 100%;
+    .yt-thumb-box img {
+      width: 88px;
+      height: 50px;
       object-fit: cover;
       display: block;
     }
     .yt-thumb-fallback {
-      font-size: 0.65rem;
+      width: 88px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
       font-weight: 700;
       color: #e2e8f0;
-      text-align: center;
     }
-    .yt-playlist-meta {
-      flex: 1;
+    .yt-meta-col {
       min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.12rem;
     }
     .yt-item-badge {
+      display: block;
       font-size: 0.64rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: #64748b;
+      margin-bottom: 0.15rem;
     }
-    .yt-playlist-btn.active .yt-item-badge {
+    .yt-playlist-row.active .yt-item-badge {
       color: #0f766e;
     }
     .yt-item-title {
@@ -305,7 +295,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       font-size: 0.8rem;
       font-weight: 700;
       color: #0f172a;
-      line-height: 1.3;
+      line-height: 1.32;
     }
     .article-reader-card {
       background: #fff;
@@ -625,24 +615,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         if (captionEl) captionEl.textContent = vid.caption || '';
         if (extLinkEl) extLinkEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(targetId);
 
-        playlistEl.querySelectorAll('.yt-playlist-btn').forEach((btn, bIdx) => {
+        playlistEl.querySelectorAll('.yt-playlist-row').forEach((btn, bIdx) => {
           btn.classList.toggle('active', bIdx === idx);
         });
       };
 
       playlistEl.replaceChildren();
       const countEl = document.getElementById('ytPlaylistCount');
-      if (countEl) countEl.textContent = list.length + (list.length === 1 ? ' Video' : ' Video');
+      if (countEl) countEl.textContent = list.length + ' Video';
 
       list.forEach((vid, idx) => {
         const cleanId = extractYoutubeId(vid.youtube_id || vid.video_id || vid.youtube_url || vid.url || vid.id);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'yt-playlist-btn' + (idx === 0 ? ' active' : '');
-        btn.dataset.ytIndex = String(idx);
+        const row = document.createElement('div');
+        row.setAttribute('role', 'button');
+        row.tabIndex = 0;
+        row.className = 'yt-playlist-row' + (idx === 0 ? ' active' : '');
+        row.dataset.ytIndex = String(idx);
 
-        const thumbBox = document.createElement('span');
-        thumbBox.className = 'yt-thumb-mini';
+        const thumbBox = document.createElement('div');
+        thumbBox.className = 'yt-thumb-box';
 
         if (cleanId) {
           const thumbImg = document.createElement('img');
@@ -651,40 +642,46 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           thumbImg.loading = 'lazy';
           thumbImg.addEventListener('error', () => {
             thumbBox.replaceChildren();
-            const fb = document.createElement('span');
+            const fb = document.createElement('div');
             fb.className = 'yt-thumb-fallback';
             fb.textContent = 'TV';
             thumbBox.appendChild(fb);
           });
           thumbBox.appendChild(thumbImg);
         } else {
-          const fb = document.createElement('span');
+          const fb = document.createElement('div');
           fb.className = 'yt-thumb-fallback';
           fb.textContent = 'TV';
           thumbBox.appendChild(fb);
         }
 
-        const metaBox = document.createElement('span');
-        metaBox.className = 'yt-playlist-meta';
+        const metaCol = document.createElement('div');
+        metaCol.className = 'yt-meta-col';
 
-        const badge = document.createElement('span');
+        const badge = document.createElement('div');
         badge.className = 'yt-item-badge';
         badge.textContent = '#' + (idx + 1) + (idx === 0 ? ' · Aktif' : '');
 
-        const heading = document.createElement('span');
+        const heading = document.createElement('div');
         heading.className = 'yt-item-title';
         heading.textContent = vid.title || '';
 
-        metaBox.appendChild(badge);
-        metaBox.appendChild(heading);
+        metaCol.appendChild(badge);
+        metaCol.appendChild(heading);
 
-        btn.appendChild(thumbBox);
-        btn.appendChild(metaBox);
-        btn.addEventListener('click', () => {
-          selectVideo(Number(btn.dataset.ytIndex));
+        row.appendChild(thumbBox);
+        row.appendChild(metaCol);
+
+        const handleSelect = () => selectVideo(Number(row.dataset.ytIndex));
+        row.addEventListener('click', handleSelect);
+        row.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            handleSelect();
+          }
         });
 
-        playlistEl.appendChild(btn);
+        playlistEl.appendChild(row);
       });
       selectVideo(0);
     }
