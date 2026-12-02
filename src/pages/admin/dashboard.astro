@@ -603,7 +603,10 @@
         document.getElementById('articleAuthor').value = profile.full_name;
       }
 
-      await refreshAllData();
+      authLoader.style.display = 'none';
+      dashboardContent.style.display = 'block';
+
+      refreshAllData();
 
       authLoader.style.display = 'none';
       dashboardContent.style.display = 'block';
