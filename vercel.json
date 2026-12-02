@@ -1,0 +1,16 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/dakwah",
+      "has": [
+        {
+          "type": "query",
+          "key": "artikel"
+        }
+      ],
+      "destination": "/api/dakwah-share"
+    }
+  ]
+}
