@@ -134,14 +134,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     .yt-showcase-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-      gap: 1.35rem;
+      grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.95fr);
+      gap: 1.25rem;
       align-items: start;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 1.35rem;
-      box-shadow: 0 14px 28px -18px rgba(15, 23, 42, 0.25);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.25);
     }
     @media (max-width: 900px) {
       .yt-showcase-grid {
@@ -151,11 +151,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     .yt-player-frame {
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       background: #0f172a;
       border: 1px solid #1e293b;
-      box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.45);
     }
     .yt-player-frame iframe {
       width: 100%;
@@ -169,128 +168,144 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-top: 1rem;
-      padding-top: 0.95rem;
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
       border-top: 1px solid #e2e8f0;
     }
     .yt-watch-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.48rem 0.9rem;
-      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
       background: #0f766e;
       color: #ffffff;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
-      transition: background 0.2s, transform 0.15s;
+      transition: background 0.2s;
     }
     .yt-watch-btn:hover {
       background: #115e59;
-      transform: translateY(-1px);
     }
     .yt-playlist-panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.75rem;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
+      gap: 0.55rem;
+    }
+    .yt-playlist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #e2e8f0;
     }
     .yt-playlist-heading {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #475569;
-      margin: 0 0 0.15rem;
+      color: #0f172a;
+      margin: 0;
+    }
+    .yt-playlist-count {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+    }
+    .yt-playlist-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 0.15rem;
     }
     .yt-playlist-btn {
       width: 100%;
       text-align: left;
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      padding: 0.45rem 0.55rem;
       cursor: pointer;
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 0.8rem;
-      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.15s;
+      gap: 0.6rem;
+      transition: border-color 0.18s, background 0.18s;
     }
     .yt-playlist-btn:hover {
       border-color: #0f766e;
       background: #f8fafc;
-      transform: translateY(-1px);
     }
     .yt-playlist-btn.active {
       border-color: #0f766e;
       background: #f0fdfa;
-      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+      box-shadow: inset 3px 0 0 #0f766e;
     }
     .yt-thumb-mini {
-      width: 112px;
-      aspect-ratio: 16 / 9;
-      flex: 0 0 112px;
-      border-radius: 7px;
+      width: 84px;
+      height: 48px;
+      min-width: 84px;
+      max-width: 84px;
+      flex: 0 0 84px;
+      border-radius: 5px;
       overflow: hidden;
       background: #0f172a;
       border: 1px solid #cbd5e1;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
     .yt-thumb-mini img {
-      width: 100%;
-      height: 100%;
+      width: 84px;
+      height: 48px;
+      max-width: 100%;
       object-fit: cover;
       display: block;
     }
     .yt-thumb-fallback {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
       color: #e2e8f0;
       text-align: center;
-      padding: 0.2rem;
     }
     .yt-playlist-meta {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.12rem;
     }
     .yt-item-badge {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 0.14rem 0.45rem;
-      border-radius: 4px;
-      background: #e2e8f0;
-      color: #334155;
+      color: #64748b;
     }
     .yt-playlist-btn.active .yt-item-badge {
-      background: #0f766e;
-      color: #ffffff;
+      color: #0f766e;
     }
     .yt-item-title {
-      display: block;
-      font-size: 0.88rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.8rem;
       font-weight: 700;
       color: #0f172a;
-      line-height: 1.35;
-    }
-    .yt-item-sub {
-      display: block;
-      font-size: 0.76rem;
-      color: #64748b;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.3;
     }
     .article-reader-card {
       background: #fff;
@@ -525,8 +540,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
           <div class="yt-now-playing-bar">
             <div style="flex:1; min-width:220px;">
-              <span style="display:inline-block; font-size:0.7rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:#0f766e; margin-bottom:0.25rem;">
-                Sedang Diputar
+              <span style="display:inline-block; font-size:0.7rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:#0f766e; margin-bottom:0.2rem;">
+                Sabilurrohman TV · Sedang Diputar
               </span>
               <strong id="ytActiveTitle" style="font-size:1.05rem; color:#0f172a; display:block; line-height:1.35;">Ground Breaking MAHAD TAHFIZHUL QURAN SABILURROHMAN Kauman Wiradesa Pekalongan</strong>
               <span id="ytActiveCaption" style="font-size:0.84rem; color:#475569; display:block; margin-top:0.25rem; line-height:1.55;">Dokumentasi kegiatan &amp; kajian Masjid Sabilurrohman.</span>
@@ -537,10 +552,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
         </div>
 
-        <div class="yt-playlist-panel">
-          <p class="yt-playlist-heading">Daftar Tayangan Masjid</p>
-          <div id="ytPlaylistContainer" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
-        </div>
+        <aside class="yt-playlist-panel" aria-label="Playlist Sabilurrohman TV">
+          <div class="yt-playlist-header">
+            <p class="yt-playlist-heading">Playlist Sabilurrohman TV</p>
+            <span id="ytPlaylistCount" class="yt-playlist-count">1 Video</span>
+          </div>
+          <div id="ytPlaylistContainer" class="yt-playlist-scroll"></div>
+        </aside>
       </div>
     </div>
   </section>
@@ -613,6 +631,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       };
 
       playlistEl.replaceChildren();
+      const countEl = document.getElementById('ytPlaylistCount');
+      if (countEl) countEl.textContent = list.length + (list.length === 1 ? ' Video' : ' Video');
+
       list.forEach((vid, idx) => {
         const cleanId = extractYoutubeId(vid.youtube_id || vid.video_id || vid.youtube_url || vid.url || vid.id);
         const btn = document.createElement('button');
@@ -625,21 +646,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         if (cleanId) {
           const thumbImg = document.createElement('img');
-          thumbImg.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(cleanId) + '/hqdefault.jpg';
+          thumbImg.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(cleanId) + '/mqdefault.jpg';
           thumbImg.alt = vid.title || 'Thumbnail Video YouTube';
           thumbImg.loading = 'lazy';
           thumbImg.addEventListener('error', () => {
             thumbBox.replaceChildren();
             const fb = document.createElement('span');
             fb.className = 'yt-thumb-fallback';
-            fb.textContent = 'YouTube';
+            fb.textContent = 'TV';
             thumbBox.appendChild(fb);
           });
           thumbBox.appendChild(thumbImg);
         } else {
           const fb = document.createElement('span');
           fb.className = 'yt-thumb-fallback';
-          fb.textContent = 'YouTube';
+          fb.textContent = 'TV';
           thumbBox.appendChild(fb);
         }
 
@@ -648,19 +669,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         const badge = document.createElement('span');
         badge.className = 'yt-item-badge';
-        badge.textContent = idx === 0 ? 'Tayangan #' + (idx + 1) : 'Video #' + (idx + 1);
+        badge.textContent = '#' + (idx + 1) + (idx === 0 ? ' · Aktif' : '');
 
-        const heading = document.createElement('strong');
+        const heading = document.createElement('span');
         heading.className = 'yt-item-title';
         heading.textContent = vid.title || '';
 
-        const subCaption = document.createElement('span');
-        subCaption.className = 'yt-item-sub';
-        subCaption.textContent = vid.caption || 'Masjid Sabilurrohman';
-
         metaBox.appendChild(badge);
         metaBox.appendChild(heading);
-        metaBox.appendChild(subCaption);
 
         btn.appendChild(thumbBox);
         btn.appendChild(metaBox);
