@@ -229,10 +229,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <!-- Filter Album & Jenis Arsip -->
       <div class="gal-toolbar" aria-label="Filter Album Galeri">
-        <div id="albumFilterPills" class="gal-filter-pills">
-          <button type="button" class="gal-pill active" data-album-filter="ALL">Semua Album</button>
-          <button type="button" class="gal-pill" data-album-filter="VIDEO_ONLY">Arsip Video</button>
-        </div>
+        <div id="albumFilterPills" class="gal-filter-pills" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;"></div>
         <span id="galTotalCounter" class="gal-counter-chip">Memuat arsip...</span>
       </div>
 
@@ -455,6 +452,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         const badge = document.createElement('span');
         badge.className = 'gal-album-badge';
+        badge.style.display = 'inline-block';
         badge.textContent = items.length + ' Item';
 
         titleGroup.appendChild(h2);
@@ -483,6 +481,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           const isVid = item.type === 'youtube' || item.type === 'video-file';
           const typeBadge = document.createElement('span');
           typeBadge.className = 'gal-media-type-badge' + (isVid ? ' video' : '');
+          typeBadge.style.display = 'inline-block';
           typeBadge.textContent = isVid ? 'Video Arsip' : 'Foto';
           thumbWrap.appendChild(typeBadge);
 
@@ -538,6 +537,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       });
     }
 
+    function applyPillVisual(btn, isActive) {
+      if (isActive) {
+        btn.classList.add('active');
+        btn.style.cssText = 'display:inline-flex; align-items:center; justify-content:center; padding:7px 15px; border-radius:999px; font-size:12.5px; font-weight:700; line-height:1.2; color:#ffffff; background:#0f766e; border:1px solid #0f766e; cursor:pointer; box-shadow:0 4px 10px -4px rgba(15,118,110,0.65); transition:all 0.15s ease;';
+      } else {
+        btn.classList.remove('active');
+        btn.style.cssText = 'display:inline-flex; align-items:center; justify-content:center; padding:7px 15px; border-radius:999px; font-size:12.5px; font-weight:600; line-height:1.2; color:#334155; background:#f1f5f9; border:1px solid #cbd5e1; cursor:pointer; box-shadow:none; transition:all 0.15s ease;';
+      }
+    }
+
     function buildFilterPills() {
       const pillsWrap = document.getElementById('albumFilterPills');
       if (!pillsWrap) return;
@@ -554,14 +563,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       presets.forEach((p) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'gal-pill' + (activeFilter === p.key ? ' active' : '');
+        btn.className = 'gal-pill';
         btn.textContent = p.label;
+        applyPillVisual(btn, activeFilter === p.key);
+
         btn.addEventListener('click', () => {
           activeFilter = p.key;
-          pillsWrap.querySelectorAll('.gal-pill').forEach((el) => el.classList.remove('active'));
-          btn.classList.add('active');
+          pillsWrap.querySelectorAll('button').forEach((el) => {
+            applyPillVisual(el, el === btn);
+          });
           renderAlbumsView();
         });
+
         pillsWrap.appendChild(btn);
       });
     }
@@ -569,7 +582,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     async function initGalleryAlbums() {
       const combined = [];
 
-      // 1. Ambil foto & media dari tabel galleries
       const { data: galleryRows } = await supabase
         .from('galleries')
         .select('*')
@@ -616,7 +628,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         });
       }
 
-      // 2. Ambil arsip video dari tabel youtube_videos
       const { data: ytRows } = await supabase
         .from('youtube_videos')
         .select('*')
@@ -643,7 +654,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           });
       }
 
-      // 3. Gabungkan album bawaan Lingkungan & Fasilitas Masjid
       combined.push(...staticEnvironmentAlbum.items);
 
       allMediaItems = combined;
