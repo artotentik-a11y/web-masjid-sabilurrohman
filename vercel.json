@@ -4,12 +4,6 @@
   "rewrites": [
     {
       "source": "/dakwah",
-      "has": [
-        {
-          "type": "query",
-          "key": "artikel"
-        }
-      ],
       "destination": "/api/dakwah-share"
     }
   ]

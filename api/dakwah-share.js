@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE_ORIGIN = 'https://masjidsabilurrohman.or.id';
+const SITE_ORIGIN = 'https://web-masjid-sabilurrohman.vercel.app';
 const DEFAULT_IMAGE = `${SITE_ORIGIN}/images/mosque-hero.webp`;
 const DEFAULT_TITLE = 'Dakwah & Artikel — Masjid Sabilurrohman Kauman Wiradesa';
 const DEFAULT_DESC = 'Portal dakwah, khutbah Jumat, dan kajian keislaman Masjid Sabilurrohman Kauman Wiradesa.';
@@ -14,21 +14,44 @@ function escapeAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
-function extractFirstParagraph(content) {
-  if (!content) return DEFAULT_DESC;
-  const plain = String(content)
+function extractFirstParagraph(article) {
+  const raw =
+    article.excerpt ||
+    article.summary ||
+    article.deskripsi ||
+    article.ringkasan ||
+    article.content ||
+    article.body ||
+    article.isi ||
+    '';
+
+  if (!raw) return DEFAULT_DESC;
+
+  const htmlParagraphMatch = String(raw).match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+  const sourceText = htmlParagraphMatch ? htmlParagraphMatch[1] : String(raw);
+
+  const plain = sourceText
     .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+
   if (!plain) return DEFAULT_DESC;
-  const sentences = plain.split(/(?<=[.!?])\s+/);
-  const firstPart = sentences.slice(0, 2).join(' ').trim() || plain;
-  return firstPart.length > 190 ? `${firstPart.slice(0, 187).trim()}...` : firstPart;
+  return plain.length > 195 ? `${plain.slice(0, 192).trim()}...` : plain;
 }
 
-function resolveImageUrl(rawUrl) {
+function resolveImageUrl(article) {
+  const rawUrl =
+    article.image_url ||
+    article.cover_url ||
+    article.thumbnail_url ||
+    article.gambar_url ||
+    article.foto_url ||
+    '';
+
   if (!rawUrl || typeof rawUrl !== 'string') return DEFAULT_IMAGE;
   const trimmed = rawUrl.trim();
+  if (!trimmed) return DEFAULT_IMAGE;
   if (/^https?:\/\//i.test(trimmed)) return trimmed;
   return `${SITE_ORIGIN}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
 }
@@ -75,24 +98,25 @@ export default async function handler(req, res) {
     return;
   }
 
-  const artikelParam = (req.query && req.query.artikel) ? String(req.query.artikel) : '';
+  const reqUrl = new URL(req.url || '/dakwah', SITE_ORIGIN);
+  const artikelParam = (req.query && req.query.artikel)
+    ? String(req.query.artikel)
+    : (reqUrl.searchParams.get('artikel') || '');
+
   if (!artikelParam) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.setHeader('Cache-Control', 'public, max-age=120');
     res.status(200).send(html);
     return;
   }
 
   const article = await fetchArticleByParam(artikelParam);
-  const title = article && article.title
-    ? `${article.title} — Masjid Sabilurrohman Kauman Wiradesa`
+  const rawTitle = article && (article.title || article.judul) ? String(article.title || article.judul) : '';
+  const title = rawTitle
+    ? `${rawTitle} — Masjid Sabilurrohman Kauman Wiradesa`
     : DEFAULT_TITLE;
-  const description = article
-    ? extractFirstParagraph(article.content || article.excerpt || article.summary || '')
-    : DEFAULT_DESC;
-  const imageUrl = article
-    ? resolveImageUrl(article.image_url || article.cover_url || article.thumbnail_url || '')
-    : DEFAULT_IMAGE;
+  const description = article ? extractFirstParagraph(article) : DEFAULT_DESC;
+  const imageUrl = article ? resolveImageUrl(article) : DEFAULT_IMAGE;
   const pageUrl = `${SITE_ORIGIN}/dakwah?artikel=${encodeURIComponent(artikelParam)}`;
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttr(title)}</title>`);
@@ -126,6 +150,6 @@ export default async function handler(req, res) {
   );
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, max-age=120');
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.status(200).send(html);
 }
