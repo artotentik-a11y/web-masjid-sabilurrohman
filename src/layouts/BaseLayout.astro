@@ -2,10 +2,15 @@
 // src/layouts/BaseLayout.astro
 const {
   title = 'Masjid Sabilurrohman',
-  description = 'Website resmi Masjid Sabilurrohman Kauman Wiradesa. Pusat ibadah, dakwah, pendidikan Al-Qur’an, dan pemberdayaan umat.'
+  description = 'Website resmi Masjid Sabilurrohman Kauman Wiradesa. Pusat ibadah, dakwah, pendidikan Al-Qur’an, dan pemberdayaan umat.',
+  image = '/images/mosque-hero.webp'
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const siteOrigin = 'https://masjidsabilurrohman.or.id';
+const fullTitle = `${title} — Masjid Sabilurrohman Kauman Wiradesa`;
+const ogImageUrl = image.startsWith('http') ? image : `${siteOrigin}${image.startsWith('/') ? '' : '/'}${image}`;
+const canonicalUrl = `${siteOrigin}${currentPath}`;
 
 const navItems = [
   { href: '/', label: 'Beranda' },
@@ -25,9 +30,20 @@ const navItems = [
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title} — Masjid Sabilurrohman Kauman Wiradesa</title>
+  <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="icon" type="image/png" href="/images/logo-sabilurrohman.png" />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Masjid Sabilurrohman Kauman Wiradesa" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
   <style is:global>
     :root {
       --primary: #1d4ed8;        /* Biru Utama (tombol, strip identitas, judul aksen) */
