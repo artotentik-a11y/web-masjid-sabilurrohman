@@ -695,13 +695,14 @@
       reader.readAsDataURL(file);
     });
 
-    [articleForm, agendaForm, galleryForm].forEach((frm) => {
-      frm?.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        const activeForm = e.target?.closest?.('#articleForm, #agendaForm, #galleryForm');
+        if (activeForm) {
           e.preventDefault();
-          frm.requestSubmit();
+          activeForm.requestSubmit();
         }
-      });
+      }
     });
 
 
