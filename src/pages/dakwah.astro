@@ -167,6 +167,47 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .yt-thumb-mini {
+      width: 96px;
+      aspect-ratio: 16 / 9;
+      flex: 0 0 96px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .yt-thumb-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .yt-thumb-fallback {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 0.2rem;
+    }
+    .yt-playlist-meta {
+      flex: 1;
+      min-width: 0;
+    }
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
       padding: 0.75rem 0.9rem;
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
@@ -476,31 +517,60 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       const playlistEl = document.getElementById('ytPlaylistContainer');
       const iframeEl = document.getElementById('ytPlayerFrame');
       const titleEl = document.getElementById('ytActiveTitle');
-      const captionEl = document.getElementById('ytActiveCaption');
-      const extLinkEl = document.getElementById('ytWatchExternalLink');
-
-      const list = (videos && videos.length > 0) ? videos : ytVideos;
-      if (!playlistEl || list.length === 0) return;
-
-      const selectVideo = (idx) => {
-        const vid = list[idx];
-        if (!vid) return;
+      const captionEl = doc      list.forEach((vid, idx) => {
         const cleanId = extractYoutubeId(vid.youtube_id || vid.id);
-        if (iframeEl) iframeEl.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(cleanId);
-        if (titleEl) titleEl.textContent = vid.title;
-        if (captionEl) captionEl.textContent = vid.caption || '';
-        if (extLinkEl) extLinkEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(cleanId);
-
-        playlistEl.querySelectorAll('.yt-playlist-btn').forEach((btn, bIdx) => {
-          btn.classList.toggle('active', bIdx === idx);
-        });
-      };
-
-      playlistEl.replaceChildren();
-      list.forEach((vid, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'yt-playlist-btn' + (idx === 0 ? ' active' : '');
+        btn.dataset.ytIndex = String(idx);
+
+        const thumbBox = document.createElement('span');
+        thumbBox.className = 'yt-thumb-mini';
+
+        const thumbImg = document.createElement('img');
+        thumbImg.src = cleanId ? 'https://i.ytimg.com/vi/' + encodeURIComponent(cleanId) + '/hqdefault.jpg' : '';
+        thumbImg.alt = vid.title || 'Thumbnail Video YouTube';
+        thumbImg.loading = 'lazy';
+        thumbImg.addEventListener('error', () => {
+          thumbBox.replaceChildren();
+          const fb = document.createElement('span');
+          fb.className = 'yt-thumb-fallback';
+          fb.textContent = 'YouTube';
+          thumbBox.appendChild(fb);
+        });
+        thumbBox.appendChild(thumbImg);
+
+        const metaBox = document.createElement('span');
+        metaBox.className = 'yt-playlist-meta';
+
+        const label = document.createElement('span');
+        label.style.display = 'block';
+        label.style.fontSize = '0.7rem';
+        label.style.fontWeight = '700';
+        label.style.color = 'var(--primary, #0f766e)';
+        label.style.textTransform = 'uppercase';
+        label.style.marginBottom = '0.15rem';
+        label.textContent = 'Video #' + (idx + 1);
+
+        const heading = document.createElement('strong');
+        heading.style.display = 'block';
+        heading.style.fontSize = '0.9rem';
+        heading.style.color = '#0f172a';
+        heading.style.lineHeight = '1.35';
+        heading.textContent = vid.title || '';
+
+        metaBox.appendChild(label);
+        metaBox.appendChild(heading);
+
+        btn.appendChild(thumbBox);
+        btn.appendChild(metaBox);
+        btn.addEventListener('click', () => {
+          selectVideo(Number(btn.dataset.ytIndex));
+        });
+
+        playlistEl.appendChild(btn);
+      });
+ve' : '');
         btn.dataset.ytIndex = String(idx);
 
         const label = document.createElement('span');
