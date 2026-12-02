@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE_ORIGIN = 'https://web-masjid-sabilurrohman.vercel.app';
+const SITE_ORIGIN = 'https://masjidsabilurrohman.or.id';
 const DEFAULT_IMAGE = `${SITE_ORIGIN}/images/mosque-hero.webp`;
 const DEFAULT_TITLE = 'Dakwah & Artikel — Masjid Sabilurrohman Kauman Wiradesa';
 const DEFAULT_DESC = 'Portal dakwah, khutbah Jumat, dan kajian keislaman Masjid Sabilurrohman Kauman Wiradesa.';
