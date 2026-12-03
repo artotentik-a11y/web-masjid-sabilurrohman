@@ -367,14 +367,16 @@ const todayPrayerList = [
     .c-box {
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 0.32rem 0.28rem;
+      padding: 0.32rem 0.26rem;
       min-height: 60px;
       min-width: 0;
       background: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 0.16rem;
       box-sizing: border-box;
+      overflow: hidden;
     }
     .c-box.empty {
       background: #f8fafc;
@@ -393,8 +395,9 @@ const todayPrayerList = [
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.1rem;
+      gap: 0.12rem;
       line-height: 1;
+      min-width: 0;
     }
     .c-masehi {
       font-size: 0.78rem;
@@ -405,14 +408,15 @@ const todayPrayerList = [
     .c-today-flag {
       background: #f26522;
       color: #ffffff;
-      font-size: 0.5rem;
+      font-size: 0.48rem;
       font-weight: 800;
-      padding: 0.08rem 0.24rem;
+      padding: 0.08rem 0.22rem;
       border-radius: 4px;
       line-height: 1;
+      white-space: nowrap;
     }
     .c-hijri {
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       font-weight: 700;
       color: #0b3d91;
       line-height: 1.15;
@@ -421,7 +425,7 @@ const todayPrayerList = [
       text-overflow: ellipsis;
     }
     .c-pas {
-      font-size: 0.52rem;
+      font-size: 0.5rem;
       font-weight: 700;
       color: #64748b;
       line-height: 1.1;
