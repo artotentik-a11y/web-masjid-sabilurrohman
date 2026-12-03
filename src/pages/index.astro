@@ -1,237 +1,762 @@
----
+﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { supabase } from '../lib/supabase.js';
+
+export const prerender = false;
+
+const prayerTimes = [
+  { name: 'Subuh', time: '04:12' },
+  { name: 'Dzuhur', time: '11:38' },
+  { name: 'Ashar', time: '15:02' },
+  { name: 'Maghrib', time: '17:54' },
+  { name: 'Isya', time: '19:07' },
+];
+
+const pillars = [
+  {
+    tag: 'Ibadah & Pembinaan',
+    title: 'Agenda & Kajian Rutin',
+    desc: 'Jadwal shalat berjamaah, kajian tematik, dan pembinaan keislaman untuk jamaah Masjid Sabilurrohman.',
+    href: '/agenda',
+    cta: 'Lihat Agenda',
+  },
+  {
+    tag: 'Syiar & Literasi',
+    title: 'Dakwah & Artikel',
+    desc: 'Kumpulan tulisan, risalah kajian, dan gagasan pembinaan umat yang mudah dibaca dan dibagikan.',
+    href: '/dakwah',
+    cta: 'Buka Rubrik Dakwah',
+  },
+  {
+    tag: 'Kelembagaan',
+    title: 'Profil & Unit Masjid',
+    desc: 'Kenali sejarah takmir, struktur pengelolaan, serta unit-unit pelayanan jamaah di Kauman Wiradesa.',
+    href: '/profil',
+    cta: 'Jelajahi Profil',
+  },
+  {
+    tag: 'Kedermawanan',
+    title: 'Infaq & Laporan',
+    desc: 'Salurkan dukungan program masjid dan pantau keterbukaan laporan kegiatan serta pengelolaan dana.',
+    href: '/infaq',
+    cta: 'Salurkan Infaq',
+  },
+];
+
+const fallbackArticles = [
+  {
+    id: '',
+    title: 'Menghidupkan Majelis Ilmu dan Keteladanan di Lingkungan Masjid',
+    excerpt: 'Ruang perjumpaan jamaah untuk menguatkan pemahaman agama, ukhuwah, dan kepedulian sosial sehari-hari.',
+    image_url: '/images/mosque-hero.webp',
+    category: 'Dakwah',
+  },
+  {
+    id: '',
+    title: 'Merawat Tradisi Ibadah dan Pembinaan Jamaah Lintas Generasi',
+    excerpt: 'Langkah berkelanjutan menghadirkan masjid yang terbuka, menenangkan, dan relevan bagi seluruh lapisan warga.',
+    image_url: '/images/mosque-hero.webp',
+    category: 'Pembinaan',
+  },
+  {
+    id: '',
+    title: 'Transparansi Program dan Layanan Sosial Kemasyarakatan',
+    excerpt: 'Komitmen pengelolaan amanah jamaah melalui kegiatan rutin, pendidikan, dan pemberdayaan umat.',
+    image_url: '/images/mosque-hero.webp',
+    category: 'Program',
+  },
+];
+
+function cleanExcerpt(text = '', maxLen = 135) {
+  const plain = String(text || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!plain) return 'Publikasi dakwah dan informasi kegiatan Masjid Sabilurrohman Kauman Wiradesa.';
+  return plain.length > maxLen ? `${plain.slice(0, maxLen - 1).trim()}...` : plain;
+}
+
+let latestArticles = fallbackArticles;
+
+try {
+  const { data, error } = await supabase
+    .from('articles')
+    .select('*')
+    .eq('published', true)
+    .order('created_at', { ascending: false })
+    .limit(3);
+
+  if (!error && Array.isArray(data) && data.length > 0) {
+    latestArticles = data.map((row) => ({
+      id: row.id || '',
+      title: row.title || 'Artikel Dakwah Masjid Sabilurrohman',
+      excerpt: cleanExcerpt(
+        row.excerpt || row.summary || row.ringkasan || row.content || ''
+      ),
+      image_url:
+        row.image_url ||
+        row.cover_url ||
+        row.thumbnail_url ||
+        row.gambar_url ||
+        '/images/mosque-hero.webp',
+      category: row.category || row.kategori || 'Dakwah',
+    }));
+  }
+} catch {
+  latestArticles = fallbackArticles;
+}
 ---
-<BaseLayout
-  title="Beranda"
-  description="Website resmi Masjid Sabilurrohman Kauman Wiradesa. Pusat ibadah, dakwah, pendidikan Al-Qur’an, dan pemberdayaan umat."
->
-  <!-- Hero Utama -->
-  <section class="home-hero">
-    <div class="container home-hero-grid">
-      <div class="home-hero-copy">
-        <span class="eyebrow">Masjid Sabilurrohman · Kauman, Wiradesa</span>
-        <h1>Rumah ibadah.<br/><em>Rumah tumbuhnya</em> kebaikan.</h1>
-        <p>
-          Menjadi pusat ibadah, dakwah, pendidikan, dan pemberdayaan umat.
-          Bersama jamaah, kita hidupkan masjid sebagai ruang belajar, bertumbuh, dan berbagi manfaat.
-        </p>
-        <div class="actions">
-          <a href="/profil" class="btn btn-primary">Mengenal Masjid ↗</a>
-          <a href="/infaq" class="btn btn-outline">Dukung kegiatan masjid</a>
-        </div>
-        <div class="hero-caption">
-          <span class="caption-dot"></span>
-          <span>Pusat Pemberdayaan Umat menuju Ridho Allah</span>
-        </div>
-      </div>
 
-      <div class="home-hero-media">
-        <img src="/images/mosque-hero.webp" alt="Tampak depan Masjid Sabilurrohman Kauman Wiradesa" />
-        <div class="hero-stamp">
-          <strong>RUANG</strong>
-          <span>IBADAH</span>
-          <span>& KEBAIKAN</span>
+<BaseLayout description="Website resmi Masjid Sabilurrohman Kauman Wiradesa. Pusat ibadah, dakwah, pembinaan jamaah, dan pelayanan umat." image="/images/mosque-hero.webp" title="Beranda">
+  <div class="sr-page">
+    <section class="sr-prayer-strip" aria-label="Jadwal Waktu Shalat">
+      <div class="sr-container sr-prayer-inner">
+        <div class="sr-prayer-meta">
+          <span class="sr-badge">Kauman • Wiradesa</span>
+          <span class="sr-prayer-note">Waktu Shalat Harian (WIB)</span>
         </div>
-        <div class="hero-image-label">
-          <strong>MASJID SABILURROHMAN</strong>
-          <span>Kauman · Wiradesa</span>
+        <div class="sr-prayer-list">
+          {prayerTimes.map((item) => (
+            <div class="sr-prayer-item">
+              <span class="sr-prayer-name">{item.name}</span>
+              <strong class="sr-prayer-time">{item.time}</strong>
+            </div>
+          ))}
         </div>
+        <a href="/agenda" class="sr-prayer-link">Agenda &amp; Kajian →</a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Strip Identitas -->
-  <section class="identity-strip">
-    <div class="container identity-inner">
-      <div>
-        <span class="identity-number">01</span>
-        <div>
-          <strong>Masjid sebagai pusat ibadah</strong>
-          <small>Ruang salat berjamaah dan kegiatan ibadah harian</small>
-        </div>
-      </div>
-      <div>
-        <span class="identity-number">02</span>
-        <div>
-          <strong>Pusat dakwah dan pendidikan</strong>
-          <small>Kajian rutin, literasi, dan pendidikan Al-Qur’an</small>
-        </div>
-      </div>
-      <div>
-        <span class="identity-number">03</span>
-        <div>
-          <strong>Pemberdayaan umat</strong>
-          <small>Pelayanan sosial, santunan, dan kemanusiaan</small>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tentang Kami -->
-  <section class="section">
-    <div class="container about-grid">
-      <div class="about-photo-wrap">
-        <img src="/images/prayer-hall.webp" alt="Ruang utama salat Masjid Sabilurrohman" />
-        <span class="photo-index">Ruang utama salat Masjid Sabilurrohman Kauman Wiradesa</span>
-      </div>
-      <div class="about-copy">
-        <span class="eyebrow">Tentang Kami</span>
-        <h2>Memakmurkan masjid, memberdayakan umat.</h2>
-        <p>
-          Masjid Sabilurrohman Kauman merupakan rumah ibadah sekaligus pusat pembinaan keislaman
-          masyarakat Kauman dan sekitarnya di Kecamatan Wiradesa, Kabupaten Pekalongan.
-        </p>
-        <p>
-          Dengan semangat kebersamaan, takmir bersama seluruh unit amal usaha berupaya menghadirkan
-          layanan ibadah yang nyaman, kajian keilmuan yang mencerahkan, serta program sosial yang menyentuh kebutuhan jamaah.
-        </p>
-        <blockquote>
-          “Hanyalah yang memakmurkan masjid-masjid Allah ialah orang-orang yang beriman kepada Allah dan hari kemudian...”
-          <cite>— QS. At-Taubah: 18</cite>
-        </blockquote>
-        <a href="/profil" class="text-link">Baca sejarah & profil lengkap →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Unit & Lembaga -->
-  <section class="section section-warm">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Unit & Lembaga</span>
-          <h2>Pilar penggerak dakwah & pendidikan</h2>
-        </div>
-        <p>Berbagai unit kegiatan yang bersinergi menghidupkan suasana keilmuan dan pelayanan jamaah.</p>
-      </div>
-
-      <div class="unit-grid">
-        <article class="unit-card">
-          <span class="unit-tag">Pendidikan Anak</span>
-          <h3>TPQ & Madrasah Diniyah</h3>
-          <p>Pembinaan baca tulis Al-Qur’an, hafalan surat pendek, dan penanaman akhlak mulia sejak dini.</p>
-        </article>
-        <article class="unit-card">
-          <span class="unit-tag">Kepemudaan</span>
-          <h3>IRMASA & IPM Kauman</h3>
-          <p>Wadah kreativitas remaja masjid dalam syiar Islam, bakti sosial, dan kajian kepemudaan.</p>
-        </article>
-        <article class="unit-card">
-          <span class="unit-tag">Kajian Muslimah</span>
-          <h3>Majelis Taklim Ibu-Ibu</h3>
-          <p>Forum silaturahmi, tadarus bersama, dan kajian fikih keluarga yang rutin diselenggarakan.</p>
-        </article>
-        <article class="unit-card">
-          <span class="unit-tag">Layanan Sosial</span>
-          <h3>UPZ & Pelayanan Umat</h3>
-          <p>Pengelolaan zakat, infaq, sedekah, serta layanan sosial dan kemanusiaan bagi warga sekitar.</p>
-        </article>
-      </div>
-
-      <div style="margin-top: 2rem;">
-        <a href="/unit" class="btn btn-outline">Lihat semua unit masjid →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Fasilitas Masjid -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Sarana & Prasarana</span>
-          <h2>Fasilitas penunjang kenyamanan jamaah</h2>
-        </div>
-        <p>Lingkungan masjid yang bersih, tertata, dan ramah bagi seluruh kalangan jamaah.</p>
-      </div>
-
-      <div class="facility-grid">
-        <article class="facility-card">
-          <div class="facility-image">
-            <img src="/images/prayer-hall.webp" alt="Ruang Utama Salat" />
-            <span>Ibadah</span>
+    <section class="sr-hero">
+      <div class="sr-container sr-hero-grid">
+        <div class="sr-hero-copy">
+          <p class="sr-eyebrow">Masjid Sabilurrohman • Kauman Wiradesa</p>
+          <h1 class="sr-hero-title">
+            Ruang Ibadah, Dakwah, dan Pembinaan Umat yang Terbuka
+          </h1>
+          <p class="sr-hero-desc">
+            Menghadirkan masjid sebagai pusat penguatan iman, majelis ilmu, dan khidmat sosial bagi jamaah serta masyarakat sekitar di Wiradesa, Kabupaten Pekalongan.
+          </p>
+          <div class="sr-hero-actions">
+            <a href="/dakwah" class="sr-btn sr-btn-primary">Baca Artikel Dakwah</a>
+            <a href="/infaq" class="sr-btn sr-btn-secondary">Dukung Program &amp; Infaq</a>
           </div>
-          <div class="facility-copy">
-            <h3>Ruang Utama Salat</h3>
-            <p>Area salat yang luas, sejuk, dan tertata rapi untuk kenyamanan ibadah harian maupun salat Jumat.</p>
+          <div class="sr-hero-highlights">
+            <div>
+              <strong>Kajian &amp; Majelis</strong>
+              <span>Pembinaan rutin jamaah</span>
+            </div>
+            <div>
+              <strong>Publikasi Dakwah</strong>
+              <span>Artikel &amp; risalah keislaman</span>
+            </div>
+            <div>
+              <strong>Pelayanan Terbuka</strong>
+              <span>Unit, galeri &amp; laporan</span>
+            </div>
           </div>
-        </article>
-        <article class="facility-card">
-          <div class="facility-image">
-            <img src="/images/ablution.webp" alt="Tempat Wudu & Sanitasi" />
-            <span>Kebersihan</span>
-          </div>
-          <div class="facility-copy">
-            <h3>Area Wudu Terpisah</h3>
-            <p>Fasilitas tempat wudu dan toilet terpisah antara jamaah putra dan putri yang terjaga kebersihannya.</p>
-          </div>
-        </article>
-        <article class="facility-card">
-          <div class="facility-image">
-            <img src="/images/library.webp" alt="Perpustakaan & Ruang Kajian" />
-            <span>Literasi</span>
-          </div>
-          <div class="facility-copy">
-            <h3>Ruang Belajar & Literasi</h3>
-            <p>Sarana pendukung kegiatan mengaji anak-anak, diskusi keislaman, dan koleksi bacaan islami.</p>
-          </div>
-        </article>
-        <article class="facility-card">
-          <div class="facility-image">
-            <img src="/images/parking.webp" alt="Halaman & Area Parkir" />
-            <span>Akses</span>
-          </div>
-          <div class="facility-copy">
-            <h3>Halaman & Area Parkir</h3>
-            <p>Akses jalan yang mudah dijangkau dengan area parkir kendaraan yang aman bagi jamaah.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+        </div>
 
-  <!-- Sorotan Kegiatan -->
-  <section class="section activities-section">
-    <div class="container activities-grid">
-      <div class="activities-copy">
-        <span class="eyebrow" style="color: #fdba74;">Agenda & Syiar</span>
-        <h2>Menghidupkan masjid dengan kajian dan aksi sosial.</h2>
-        <p>
-          Ikuti jadwal pengajian rutin mingguan, kajian tematik bulanan, serta berbagai kegiatan sosial
-          dan peringatan hari besar Islam di Masjid Sabilurrohman.
-        </p>
-        <div class="actions">
-          <a href="/agenda" class="btn btn-light">Lihat Jadwal Agenda</a>
-          <a href="/dakwah" class="btn" style="border: 1.5px solid rgba(255,255,255,0.4); color: #fff;">Baca Artikel Dakwah</a>
+        <div class="sr-hero-visual">
+          <div class="sr-hero-card">
+            <img
+              src="/images/mosque-hero.webp"
+              alt="Suasana Masjid Sabilurrohman Kauman Wiradesa"
+              class="sr-hero-img"
+              loading="eager"
+            />
+            <div class="sr-hero-caption">
+              <span class="sr-caption-label">Pusat Aktivitas Jamaah</span>
+              <p class="sr-caption-text">
+                Terhubung dengan kegiatan ibadah, publikasi dakwah, dan informasi pengelolaan Masjid Sabilurrohman.
+              </p>
+              <div class="sr-caption-links">
+                <a href="/profil">Profil Masjid</a>
+                <a href="/unit">Unit Layanan</a>
+                <a href="/laporan">Laporan</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="activities-photos">
-        <img src="/images/irmasa.webp" alt="Kegiatan Remaja Masjid" />
-        <img src="/images/community-service.webp" alt="Bakti Sosial Masjid" />
-        <div class="activity-note">
-          <strong>Dokumentasi Kegiatan Jamaah</strong>
-          <span>Lihat arsip foto kegiatan masjid secara lengkap di halaman <a href="/galeri" style="text-decoration: underline;">Galeri</a>.</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Ajakan Infaq -->
-  <section class="section">
-    <div class="container">
-      <div class="donation-panel">
-        <div>
-          <span class="eyebrow">Infaq & Sedekah</span>
-          <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Ambil bagian dalam memakmurkan rumah Allah.</h2>
-          <p style="color: var(--muted); max-width: 580px;">
-            Dukungan infaq dan sedekah Anda disalurkan secara amanah untuk operasional ibadah, pendidikan Al-Qur’an, dan santunan sosial umat.
+    <section class="sr-section sr-section-alt" aria-labelledby="pillars-heading">
+      <div class="sr-container">
+        <div class="sr-section-head">
+          <div>
+            <p class="sr-eyebrow">Ekosistem Pelayanan</p>
+            <h2 id="pillars-heading" class="sr-section-title">Empat Pilar Khidmat Masjid</h2>
+          </div>
+          <p class="sr-section-sub">
+            Dirancang agar jamaah mudah mengakses informasi ibadah, bacaan dakwah, unit kegiatan, serta dukungan program.
           </p>
         </div>
-        <div class="donation-action">
-          <a href="/infaq" class="btn btn-primary">Salurkan Infaq Sekarang →</a>
-          <small>Laporan penerimaan & penyaluran dapat dipantau secara terbuka di menu <a href="/laporan" style="color: var(--primary); font-weight: 600;">Laporan</a>.</small>
+
+        <div class="sr-pillars-grid">
+          {pillars.map((pillar) => (
+            <article class="sr-pillar-card">
+              <span class="sr-pillar-tag">{pillar.tag}</span>
+              <h3 class="sr-pillar-title">{pillar.title}</h3>
+              <p class="sr-pillar-desc">{pillar.desc}</p>
+              <a href={pillar.href} class="sr-card-link">{pillar.cta} →</a>
+            </article>
+          ))}
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="sr-section" aria-labelledby="articles-heading">
+      <div class="sr-container">
+        <div class="sr-section-head">
+          <div>
+            <p class="sr-eyebrow">Publikasi &amp; Kajian Tulisan</p>
+            <h2 id="articles-heading" class="sr-section-title">Dakwah &amp; Artikel Terbaru</h2>
+          </div>
+          <a href="/dakwah" class="sr-btn sr-btn-ghost">Lihat Semua Artikel →</a>
+        </div>
+
+        <div class="sr-articles-grid">
+          {latestArticles.map((article) => {
+            const targetHref = article.id
+              ? `/dakwah?artikel=${encodeURIComponent(article.id)}`
+              : '/dakwah';
+            return (
+              <article class="sr-article-card">
+                <a href={targetHref} class="sr-article-media">
+                  <img
+                    src={article.image_url}
+                    alt={article.title}
+                    class="sr-article-img"
+                    loading="lazy"
+                  />
+                </a>
+                <div class="sr-article-body">
+                  <span class="sr-article-cat">{article.category}</span>
+                  <h3 class="sr-article-title">
+                    <a href={targetHref}>{article.title}</a>
+                  </h3>
+                  <p class="sr-article-excerpt">{article.excerpt}</p>
+                  <a href={targetHref} class="sr-card-link">Baca Selengkapnya →</a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="sr-section sr-cta-band">
+      <div class="sr-container sr-cta-box">
+        <div>
+          <p class="sr-eyebrow sr-eyebrow-light">Kolaborasi &amp; Kebaikan</p>
+          <h2 class="sr-cta-title">Mari Makmurkan Masjid dan Sebarkan Manfaat</h2>
+          <p class="sr-cta-desc">
+            Jelajahi galeri kegiatan, informasi kontak sekretariat, atau dukung program dakwah dan pelayanan umat Masjid Sabilurrohman.
+          </p>
+        </div>
+        <div class="sr-cta-actions">
+          <a href="/galeri" class="sr-btn sr-btn-light">Lihat Galeri</a>
+          <a href="/kontak" class="sr-btn sr-btn-outline-light">Hubungi Sekretariat</a>
+        </div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .sr-page {
+    --sr-bg: #ffffff;
+    --sr-surface: #f7f9f8;
+    --sr-ink: #11201a;
+    --sr-muted: #52635b;
+    --sr-border: #e2e8e5;
+    --sr-primary: #0f5132;
+    --sr-primary-dark: #093822;
+    --sr-accent: #198754;
+    background: var(--sr-bg);
+    color: var(--sr-ink);
+  }
+
+  .sr-container {
+    width: min(1160px, 100% - 2rem);
+    margin-inline: auto;
+  }
+
+  .sr-prayer-strip {
+    background: var(--sr-ink);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.75rem 0;
+    font-size: 0.875rem;
+  }
+
+  .sr-prayer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .sr-prayer-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .sr-badge {
+    background: rgba(25, 135, 84, 0.24);
+    color: #9be7c4;
+    border: 1px solid rgba(155, 231, 196, 0.3);
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .sr-prayer-note {
+    color: #cbd5d0;
+    font-size: 0.8rem;
+  }
+
+  .sr-prayer-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  .sr-prayer-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.45rem;
+  }
+
+  .sr-prayer-name {
+    color: #c7d4ce;
+    font-size: 0.78rem;
+  }
+
+  .sr-prayer-time {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+  }
+
+  .sr-prayer-link {
+    color: #9be7c4;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .sr-prayer-link:hover {
+    text-decoration: underline;
+  }
+
+  .sr-hero {
+    padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+    background: linear-gradient(180deg, #f4f8f6 0%, #ffffff 100%);
+  }
+
+  .sr-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  .sr-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sr-primary);
+    margin: 0 0 0.6rem;
+  }
+
+  .sr-hero-title {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 1rem;
+    color: var(--sr-ink);
+  }
+
+  .sr-hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--sr-muted);
+    margin: 0 0 1.5rem;
+    max-width: 58ch;
+  }
+
+  .sr-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 2rem;
+  }
+
+  .sr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.78rem 1.3rem;
+    border-radius: 0.65rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .sr-btn-primary {
+    background: var(--sr-primary);
+    color: #ffffff;
+  }
+
+  .sr-btn-primary:hover {
+    background: var(--sr-primary-dark);
+  }
+
+  .sr-btn-secondary {
+    background: #ffffff;
+    color: var(--sr-primary);
+    border: 1px solid #b8d3c5;
+  }
+
+  .sr-btn-secondary:hover {
+    background: #eef6f1;
+  }
+
+  .sr-btn-ghost {
+    color: var(--sr-primary);
+    background: #f1f7f4;
+    border: 1px solid #d5e6dd;
+    padding: 0.6rem 1rem;
+  }
+
+  .sr-btn-ghost:hover {
+    background: #e4f0ea;
+  }
+
+  .sr-hero-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sr-border);
+  }
+
+  .sr-hero-highlights strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--sr-ink);
+  }
+
+  .sr-hero-highlights span {
+    font-size: 0.8rem;
+    color: var(--sr-muted);
+  }
+
+  .sr-hero-card {
+    background: #ffffff;
+    border: 1px solid var(--sr-border);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(17, 32, 26, 0.07);
+  }
+
+  .sr-hero-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .sr-hero-caption {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .sr-caption-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--sr-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.35rem;
+  }
+
+  .sr-caption-text {
+    margin: 0 0 0.9rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--sr-muted);
+  }
+
+  .sr-caption-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .sr-caption-links a {
+    color: var(--sr-primary);
+    text-decoration: none;
+  }
+
+  .sr-caption-links a:hover {
+    text-decoration: underline;
+  }
+
+  .sr-section {
+    padding: clamp(3rem, 5.5vw, 4.5rem) 0;
+  }
+
+  .sr-section-alt {
+    background: var(--sr-surface);
+    border-top: 1px solid var(--sr-border);
+    border-bottom: 1px solid var(--sr-border);
+  }
+
+  .sr-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .sr-section-title {
+    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin: 0;
+    color: var(--sr-ink);
+  }
+
+  .sr-section-sub {
+    margin: 0;
+    max-width: 44ch;
+    color: var(--sr-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .sr-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .sr-pillar-card {
+    background: #ffffff;
+    border: 1px solid var(--sr-border);
+    border-radius: 0.9rem;
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .sr-pillar-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--sr-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .sr-pillar-title {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--sr-ink);
+  }
+
+  .sr-pillar-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--sr-muted);
+    flex: 1;
+  }
+
+  .sr-card-link {
+    color: var(--sr-primary);
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    margin-top: 0.25rem;
+  }
+
+  .sr-card-link:hover {
+    text-decoration: underline;
+  }
+
+  .sr-articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .sr-article-card {
+    background: #ffffff;
+    border: 1px solid var(--sr-border);
+    border-radius: 0.95rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sr-article-media {
+    display: block;
+    overflow: hidden;
+    background: #eef3f0;
+  }
+
+  .sr-article-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+
+  .sr-article-card:hover .sr-article-img {
+    transform: scale(1.02);
+  }
+
+  .sr-article-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    flex: 1;
+  }
+
+  .sr-article-cat {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--sr-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .sr-article-title {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  .sr-article-title a {
+    color: var(--sr-ink);
+    text-decoration: none;
+  }
+
+  .sr-article-title a:hover {
+    color: var(--sr-primary);
+  }
+
+  .sr-article-excerpt {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--sr-muted);
+    flex: 1;
+  }
+
+  .sr-cta-band {
+    padding-top: 0;
+  }
+
+  .sr-cta-box {
+    background: var(--sr-primary);
+    color: #ffffff;
+    border-radius: 1.1rem;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .sr-eyebrow-light {
+    color: #a7f3d0;
+  }
+
+  .sr-cta-title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .sr-cta-desc {
+    margin: 0;
+    max-width: 52ch;
+    color: #d9efe4;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .sr-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .sr-btn-light {
+    background: #ffffff;
+    color: var(--sr-primary);
+  }
+
+  .sr-btn-light:hover {
+    background: #edf7f1;
+  }
+
+  .sr-btn-outline-light {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
+  .sr-btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  @media (max-width: 1024px) {
+    .sr-hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sr-pillars-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sr-articles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sr-hero-highlights,
+    .sr-pillars-grid,
+    .sr-articles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
