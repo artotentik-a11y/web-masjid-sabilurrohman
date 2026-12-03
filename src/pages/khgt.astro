@@ -738,49 +738,54 @@ const todayPrayerList = [
           const isToday = iso === todayIso;
           const isFriday = dow === 5;
 
+          const boxClass =
+            'c-box' +
+            (isToday ? ' today-box' : '') +
+            (isFriday ? ' fri-box' : '');
+
+          const titleText =
+            d +
+            ' ' +
+            MONTHS_ID[m0] +
+            ' ' +
+            y +
+            ' - ' +
+            hParts.full +
+            ' (' +
+            pasaran +
+            ')';
+
+          const topHtml =
+            '<div class="c-top">' +
+            '<span class="c-masehi">' +
+            d +
+            '</span>' +
+            (isToday ? '<span class="c-today-flag">Hari Ini</span>' : '') +
+            '</div>';
+
+          const hijriHtml =
+            '<div class="c-hijri">' +
+            hParts.day +
+            ' ' +
+            hParts.monthShort +
+            '</div>';
+
+          const pasHtml = '<div class="c-pas">' + pasaran + '</div>';
+
           cells.push(
-            '<div class="c-box ' +
-              (isToday ? 'today-box ' : '') +
-              (isFriday ? 'fri-box' : '') +
+            '<div class="' +
+              boxClass +
               '" title="' +
-              d +
-              ' ' +
-              MONTHS_ID[m0] +
-              ' ' +
-              y +
-              ' • ' +
-              hParts.full +
-              ' (' +
-              pasaran +
-              ')">' +
-              '<div class="c-top">' +
-              '<span class="c-masehi">' +
-              d +
-              '</span>' +
-              (isToday ? '<span class="c-today-flag">Hari Ini</span>' : '') +
-              '</div>' +
-              '<div class="c-hijri">' +
-              hParts.day +
-              ' ' +
-              hParts.monthShort +
-              ' ' +
-              hParts.year +
-              'H</div>' +
-              '<div class="c-pas">' +
-              pasaran +
-              '</div>' +
+              titleText +
+              '">' +
+              topHtml +
+              hijriHtml +
+              pasHtml +
               '</div>'
           );
         }
 
         gridEl.innerHTML = cells.join('');
-      }
-
-      let viewWeekIdx = 0;
-
-      function getTotalWeeksInMonth(y, m0) {
-        const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
-        return Math.max(1, Math.ceil(daysInMonth / 7));
       }
 
       function renderMonthSchedule(y, m0) {
