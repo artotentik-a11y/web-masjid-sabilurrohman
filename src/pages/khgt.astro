@@ -543,366 +543,308 @@ const todayPrayerList = [
     }
   </style>
 
-  <script is:inline>
-    (function () {
-      const MONTHS_ID = [
-        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-      ];
-      const WEEKDAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-      const HIJRI_MONTHS = [
-        'Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir',
-        'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syaban',
-        'Ramadhan', 'Syawal', 'Dzulqaidah', 'Dzulhijjah'
-      ];
-      const HIJRI_SHORT = [
-        'Muh', 'Saf', 'Rab.Aw', 'Rab.Ak',
-        'Jum.Aw', 'Jum.Ak', 'Raj', 'Sya',
-        'Ram', 'Syw', 'Dzq', 'Dzh'
-      ];
-      const PASARAN_JAWA = ['LEGI', 'PAHING', 'PON', 'WAGE', 'KLIWON'];
+  
+<script is:inline>
+  (function () {
+    const MONTHS_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    const WEEKDAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const HIJRI_MONTHS = [
+      'Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir',
+      'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syaban',
+      'Ramadhan', 'Syawal', 'Dzulqaidah', 'Dzulhijjah'
+    ];
+    const HIJRI_SHORT = [
+      'Muh', 'Saf', 'Rab.Aw', 'Rab.Ak',
+      'Jum.Aw', 'Jum.Ak', 'Raj', 'Sya',
+      'Ram', 'Syw', 'Dzq', 'Dzh'
+    ];
+    const PASARAN_JAWA = ['LEGI', 'PAHING', 'PON', 'WAGE', 'KLIWON'];
 
-      // Tabel acuan KHGT Wiradesa Desember 2026 (hari 1-7 persis tabel resmi; hari 8-31 pergeseran astronomis halus)
-      const WIRADESA_DEC_BASE = [
-        ['04:02', '11:32', '14:58', '17:47', '19:02'],
-        ['04:02', '11:33', '14:59', '17:48', '19:03'],
-        ['04:02', '11:33', '14:59', '17:48', '19:03'],
-        ['04:02', '11:34', '15:00', '17:49', '19:04'],
-        ['04:03', '11:34', '15:00', '17:49', '19:05'],
-        ['04:03', '11:34', '15:01', '17:50', '19:05'],
-        ['04:03', '11:35', '15:01', '17:50', '19:06'],
-      ];
+    const WIRADESA_DEC_BASE = [
+      ['04:02', '11:32', '14:58', '17:47', '19:02'],
+      ['04:02', '11:33', '14:59', '17:48', '19:03'],
+      ['04:02', '11:33', '14:59', '17:48', '19:03'],
+      ['04:02', '11:34', '15:00', '17:49', '19:04'],
+      ['04:03', '11:34', '15:00', '17:49', '19:05'],
+      ['04:03', '11:34', '15:01', '17:50', '19:05'],
+      ['04:03', '11:35', '15:01', '17:50', '19:06'],
+    ];
 
-      let viewYear = 2026;
-      let viewMonth0 = 11; // Desember
-      let activeLat = -6.9139;
-      let activeLng = 109.6096;
+    let viewYear = 2026;
+    let viewMonth0 = 11;
+    let viewWeekIdx = 0;
+    let activeLat = -6.9139;
+    let activeLng = 109.6096;
 
-      function pad2(n) {
-        return String(n).padStart(2, '0');
-      }
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
 
-      function toIsoDate(y, m0, d) {
-        return y + '-' + pad2(m0 + 1) + '-' + pad2(d);
-      }
+    function toIsoDate(y, m0, d) {
+      return y + '-' + pad2(m0 + 1) + '-' + pad2(d);
+    }
 
-      function gregorianToJdn(y, m0, d) {
-        const year = m0 + 1 <= 2 ? y - 1 : y;
-        const month = m0 + 1 <= 2 ? m0 + 13 : m0 + 1;
-        return (
-          Math.floor((1461 * year) / 4) +
-          Math.floor((153 * month + 2) / 5) +
-          d +
-          1721119
-        );
-      }
+    function gregorianToJdn(y, m0, d) {
+      const year = m0 + 1 <= 2 ? y - 1 : y;
+      const month = m0 + 1 <= 2 ? m0 + 13 : m0 + 1;
+      return (
+        Math.floor((1461 * year) / 4) +
+        Math.floor((153 * month + 2) / 5) +
+        d +
+        1721119
+      );
+    }
 
-      // Acuan: 3 Desember 2026 = 24 Jumadil Akhir 1448 H
-      const ANCHOR_JDN = gregorianToJdn(2026, 11, 3);
-      const ANCHOR_H_YEAR = 1448;
-      const ANCHOR_H_MONTH_IDX = 5; // Jumadil Akhir
-      const ANCHOR_H_DAY = 24;
-      const LEAP_YEARS_30 = new Set([2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29]);
+    const ANCHOR_JDN = gregorianToJdn(2026, 11, 3);
+    const ANCHOR_H_YEAR = 1448;
+    const ANCHOR_H_MONTH_IDX = 5;
+    const ANCHOR_H_DAY = 24;
+    const LEAP_YEARS_30 = new Set([2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29]);
 
-      function getHijriMonthLength(hYear, hMonthIdx) {
-        const yrIn30 = (((hYear - 1) % 30) + 30) % 30 + 1;
-        if (hMonthIdx === 11 && LEAP_YEARS_30.has(yrIn30)) return 30;
-        return hMonthIdx % 2 === 0 ? 30 : 29;
-      }
+    function getHijriMonthLength(hYear, hMonthIdx) {
+      const yrIn30 = (((hYear - 1) % 30) + 30) % 30 + 1;
+      if (hMonthIdx === 11 && LEAP_YEARS_30.has(yrIn30)) return 30;
+      return hMonthIdx % 2 === 0 ? 30 : 29;
+    }
 
-      function getHijriParts(y, m0, d) {
-        const jdn = gregorianToJdn(y, m0, d);
-        const anchorMonthStartJdn = ANCHOR_JDN - (ANCHOR_H_DAY - 1);
-        let hYear = ANCHOR_H_YEAR;
-        let hMonthIdx = ANCHOR_H_MONTH_IDX;
-        let startJdn = anchorMonthStartJdn;
+    function getHijriParts(y, m0, d) {
+      const jdn = gregorianToJdn(y, m0, d);
+      const anchorMonthStartJdn = ANCHOR_JDN - (ANCHOR_H_DAY - 1);
+      let hYear = ANCHOR_H_YEAR;
+      let hMonthIdx = ANCHOR_H_MONTH_IDX;
+      let startJdn = anchorMonthStartJdn;
 
-        while (jdn >= startJdn + getHijriMonthLength(hYear, hMonthIdx)) {
-          startJdn += getHijriMonthLength(hYear, hMonthIdx);
-          hMonthIdx += 1;
-          if (hMonthIdx >= 12) {
-            hMonthIdx = 0;
-            hYear += 1;
-          }
+      while (jdn >= startJdn + getHijriMonthLength(hYear, hMonthIdx)) {
+        startJdn += getHijriMonthLength(hYear, hMonthIdx);
+        hMonthIdx += 1;
+        if (hMonthIdx >= 12) {
+          hMonthIdx = 0;
+          hYear += 1;
         }
-        while (jdn < startJdn) {
-          hMonthIdx -= 1;
-          if (hMonthIdx < 0) {
-            hMonthIdx = 11;
-            hYear -= 1;
-          }
-          startJdn -= getHijriMonthLength(hYear, hMonthIdx);
+      }
+      while (jdn < startJdn) {
+        hMonthIdx -= 1;
+        if (hMonthIdx < 0) {
+          hMonthIdx = 11;
+          hYear -= 1;
         }
-
-        const hDay = jdn - startJdn + 1;
-        return {
-          day: hDay,
-          monthIdx: hMonthIdx,
-          monthName: HIJRI_MONTHS[hMonthIdx],
-          monthShort: HIJRI_SHORT[hMonthIdx],
-          year: hYear,
-          full: hDay + ' ' + HIJRI_MONTHS[hMonthIdx] + ' ' + hYear + ' H',
-        };
+        startJdn -= getHijriMonthLength(hYear, hMonthIdx);
       }
 
-      function getPasaranJawa(y, m0, d) {
-        const jdn = gregorianToJdn(y, m0, d);
-        const epochJdn = gregorianToJdn(1970, 0, 1); // Kamis Wage
-        const idx = (((jdn - epochJdn + 3) % 5) + 5) % 5;
-        return PASARAN_JAWA[idx];
-      }
+      const hDay = jdn - startJdn + 1;
+      return {
+        day: hDay,
+        monthIdx: hMonthIdx,
+        monthName: HIJRI_MONTHS[hMonthIdx],
+        monthShort: HIJRI_SHORT[hMonthIdx],
+        year: hYear,
+        full: hDay + ' ' + HIJRI_MONTHS[hMonthIdx] + ' ' + hYear + ' H',
+      };
+    }
 
-      function addMinutesToHm(hm, deltaMin) {
-        const [hh, mm] = hm.split(':').map(Number);
-        const total = (((hh * 60 + mm + Math.round(deltaMin)) % 1440) + 1440) % 1440;
-        return pad2(Math.floor(total / 60)) + ':' + pad2(total % 60);
-      }
+    function getPasaranJawa(y, m0, d) {
+      const jdn = gregorianToJdn(y, m0, d);
+      const epochJdn = gregorianToJdn(1970, 0, 1);
+      const idx = (((jdn - epochJdn + 3) % 5) + 5) % 5;
+      return PASARAN_JAWA[idx];
+    }
 
-      function getWiradesaTimesForDay(y, m0, d, lat, lng) {
-        const lonDiffMin = (109.6096 - lng) * 4;
-        const latDiffMin = (-6.9139 - lat) * 0.8;
-        const shiftMin = lonDiffMin + latDiffMin;
+    function addMinutesToHm(hm, deltaMin) {
+      const parts = hm.split(':');
+      const hh = Number(parts[0]);
+      const mm = Number(parts[1]);
+      const total = (((hh * 60 + mm + Math.round(deltaMin)) % 1440) + 1440) % 1440;
+      return pad2(Math.floor(total / 60)) + ':' + pad2(total % 60);
+    }
 
-        if (y === 2026 && m0 === 11) {
-          if (d <= 7) {
-            const base = WIRADESA_DEC_BASE[d - 1];
-            return {
-              subuh: addMinutesToHm(base[0], shiftMin),
-              dzuhur: addMinutesToHm(base[1], shiftMin),
-              ashar: addMinutesToHm(base[2], shiftMin),
-              maghrib: addMinutesToHm(base[3], shiftMin),
-              isya: addMinutesToHm(base[4], shiftMin),
-            };
-          }
-          // Pergeseran bertahap sekitar +0.5 menit per hari setelah 7 Desember 2026
-          const extraDayShift = (d - 7) * 0.55;
-          const base7 = WIRADESA_DEC_BASE[6];
+    function getWiradesaTimesForDay(y, m0, d, lat, lng) {
+      const lonDiffMin = (109.6096 - lng) * 4;
+      const latDiffMin = (-6.9139 - lat) * 0.8;
+      const shiftMin = lonDiffMin + latDiffMin;
+
+      if (y === 2026 && m0 === 11) {
+        if (d <= 7) {
+          const base = WIRADESA_DEC_BASE[d - 1];
           return {
-            subuh: addMinutesToHm(base7[0], shiftMin + extraDayShift * 0.6),
-            dzuhur: addMinutesToHm(base7[1], shiftMin + extraDayShift),
-            ashar: addMinutesToHm(base7[2], shiftMin + extraDayShift * 0.85),
-            maghrib: addMinutesToHm(base7[3], shiftMin + extraDayShift * 0.9),
-            isya: addMinutesToHm(base7[4], shiftMin + extraDayShift * 0.9),
+            subuh: addMinutesToHm(base[0], shiftMin),
+            dzuhur: addMinutesToHm(base[1], shiftMin),
+            ashar: addMinutesToHm(base[2], shiftMin),
+            maghrib: addMinutesToHm(base[3], shiftMin),
+            isya: addMinutesToHm(base[4], shiftMin),
           };
         }
-
-        const startOfYear = Date.UTC(y, 0, 1);
-        const dayOfYear = Math.round((Date.UTC(y, m0, d) - startOfYear) / 86400000) + 1;
-        const seasonal = Math.sin(((dayOfYear - 80) / 365) * Math.PI * 2);
-        const dzuhurBase = 11 * 60 + 42 - seasonal * 7 + lonDiffMin;
+        const extraDayShift = (d - 7) * 0.55;
+        const base7 = WIRADESA_DEC_BASE[6];
         return {
-          subuh: addMinutesToHm('04:12', dzuhurBase - (11 * 60 + 42) + latDiffMin),
-          dzuhur: addMinutesToHm('11:42', dzuhurBase - (11 * 60 + 42)),
-          ashar: addMinutesToHm('15:05', dzuhurBase - (11 * 60 + 42) - latDiffMin * 0.5),
-          maghrib: addMinutesToHm('17:52', dzuhurBase - (11 * 60 + 42) + seasonal * 6),
-          isya: addMinutesToHm('19:05', dzuhurBase - (11 * 60 + 42) + seasonal * 6),
+          subuh: addMinutesToHm(base7[0], shiftMin + extraDayShift * 0.6),
+          dzuhur: addMinutesToHm(base7[1], shiftMin + extraDayShift),
+          ashar: addMinutesToHm(base7[2], shiftMin + extraDayShift * 0.85),
+          maghrib: addMinutesToHm(base7[3], shiftMin + extraDayShift * 0.9),
+          isya: addMinutesToHm(base7[4], shiftMin + extraDayShift * 0.9),
         };
       }
 
-      function getTodayIsoWib() {
-        const wibParts = new Intl.DateTimeFormat('en-CA', {
-          timeZone: 'Asia/Jakarta',
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
-        }).formatToParts(new Date());
-        return (
-          (wibParts.find((x) => x.type === 'year')?.value || '2026') +
-          '-' +
-          (wibParts.find((x) => x.type === 'month')?.value || '12') +
-          '-' +
-          (wibParts.find((x) => x.type === 'day')?.value || '03')
+      const startOfYear = Date.UTC(y, 0, 1);
+      const dayOfYear = Math.round((Date.UTC(y, m0, d) - startOfYear) / 86400000) + 1;
+      const seasonal = Math.sin(((dayOfYear - 80) / 365) * Math.PI * 2);
+      const dzuhurDelta = -seasonal * 7 + lonDiffMin;
+      return {
+        subuh: addMinutesToHm('04:12', dzuhurDelta + latDiffMin),
+        dzuhur: addMinutesToHm('11:42', dzuhurDelta),
+        ashar: addMinutesToHm('15:05', dzuhurDelta - latDiffMin * 0.5),
+        maghrib: addMinutesToHm('17:52', dzuhurDelta + seasonal * 6),
+        isya: addMinutesToHm('19:05', dzuhurDelta + seasonal * 6),
+      };
+    }
+
+    function getTodayIsoWib() {
+      const wibParts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Jakarta',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).formatToParts(new Date());
+      const y = wibParts.find(function (x) { return x.type === 'year'; })?.value || '2026';
+      const m = wibParts.find(function (x) { return x.type === 'month'; })?.value || '12';
+      const d = wibParts.find(function (x) { return x.type === 'day'; })?.value || '03';
+      return y + '-' + m + '-' + d;
+    }
+
+    function getTotalWeeksInMonth(y, m0) {
+      const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
+      return Math.max(1, Math.ceil(daysInMonth / 7));
+    }
+
+    function renderCalendar(y, m0) {
+      const labelEl = document.getElementById('khgt-month-label');
+      const gridEl = document.getElementById('khgt-calendar-grid');
+      if (!labelEl || !gridEl) return;
+
+      labelEl.textContent = MONTHS_ID[m0] + ' ' + y;
+      const firstDay = new Date(Date.UTC(y, m0, 1)).getUTCDay();
+      const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
+      const todayIso = getTodayIsoWib();
+
+      const cells = [];
+      for (let i = 0; i < firstDay; i++) {
+        cells.push('<div class="c-box empty"></div>');
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = toIsoDate(y, m0, d);
+        const dow = new Date(Date.UTC(y, m0, d)).getUTCDay();
+        const hParts = getHijriParts(y, m0, d);
+        const pasaran = getPasaranJawa(y, m0, d);
+        const isToday = iso === todayIso;
+        const isFriday = dow === 5;
+        const cls = 'c-box' + (isToday ? ' today-box' : '') + (isFriday ? ' fri-box' : '');
+        const flag = isToday ? '<span class="c-today-flag">Hari Ini</span>' : '';
+
+        cells.push(
+          '<div class="' + cls + '">' +
+            '<div class="c-top"><span class="c-masehi">' + d + '</span>' + flag + '</div>' +
+            '<div class="c-hijri">' + hParts.day + ' ' + hParts.monthShort + '</div>' +
+            '<div class="c-pas">' + pasaran + '</div>' +
+          '</div>'
         );
       }
 
-      function renderCalendar(y, m0) {
-        const labelEl = document.getElementById('khgt-month-label');
-        const gridEl = document.getElementById('khgt-calendar-grid');
-        if (!labelEl || !gridEl) return;
+      gridEl.innerHTML = cells.join('');
+    }
 
-        labelEl.textContent = MONTHS_ID[m0] + ' ' + y;
-        const firstDay = new Date(Date.UTC(y, m0, 1)).getUTCDay();
-        const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
-        const todayIso = getTodayIsoWib();
+    function renderWeekSchedule(y, m0, weekIdx) {
+      const tbody = document.getElementById('khgt-schedule-tbody');
+      const coordNote = document.getElementById('khgt-coord-note');
+      const weekLabelEl = document.getElementById('khgt-week-label');
+      if (!tbody) return;
 
-        const cells = [];
-        for (let i = 0; i < firstDay; i++) {
-          cells.push('<div class="c-box empty"></div>');
-        }
-
-        for (let d = 1; d <= daysInMonth; d++) {
-          const iso = toIsoDate(y, m0, d);
-          const dow = new Date(Date.UTC(y, m0, d)).getUTCDay();
-          const hParts = getHijriParts(y, m0, d);
-          const pasaran = getPasaranJawa(y, m0, d);
-          const isToday = iso === todayIso;
-          const isFriday = dow === 5;
-          const cls = 'c-box' + (isToday ? ' today-box' : '') + (isFriday ? ' fri-box' : '');
-          const flag = isToday ? '<span class="c-today-flag">Hari Ini</span>' : '';
-
-          cells.push(
-            '<div class="' + cls + '">' +
-              '<div class="c-top"><span class="c-masehi">' + d + '</span>' + flag + '</div>' +
-              '<div class="c-hijri">' + hParts.day + ' ' + hParts.monthShort + '</div>' +
-              '<div class="c-pas">' + pasaran + '</div>' +
-            '</div>'
-          );
-        }
-
-        gridEl.innerHTML = cells.join('');
+      if (coordNote) {
+        coordNote.textContent = 'Lat ' + activeLat + ' • Lng ' + activeLng + ' • WIB';
       }
 
-      function renderMonthSchedule(y, m0) {
-        const tbody = document.getElementById('khgt-schedule-tbody');
-        const coordNote = document.getElementById('khgt-coord-note');
-        const weekLabelEl = document.getElementById('khgt-week-label');
-        if (!tbody) return;
+      const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
+      const totalWeeks = getTotalWeeksInMonth(y, m0);
+      if (weekIdx < 0) weekIdx = 0;
+      if (weekIdx >= totalWeeks) weekIdx = totalWeeks - 1;
+      viewWeekIdx = weekIdx;
 
-        if (coordNote) {
-          coordNote.textContent = 'Lat ' + activeLat + ' • Lng ' + activeLng + ' • WIB';
-        }
+      const startDay = viewWeekIdx * 7 + 1;
+      const endDay = Math.min(daysInMonth, startDay + 6);
+      const todayIso = getTodayIsoWib();
 
-        const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
-        const totalWeeks = getTotalWeeksInMonth(y, m0);
-        if (viewWeekIdx < 0) viewWeekIdx = 0;
-        if (viewWeekIdx >= totalWeeks) viewWeekIdx = totalWeeks - 1;
-
-        const startDay = viewWeekIdx * 7 + 1;
-        const endDay = Math.min(daysInMonth, startDay + 6);
-        const todayIso = getTodayIsoWib();
-
-        if (weekLabelEl) {
-          weekLabelEl.textContent =
-            'Pekan ' +
-            (viewWeekIdx + 1) +
-            ' • ' +
-            startDay +
-            '–' +
-            endDay +
-            ' ' +
-            MONTHS_ID[m0].slice(0, 3);
-        }
-
-        // Sinkronkan ringkasan waktu sholat hari ini dari seluruh hari bulan berjalan
-        for (let d = 1; d <= daysInMonth; d++) {
-          const isoAll = toIsoDate(y, m0, d);
-          if (isoAll === todayIso) {
-            const hTodayParts = getHijriParts(y, m0, d);
-            const timesToday = getWiradesaTimesForDay(y, m0, d, activeLat, activeLng);
-            const mapPrayer = {
-              Subuh: timesToday.subuh,
-              Dzuhur: timesToday.dzuhur,
-              Ashar: timesToday.ashar,
-              Maghrib: timesToday.maghrib,
-              Isya: timesToday.isya,
-            };
-            Object.entries(mapPrayer).forEach(([name, val]) => {
-              const el = document.querySelector('[data-khgt-prayer="' + name + '"]');
-              if (el) el.textContent = val;
-            });
-            const hTodayEl = document.getElementById('khgt-hijri-today');
-            if (hTodayEl) hTodayEl.textContent = hTodayParts.full;
-          }
-        }
-
-        const rowsHtml = [];
-        for (let d = startDay; d <= endDay; d++) {
-          const iso = toIsoDate(y, m0, d);
-          const dt = new Date(Date.UTC(y, m0, d));
-          const wdName = WEEKDAYS_ID[dt.getUTCDay()];
-          const hParts = getHijriParts(y, m0, d);
-          const pasaran = getPasaranJawa(y, m0, d);
-          const times = getWiradesaTimesForDay(y, m0, d, activeLat, activeLng);
-          const isToday = iso === todayIso;
-
-          rowsHtml.push(
-            '<tr class="' +
-              (isToday ? 'today-row' : '') +
-              '">' +
-              '<td>' +
-              '<div class="d-title">' +
-              pad2(d) +
-              ' ' +
-              wdName +
-              ' • ' +
-              pasaran +
-              '</div>' +
-              '<div class="d-hijri">' +
-              hParts.full +
-              '</div>' +
-              '</td>' +
-              '<td><span class="jam">' +
-              times.subuh +
-              '</span></td>' +
-              '<td><span class="jam">' +
-              times.dzuhur +
-              '</span></td>' +
-              '<td><span class="jam">' +
-              times.ashar +
-              '</span></td>' +
-              '<td><span class="jam maghrib">' +
-              times.maghrib +
-              '</span></td>' +
-              '<td><span class="jam">' +
-              times.isya +
-              '</span></td>' +
-              '</tr>'
-          );
-        }
-
-        tbody.innerHTML = rowsHtml.join('');
+      if (weekLabelEl) {
+        weekLabelEl.textContent =
+          'Pekan ' +
+          (viewWeekIdx + 1) +
+          ' • ' +
+          startDay +
+          '–' +
+          endDay +
+          ' ' +
+          MONTHS_ID[m0].slice(0, 3);
       }
 
+      const rowsHtml = [];
+      for (let d = startDay; d <= endDay; d++) {
+        const iso = toIsoDate(y, m0, d);
+        const dt = new Date(Date.UTC(y, m0, d));
+        const wdName = WEEKDAYS_ID[dt.getUTCDay()];
+        const hParts = getHijriParts(y, m0, d);
+        const pasaran = getPasaranJawa(y, m0, d);
+        const times = getWiradesaTimesForDay(y, m0, d, activeLat, activeLng);
+        const isToday = iso === todayIso;
+
+        rowsHtml.push(
+          '<tr class="' + (isToday ? 'today-row' : '') + '">' +
+            '<td>' +
+              '<div class="d-title">' + pad2(d) + ' ' + wdName + ' • ' + pasaran + '</div>' +
+              '<div class="d-hijri">' + hParts.full + '</div>' +
+            '</td>' +
+            '<td><span class="jam">' + times.subuh + '</span></td>' +
+            '<td><span class="jam">' + times.dzuhur + '</span></td>' +
+            '<td><span class="jam">' + times.ashar + '</span></td>' +
+            '<td><span class="jam maghrib">' + times.maghrib + '</span></td>' +
+            '<td><span class="jam">' + times.isya + '</span></td>' +
+          '</tr>'
+        );
+      }
+
+      tbody.innerHTML = rowsHtml.join('');
+    }
+
+    function initKhgtInteractive() {
       const prevBtn = document.getElementById('khgt-prev-month');
       const nextBtn = document.getElementById('khgt-next-month');
       const prevWeekBtn = document.getElementById('khgt-prev-week');
       const nextWeekBtn = document.getElementById('khgt-next-week');
       const locBtn = document.getElementById('btn-use-my-location');
 
-      prevBtn?.addEventListener('click', () => {
-        viewMonth0 -= 1;
-        if (viewMonth0 < 0) {
-          viewMonth0 = 11;
-          viewYear -= 1;
-        }
-        viewWeekIdx = 0;
-        renderCalendar(viewYear, viewMonth0);
-        renderMonthSchedule(viewYear, viewMonth0);
-      });
+      const todayIsoInit = getTodayIsoWib();
+      const partsToday = todayIsoInit.split('-').map(Number);
+      if (partsToday.length === 3 && !Number.isNaN(partsToday[0])) {
+        viewYear = partsToday[0];
+        viewMonth0 = partsToday[1] - 1;
+        viewWeekIdx = Math.floor((partsToday[2] - 1) / 7);
+      }
 
-      nextBtn?.addEventListener('click', () => {
-        viewMonth0 += 1;
-        if (viewMonth0 > 11) {
-          viewMonth0 = 0;
-          viewYear += 1;
-        }
-        viewWeekIdx = 0;
-        renderCalendar(viewYear, viewMonth0);
-        renderMonthSchedule(viewYear, viewMonth0);
-      });
-
-      prevWeekBtn?.addEventListener('click', () => {
-        if (viewWeekIdx > 0) {
-          viewWeekIdx -= 1;
-          renderMonthSchedule(viewYear, viewMonth0);
-        } else {
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
           viewMonth0 -= 1;
           if (viewMonth0 < 0) {
             viewMonth0 = 11;
             viewYear -= 1;
           }
-          viewWeekIdx = getTotalWeeksInMonth(viewYear, viewMonth0) - 1;
+          viewWeekIdx = 0;
           renderCalendar(viewYear, viewMonth0);
-          renderMonthSchedule(viewYear, viewMonth0);
-        }
-      });
+          renderWeekSchedule(viewYear, viewMonth0, viewWeekIdx);
+        });
+      }
 
-      nextWeekBtn?.addEventListener('click', () => {
-        const totalWeeks = getTotalWeeksInMonth(viewYear, viewMonth0);
-        if (viewWeekIdx < totalWeeks - 1) {
-          viewWeekIdx += 1;
-          renderMonthSchedule(viewYear, viewMonth0);
-        } else {
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
           viewMonth0 += 1;
           if (viewMonth0 > 11) {
             viewMonth0 = 0;
@@ -910,72 +852,77 @@ const todayPrayerList = [
           }
           viewWeekIdx = 0;
           renderCalendar(viewYear, viewMonth0);
-          renderMonthSchedule(viewYear, viewMonth0);
-        }
-      });
+          renderWeekSchedule(viewYear, viewMonth0, viewWeekIdx);
+        });
+      }
 
-      locBtn?.addEventListener('click', () => {
-        if (!('geolocation' in navigator)) return;
-        locBtn.textContent = '⏳ Mendeteksi lokasi...';
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            activeLat = Number(pos.coords.latitude.toFixed(4));
-            activeLng = Number(pos.coords.longitude.toFixed(4));
-            const locEl = document.querySelector('[data-khgt-location]');
-            if (locEl) locEl.textContent = 'Lokasi Anda (' + activeLat + ', ' + activeLng + ')';
-            locBtn.textContent = '✅ Lokasi Aktif';
-            renderMonthSchedule(viewYear, viewMonth0);
-          },
-          () => {
-            locBtn.textContent = '📍 Gunakan Lokasi Saya';
-          },
-          { enableHighAccuracy: false, timeout: 6000 }
-        );
-      });
+      if (prevWeekBtn) {
+        prevWeekBtn.addEventListener('click', function () {
+          if (viewWeekIdx > 0) {
+            viewWeekIdx -= 1;
+            renderWeekSchedule(viewYear, viewMonth0, viewWeekIdx);
+          } else {
+            viewMonth0 -= 1;
+            if (viewMonth0 < 0) {
+              viewMonth0 = 11;
+              viewYear -= 1;
+            }
+            viewWeekIdx = getTotalWeeksInMonth(viewYear, viewMonth0) - 1;
+            renderCalendar(viewYear, viewMonth0);
+            renderWeekSchedule(viewYear, viewMonth0, viewWeekIdx);
+          }
+        });
+      }
 
-      const todayIsoInit = getTodayIsoWib();
-      const [ty, tm, td] = todayIsoInit.split('-').map(Number);
-      if (ty && tm && td) {
-        viewYear = ty;
-        viewMonth0 = tm - 1;
-        viewWeekIdx = Math.floor((td - 1) / 7);
+      if (nextWeekBtn) {
+        nextWeekBtn.addEventListener('click', function () {
+          const totalWeeks = getTotalWeeksInMonth(viewYear, viewMonth0);
+          if (viewWeekIdx < totalWeeks - 1) {
+            viewWeekIdx += 1;
+            renderWeekSchedule(viewYear, viewMonth0, viewWeekIdx);
+          } else {
+            viewMonth0 += 1;
+            if (viewMonth0 > 11) {
+              viewMonth0 = 0;
+              viewYear += 1;
+            }
+            viewWeekIdx = 0;
+            renderCalendar(viewYear, viewMonth0);
+            renderWeekSchedule(viewYear, viewMonth0, viewWeekIdx);
+          }
+        });
+      }
+
+      if (locBtn) {
+        locBtn.addEventListener('click', function () {
+          if (!('geolocation' in navigator)) return;
+          locBtn.textContent = '⏳ Mendeteksi lokasi...';
+          navigator.geolocation.getCurrentPosition(
+            function (pos) {
+              activeLat = Number(pos.coords.latitude.toFixed(4));
+              activeLng = Number(pos.coords.longitude.toFixed(4));
+              const locEl = document.querySelector('[data-khgt-location]');
+              if (locEl) locEl.textContent = 'Lokasi Anda (' + activeLat + ', ' + activeLng + ')';
+              locBtn.textContent = '✅ Lokasi Aktif';
+              renderWeekSchedule(viewYear, viewMonth0, viewWeekIdx);
+            },
+            function () {
+              locBtn.textContent = '📍 Gunakan Lokasi Saya';
+            },
+            { enableHighAccuracy: false, timeout: 6000 }
+          );
+        });
       }
 
       renderCalendar(viewYear, viewMonth0);
-      renderMonthSchedule(viewYear, viewMonth0);
-      });
+      renderWeekSchedule(viewYear, viewMonth0, viewWeekIdx);
+    }
 
-      nextBtn?.addEventListener('click', () => {
-        viewMonth0 += 1;
-        if (viewMonth0 > 11) {
-          viewMonth0 = 0;
-          viewYear += 1;
-        }
-        renderCalendar(viewYear, viewMonth0);
-        renderMonthSchedule(viewYear, viewMonth0);
-      });
-
-      locBtn?.addEventListener('click', () => {
-        if (!('geolocation' in navigator)) return;
-        locBtn.textContent = '⏳ Mendeteksi lokasi...';
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            activeLat = Number(pos.coords.latitude.toFixed(4));
-            activeLng = Number(pos.coords.longitude.toFixed(4));
-            const locEl = document.querySelector('[data-khgt-location]');
-            if (locEl) locEl.textContent = 'Lokasi Anda (' + activeLat + ', ' + activeLng + ')';
-            locBtn.textContent = '✅ Lokasi Aktif';
-            renderMonthSchedule(viewYear, viewMonth0);
-          },
-          () => {
-            locBtn.textContent = '📍 Gunakan Lokasi Saya';
-          },
-          { enableHighAccuracy: false, timeout: 6000 }
-        );
-      });
-
-      renderCalendar(viewYear, viewMonth0);
-      renderMonthSchedule(viewYear, viewMonth0);
-    })();
-  </script>
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initKhgtInteractive);
+    } else {
+      initKhgtInteractive();
+    }
+  })();
+</script>
 </BaseLayout>
