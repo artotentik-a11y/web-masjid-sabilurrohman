@@ -67,10 +67,9 @@ if (!articleId) {
     endpoint.searchParams.set("limit", "1");
 
     const response = await fetch(endpoint.toString(), {
-      headers: {
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-      },
+      headers: supabaseKey.startsWith('sb_publishable_')
+        ? { apikey: supabaseKey }
+        : { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
     });
 
     if (!response.ok) {
