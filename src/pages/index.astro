@@ -5,11 +5,11 @@ import { supabase } from '../lib/supabase.js';
 export const prerender = false;
 
 const DEFAULT_PRAYER_TIMES = [
-  { name: 'Subuh', time: '04:12' },
-  { name: 'Dzuhur', time: '11:38' },
-  { name: 'Ashar', time: '15:02' },
-  { name: 'Maghrib', time: '17:54' },
-  { name: 'Isya', time: '19:07' },
+  { name: 'Subuh', time: '04:02' },
+  { name: 'Dzuhur', time: '11:33' },
+  { name: 'Ashar', time: '14:59' },
+  { name: 'Maghrib', time: '17:48' },
+  { name: 'Isya', time: '19:03' },
 ];
 
 const khgtDailyCache = globalThis.__khgtPrayerCache || (globalThis.__khgtPrayerCache = new Map());
@@ -36,13 +36,20 @@ function normalizeHm(val) {
   return `${hh}:${mm}`;
 }
 
-function extractKhgtTimes(payload) {
+function extractKhgtTimes(payload, targetDate = '') {
   const queue = [payload];
   const visited = new Set();
   while (queue.length > 0) {
     const cur = queue.shift();
     if (!cur || typeof cur !== 'object' || visited.has(cur)) continue;
     visited.add(cur);
+
+    if (Array.isArray(cur) && targetDate) {
+      const matchedRow = cur.find((row) =>
+        row && typeof row === 'object' && JSON.stringify(row).includes(targetDate)
+      );
+      if (matchedRow) queue.unshift(matchedRow);
+    }
 
     const subuh = normalizeHm(cur.subuh || cur.fajr || cur.Subuh || cur.Fajr);
     const dzuhur = normalizeHm(cur.dzuhur || cur.zuhur || cur.dhuhr || cur.Dzuhur || cur.Zuhur || cur.Dhuhr);
@@ -69,7 +76,7 @@ function extractKhgtTimes(payload) {
 
 async function getKhgtPrayerTimes() {
   const dateStr = getWibDateString();
-  const cacheKey = `kauman-wiradesa:post:${dateStr}`;
+  const cacheKey = `wiradesa-51152:${dateStr}`;
   const cached = khgtDailyCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) {
     return cached.times;
@@ -85,8 +92,8 @@ async function getKhgtPrayerTimes() {
         Accept: 'application/json',
       },
       body: JSON.stringify({
-        lat: -6.885,
-        lng: 109.615,
+        lat: -6.9139,
+        lng: 109.6096,
         date: dateStr,
         mode: 'daily',
       }),
@@ -95,7 +102,7 @@ async function getKhgtPrayerTimes() {
     clearTimeout(timer);
     if (res.ok) {
       const data = await res.json();
-      const parsed = extractKhgtTimes(data);
+      const parsed = extractKhgtTimes(data, dateStr);
       if (parsed) {
         khgtDailyCache.set(cacheKey, {
           times: parsed,
