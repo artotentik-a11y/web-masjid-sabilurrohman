@@ -31,13 +31,17 @@ const HIJRI_MONTHS_ID = [
 const khgtDailyCache = globalThis.__khgtPrayerCache || (globalThis.__khgtPrayerCache = new Map());
 
 function getWibGregorianLabel(date = new Date()) {
-  return new Intl.DateTimeFormat('id-ID', {
+  const wd = new Intl.DateTimeFormat('id-ID', {
     timeZone: 'Asia/Jakarta',
-    weekday: 'long',
+    weekday: 'short',
+  }).format(date);
+  const dmy = new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'Asia/Jakarta',
     day: 'numeric',
-    month: 'long',
+    month: 'short',
     year: 'numeric',
   }).format(date);
+  return `${wd.replace('.', '')}, ${dmy}`;
 }
 
 function getWibDateString(date = new Date()) {
@@ -332,9 +336,12 @@ try {
       <div class="sr-container sr-prayer-inner">
         <div class="sr-prayer-meta">
           <span class="sr-badge">Kauman • Wiradesa</span>
-          <span class="sr-prayer-date">{gregorianDateLabel}</span>
-          <span class="sr-prayer-hijri">• {hijriDateLabel}</span>
-          <span class="sr-prayer-note">Waktu Shalat Harian (WIB)</span>
+          <span class="sr-prayer-dates">
+            <span class="sr-prayer-date">{gregorianDateLabel}</span>
+            <span class="sr-prayer-sep">•</span>
+            <span class="sr-prayer-hijri">{hijriDateLabel}</span>
+          </span>
+          <span class="sr-prayer-note">WIB</span>
         </div>
         <div class="sr-prayer-list">
           {prayerTimes.map((item) => (
@@ -515,98 +522,100 @@ try {
 
   /* Bilah Jadwal Shalat */
   .sr-prayer-strip {
-    background: var(--sr-blue-dark);
-    color: #ffffff;
-    border-bottom: 2px solid var(--sr-orange);
-    padding: 0.75rem 0;
-    font-size: 0.875rem;
-  }
-
-  .sr-prayer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.25rem;
-  }
-
-  .sr-prayer-meta {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .sr-badge {
-    background: rgba(234, 108, 27, 0.22);
-    color: #ffd3b3;
-    border: 1px solid rgba(255, 184, 133, 0.45);
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }
-
-  .sr-prayer-date {
-      font-size: 0.78rem;
-      font-weight: 600;
+      background: linear-gradient(90deg, #0b3d91 0%, #1353b5 100%);
       color: #ffffff;
+      border-bottom: 3px solid #f26522;
+      padding: 0.55rem 0;
+    }
+    .sr-prayer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .sr-prayer-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .sr-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
       white-space: nowrap;
     }
+    .sr-prayer-dates {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .sr-prayer-date {
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .sr-prayer-sep {
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 700;
+    }
     .sr-prayer-hijri {
-      font-size: 0.78rem;
       font-weight: 700;
       color: #fde68a;
-      letter-spacing: 0.02em;
     }
     .sr-prayer-note {
-    color: #d6e4f2;
-    font-size: 0.8rem;
-    font-weight: 500;
-  }
-
-  .sr-prayer-list {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.85rem;
-  }
-
-  .sr-prayer-item {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.35rem;
-    background: rgba(255, 255, 255, 0.09);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 0.25rem 0.65rem;
-    border-radius: 0.45rem;
-  }
-
-  .sr-prayer-name {
-    color: #cde0f5;
-    font-size: 0.76rem;
-    font-weight: 500;
-  }
-
-  .sr-prayer-time {
-    color: #ffffff;
-    font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 0.02em;
-  }
-
-  .sr-prayer-link {
-    color: #ffc299;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 0.82rem;
-    white-space: nowrap;
-  }
-
-  .sr-prayer-link:hover {
-    color: #ffffff;
-    text-decoration: underline;
-  }
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #dbeafe;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.18rem 0.45rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .sr-prayer-list {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .sr-prayer-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.24rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+    .sr-prayer-name {
+      color: #dbeafe;
+      font-weight: 500;
+    }
+    .sr-prayer-time {
+      color: #ffffff;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .sr-prayer-link {
+      color: #ffd8b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .sr-prayer-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
 
   /* Hero */
   .sr-hero {
