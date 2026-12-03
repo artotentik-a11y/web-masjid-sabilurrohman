@@ -109,10 +109,17 @@ const todayPrayerList = [
         <div class="box-card">
           <div class="box-header">
             <div>
-              <small>WAKTU SHOLAT</small>
-              <h2>Jadwal Sholat Bulanan KHGT</h2>
+              <small>WAKTU SHOLAT MINGGUAN</small>
+              <h2>Jadwal Sholat Mingguan KHGT</h2>
             </div>
-            <span class="coord-pill" id="khgt-coord-note">Lat -6.9139 • Lng 109.6096 • WIB</span>
+            <div class="week-controls">
+              <div class="month-switch week-switch">
+                <button type="button" id="khgt-prev-week" aria-label="Pekan sebelumnya">‹</button>
+                <span id="khgt-week-label">Pekan 1 • 1–7 Des</span>
+                <button type="button" id="khgt-next-week" aria-label="Pekan berikutnya">›</button>
+              </div>
+              <span class="coord-pill" id="khgt-coord-note">Lat -6.9139 • Lng 109.6096 • WIB</span>
+            </div>
           </div>
 
           <div class="tbl-scroll">
@@ -344,10 +351,22 @@ const todayPrayerList = [
       cursor: pointer;
     }
 
+    .week-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .week-switch {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #0b3d91;
+    }
+
     .cal-days-head {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0.35rem;
+      gap: 0.4rem;
       text-align: center;
       font-size: 0.72rem;
       font-weight: 800;
@@ -361,35 +380,45 @@ const todayPrayerList = [
     :global(.cal-grid) {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0.35rem;
-      margin-top: 0.55rem;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
     }
     :global(.c-box) {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 0.34rem 0.28rem;
-      min-height: 62px;
+      border: 1px solid #1d6fe8;
+      border-radius: 9px;
+      padding: 0.38rem 0.3rem;
+      min-height: 64px;
       min-width: 0;
-      background: #ffffff;
+      background: linear-gradient(155deg, #1967d2 0%, #0b3d91 100%);
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 0.16rem;
       box-sizing: border-box;
       overflow: hidden;
+      box-shadow: 0 3px 8px rgba(11, 61, 145, 0.16);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+    :global(.c-box:not(.empty):hover) {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 6px 14px rgba(11, 61, 145, 0.25);
     }
     :global(.c-box.empty) {
-      background: #f8fafc;
-      border: 1px dashed #e2e8f0;
-      opacity: 0.45;
+      background: #f1f5f9;
+      border: 1px dashed #cbd5e1;
+      box-shadow: none;
+      opacity: 0.55;
     }
     :global(.c-box.fri-box:not(.today-box)) {
-      background: #f0f7ff;
-      border-color: #bfdbfe;
+      background: linear-gradient(155deg, #0284c7 0%, #075985 100%);
+      border-color: #38bdf8;
     }
     :global(.c-box.today-box) {
-      border: 2px solid #f26522;
-      background: #fff7ed;
+      background: linear-gradient(155deg, #ff7a33 0%, #ea580c 100%);
+      border: 2px solid #fff7ed;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.32);
     }
     :global(.c-top) {
       display: flex;
@@ -400,17 +429,17 @@ const todayPrayerList = [
       min-width: 0;
     }
     :global(.c-masehi) {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      color: #0f172a;
+      color: #ffffff;
       font-variant-numeric: tabular-nums;
     }
     :global(.c-today-flag) {
-      background: #f26522;
-      color: #ffffff;
+      background: #ffffff;
+      color: #c2410c;
       font-size: 0.48rem;
       font-weight: 800;
-      padding: 0.08rem 0.22rem;
+      padding: 0.09rem 0.24rem;
       border-radius: 4px;
       line-height: 1;
       white-space: nowrap;
@@ -418,7 +447,7 @@ const todayPrayerList = [
     :global(.c-hijri) {
       font-size: 0.58rem;
       font-weight: 700;
-      color: #0b3d91;
+      color: #fde68a;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
@@ -427,7 +456,8 @@ const todayPrayerList = [
     :global(.c-pas) {
       font-size: 0.5rem;
       font-weight: 700;
-      color: #64748b;
+      color: #dbeafe;
+      letter-spacing: 0.04em;
       line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
@@ -453,7 +483,7 @@ const todayPrayerList = [
       font-weight: 600;
     }
     .i-today { width: 8px; height: 8px; border-radius: 50%; background: #f26522; display: inline-block; }
-    .i-fri { width: 8px; height: 8px; border-radius: 50%; background: #0b3d91; display: inline-block; }
+    .i-fri { width: 8px; height: 8px; border-radius: 50%; background: #0284c7; display: inline-block; }
 
     .tbl-scroll {
       overflow-x: auto;
@@ -746,9 +776,17 @@ const todayPrayerList = [
         gridEl.innerHTML = cells.join('');
       }
 
+      let viewWeekIdx = 0;
+
+      function getTotalWeeksInMonth(y, m0) {
+        const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
+        return Math.max(1, Math.ceil(daysInMonth / 7));
+      }
+
       function renderMonthSchedule(y, m0) {
         const tbody = document.getElementById('khgt-schedule-tbody');
         const coordNote = document.getElementById('khgt-coord-note');
+        const weekLabelEl = document.getElementById('khgt-week-label');
         if (!tbody) return;
 
         if (coordNote) {
@@ -756,10 +794,50 @@ const todayPrayerList = [
         }
 
         const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
-        const todayIso = getTodayIsoWib();
-        const rowsHtml = [];
+        const totalWeeks = getTotalWeeksInMonth(y, m0);
+        if (viewWeekIdx < 0) viewWeekIdx = 0;
+        if (viewWeekIdx >= totalWeeks) viewWeekIdx = totalWeeks - 1;
 
+        const startDay = viewWeekIdx * 7 + 1;
+        const endDay = Math.min(daysInMonth, startDay + 6);
+        const todayIso = getTodayIsoWib();
+
+        if (weekLabelEl) {
+          weekLabelEl.textContent =
+            'Pekan ' +
+            (viewWeekIdx + 1) +
+            ' • ' +
+            startDay +
+            '–' +
+            endDay +
+            ' ' +
+            MONTHS_ID[m0].slice(0, 3);
+        }
+
+        // Sinkronkan ringkasan waktu sholat hari ini dari seluruh hari bulan berjalan
         for (let d = 1; d <= daysInMonth; d++) {
+          const isoAll = toIsoDate(y, m0, d);
+          if (isoAll === todayIso) {
+            const hTodayParts = getHijriParts(y, m0, d);
+            const timesToday = getWiradesaTimesForDay(y, m0, d, activeLat, activeLng);
+            const mapPrayer = {
+              Subuh: timesToday.subuh,
+              Dzuhur: timesToday.dzuhur,
+              Ashar: timesToday.ashar,
+              Maghrib: timesToday.maghrib,
+              Isya: timesToday.isya,
+            };
+            Object.entries(mapPrayer).forEach(([name, val]) => {
+              const el = document.querySelector('[data-khgt-prayer="' + name + '"]');
+              if (el) el.textContent = val;
+            });
+            const hTodayEl = document.getElementById('khgt-hijri-today');
+            if (hTodayEl) hTodayEl.textContent = hTodayParts.full;
+          }
+        }
+
+        const rowsHtml = [];
+        for (let d = startDay; d <= endDay; d++) {
           const iso = toIsoDate(y, m0, d);
           const dt = new Date(Date.UTC(y, m0, d));
           const wdName = WEEKDAYS_ID[dt.getUTCDay()];
@@ -801,22 +879,6 @@ const todayPrayerList = [
               '</span></td>' +
               '</tr>'
           );
-
-          if (isToday) {
-            const mapPrayer = {
-              Subuh: times.subuh,
-              Dzuhur: times.dzuhur,
-              Ashar: times.ashar,
-              Maghrib: times.maghrib,
-              Isya: times.isya,
-            };
-            Object.entries(mapPrayer).forEach(([name, val]) => {
-              const el = document.querySelector('[data-khgt-prayer="' + name + '"]');
-              if (el) el.textContent = val;
-            });
-            const hTodayEl = document.getElementById('khgt-hijri-today');
-            if (hTodayEl) hTodayEl.textContent = hParts.full;
-          }
         }
 
         tbody.innerHTML = rowsHtml.join('');
@@ -824,6 +886,8 @@ const todayPrayerList = [
 
       const prevBtn = document.getElementById('khgt-prev-month');
       const nextBtn = document.getElementById('khgt-next-month');
+      const prevWeekBtn = document.getElementById('khgt-prev-week');
+      const nextWeekBtn = document.getElementById('khgt-next-week');
       const locBtn = document.getElementById('btn-use-my-location');
 
       prevBtn?.addEventListener('click', () => {
@@ -832,8 +896,84 @@ const todayPrayerList = [
           viewMonth0 = 11;
           viewYear -= 1;
         }
+        viewWeekIdx = 0;
         renderCalendar(viewYear, viewMonth0);
         renderMonthSchedule(viewYear, viewMonth0);
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        viewMonth0 += 1;
+        if (viewMonth0 > 11) {
+          viewMonth0 = 0;
+          viewYear += 1;
+        }
+        viewWeekIdx = 0;
+        renderCalendar(viewYear, viewMonth0);
+        renderMonthSchedule(viewYear, viewMonth0);
+      });
+
+      prevWeekBtn?.addEventListener('click', () => {
+        if (viewWeekIdx > 0) {
+          viewWeekIdx -= 1;
+          renderMonthSchedule(viewYear, viewMonth0);
+        } else {
+          viewMonth0 -= 1;
+          if (viewMonth0 < 0) {
+            viewMonth0 = 11;
+            viewYear -= 1;
+          }
+          viewWeekIdx = getTotalWeeksInMonth(viewYear, viewMonth0) - 1;
+          renderCalendar(viewYear, viewMonth0);
+          renderMonthSchedule(viewYear, viewMonth0);
+        }
+      });
+
+      nextWeekBtn?.addEventListener('click', () => {
+        const totalWeeks = getTotalWeeksInMonth(viewYear, viewMonth0);
+        if (viewWeekIdx < totalWeeks - 1) {
+          viewWeekIdx += 1;
+          renderMonthSchedule(viewYear, viewMonth0);
+        } else {
+          viewMonth0 += 1;
+          if (viewMonth0 > 11) {
+            viewMonth0 = 0;
+            viewYear += 1;
+          }
+          viewWeekIdx = 0;
+          renderCalendar(viewYear, viewMonth0);
+          renderMonthSchedule(viewYear, viewMonth0);
+        }
+      });
+
+      locBtn?.addEventListener('click', () => {
+        if (!('geolocation' in navigator)) return;
+        locBtn.textContent = '⏳ Mendeteksi lokasi...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            activeLat = Number(pos.coords.latitude.toFixed(4));
+            activeLng = Number(pos.coords.longitude.toFixed(4));
+            const locEl = document.querySelector('[data-khgt-location]');
+            if (locEl) locEl.textContent = 'Lokasi Anda (' + activeLat + ', ' + activeLng + ')';
+            locBtn.textContent = '✅ Lokasi Aktif';
+            renderMonthSchedule(viewYear, viewMonth0);
+          },
+          () => {
+            locBtn.textContent = '📍 Gunakan Lokasi Saya';
+          },
+          { enableHighAccuracy: false, timeout: 6000 }
+        );
+      });
+
+      const todayIsoInit = getTodayIsoWib();
+      const [ty, tm, td] = todayIsoInit.split('-').map(Number);
+      if (ty && tm && td) {
+        viewYear = ty;
+        viewMonth0 = tm - 1;
+        viewWeekIdx = Math.floor((td - 1) / 7);
+      }
+
+      renderCalendar(viewYear, viewMonth0);
+      renderMonthSchedule(viewYear, viewMonth0);
       });
 
       nextBtn?.addEventListener('click', () => {
