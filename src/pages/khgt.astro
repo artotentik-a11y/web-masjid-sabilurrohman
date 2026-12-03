@@ -82,34 +82,33 @@ const todayPrayerList = [
 
     <section class="khgt-section">
       <div class="khgt-container khgt-grid">
-        <div class="khgt-panel khgt-cal-card">
-          <div class="khgt-cal-banner">
-            <div class="khgt-month-head-row">
-              <button type="button" id="khgt-prev-month" class="khgt-nav-btn" aria-label="Bulan sebelumnya">‹</button>
-              <div class="khgt-cal-title-group">
-                <h2 id="khgt-month-label" class="khgt-hijri-month-title">Jumadil Akhir</h2>
-                <span class="khgt-hijri-year-pill" id="khgt-hijri-year-badge">1448 H</span>
-              </div>
-              <button type="button" id="khgt-next-month" class="khgt-nav-btn" aria-label="Bulan berikutnya">›</button>
+        <div class="khgt-panel">
+          <div class="khgt-panel-head">
+            <div>
+              <span class="khgt-panel-kicker">Penanggalan</span>
+              <h2>Kalender KHGT Bulanan</h2>
             </div>
-            <div class="khgt-masehi-range" id="khgt-masehi-range">DESEMBER 2026</div>
+            <div class="khgt-month-nav">
+              <button type="button" id="khgt-prev-month" aria-label="Bulan sebelumnya">‹</button>
+              <span id="khgt-month-label">Desember 2026</span>
+              <button type="button" id="khgt-next-month" aria-label="Bulan berikutnya">›</button>
+            </div>
           </div>
 
           <div class="khgt-cal-weekdays">
-            <span class="is-sun">AH</span>
-            <span>SN</span>
-            <span>SL</span>
-            <span>RB</span>
-            <span>KM</span>
-            <span class="is-fri">JM</span>
-            <span>SB</span>
+            <span class="is-sun">Ahd</span>
+            <span>Sen</span>
+            <span>Sel</span>
+            <span>Rab</span>
+            <span>Kam</span>
+            <span class="is-fri">Jum</span>
+            <span>Sab</span>
           </div>
           <div class="khgt-cal-grid" id="khgt-calendar-grid"></div>
 
           <div class="khgt-legend">
             <span><i class="dot-today"></i> Hari Ini</span>
             <span><i class="dot-fri"></i> Jumat</span>
-            <span><i class="dot-sun"></i> Ahad</span>
             <span>Masehi • Hijriah • Pasaran</span>
           </div>
         </div>
@@ -172,7 +171,7 @@ const todayPrayerList = [
     .khgt-hero {
       background: radial-gradient(circle at top right, #1d6fe8 0%, #0b3d91 55%, #072863 100%);
       color: #ffffff;
-      padding: 2.1rem 0 2.25rem;
+      padding: 2rem 0 2.15rem;
       border-bottom: 4px solid #f26522;
       box-shadow: 0 10px 28px rgba(11, 61, 145, 0.14);
     }
@@ -188,7 +187,7 @@ const todayPrayerList = [
       align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
     .khgt-pill-orange {
       background: #f26522;
@@ -197,7 +196,7 @@ const todayPrayerList = [
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 0.25rem 0.65rem;
+      padding: 0.24rem 0.65rem;
       border-radius: 999px;
     }
     .khgt-pill-glass {
@@ -206,27 +205,27 @@ const todayPrayerList = [
       color: #e2e8f0;
       font-size: 0.72rem;
       font-weight: 600;
-      padding: 0.23rem 0.65rem;
+      padding: 0.22rem 0.65rem;
       border-radius: 999px;
     }
     .khgt-title {
-      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
       font-weight: 800;
-      margin: 0 0 0.45rem;
+      margin: 0 0 0.4rem;
       letter-spacing: -0.02em;
     }
     .khgt-subtitle {
       margin: 0;
       color: #dbeafe;
       font-size: 0.9rem;
-      line-height: 1.55;
+      line-height: 1.5;
     }
     .khgt-subtitle strong {
       color: #ffffff;
     }
     .khgt-actions {
       display: flex;
-      gap: 0.65rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
       align-items: center;
     }
@@ -234,14 +233,14 @@ const todayPrayerList = [
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.62rem 1rem;
+      padding: 0.6rem 0.95rem;
       border-radius: 10px;
       font-size: 0.82rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
     .khgt-btn:hover {
       transform: translateY(-1px);
@@ -257,12 +256,11 @@ const todayPrayerList = [
       border-color: rgba(255, 255, 255, 0.28);
     }
     .khgt-today-card {
-      margin-top: 1.5rem;
+      margin-top: 1.4rem;
       background: rgba(6, 24, 58, 0.45);
-      backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 14px;
-      padding: 0.95rem 1.15rem;
+      padding: 0.9rem 1.1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -280,11 +278,11 @@ const todayPrayerList = [
       color: #ffffff;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.25rem 0.6rem;
+      padding: 0.24rem 0.6rem;
       border-radius: 999px;
     }
     .khgt-greg-full {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #ffffff;
     }
@@ -295,22 +293,22 @@ const todayPrayerList = [
       background: rgba(253, 230, 138, 0.16);
       border: 1px solid rgba(253, 230, 138, 0.4);
       color: #fde68a;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 0.24rem 0.65rem;
+      padding: 0.22rem 0.65rem;
       border-radius: 999px;
     }
     .khgt-prayer-strip {
       display: flex;
-      gap: 0.55rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
     .khgt-p-box {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 10px;
-      padding: 0.45rem 0.78rem;
-      min-width: 78px;
+      padding: 0.42rem 0.75rem;
+      min-width: 76px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -321,20 +319,20 @@ const todayPrayerList = [
       font-weight: 600;
     }
     .khgt-p-time {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
-      margin-top: 0.1rem;
+      margin-top: 0.08rem;
     }
 
     .khgt-section {
-      padding-top: 1.85rem;
+      padding-top: 1.75rem;
     }
     .khgt-grid {
       display: grid;
       grid-template-columns: minmax(340px, 1.05fr) minmax(420px, 1.35fr);
-      gap: 1.4rem;
+      gap: 1.35rem;
       align-items: start;
     }
     @media (max-width: 960px) {
@@ -346,15 +344,15 @@ const todayPrayerList = [
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 16px;
-      padding: 1.3rem;
+      padding: 1.25rem;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     }
     .khgt-panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.8rem;
-      margin-bottom: 1.1rem;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
       flex-wrap: wrap;
     }
     .khgt-panel-kicker {
@@ -368,7 +366,7 @@ const todayPrayerList = [
     }
     .khgt-panel-head h2 {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: #0f172a;
     }
@@ -378,209 +376,149 @@ const todayPrayerList = [
       border: 1px solid #bfdbfe;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.3rem 0.65rem;
+      padding: 0.28rem 0.65rem;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
-
-    .khgt-cal-card {
-      background: linear-gradient(180deg, #10233d 0%, #091526 100%);
-      border: 1px solid #1e3554;
-      border-radius: 16px;
-      padding: 1.25rem;
-      color: #f8fafc;
-      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.25);
-    }
-    .khgt-cal-banner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 0.4rem;
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-      margin-bottom: 0.8rem;
-    }
-    .khgt-month-head-row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-    .khgt-cal-title-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.3rem;
-    }
-    .khgt-hijri-month-title {
-      margin: 0;
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-      line-height: 1.15;
-    }
-    .khgt-nav-btn {
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(30, 41, 59, 0.85);
-      color: #e2e8f0;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
+    .khgt-month-nav {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      transition: all 0.15s ease;
-    }
-    .khgt-nav-btn:hover {
-      background: #f26522;
-      border-color: #f26522;
-      color: #ffffff;
-    }
-    .khgt-hijri-year-pill {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #34d399;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 0.16rem 0.65rem;
-      border-radius: 999px;
-      letter-spacing: 0.08em;
-    }
-    .khgt-masehi-range {
-      font-size: 0.68rem;
+      gap: 0.5rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 0.25rem 0.45rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #94a3b8;
-      text-transform: uppercase;
+      color: #0f172a;
     }
+    .khgt-month-nav button {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0b3d91;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .khgt-month-nav button:hover {
+      background: #0b3d91;
+      color: #ffffff;
+      border-color: #0b3d91;
+    }
+
     .khgt-cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0.42rem;
+      gap: 0.35rem;
       text-align: center;
       font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #94a3b8;
-      padding-bottom: 0.55rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      color: #475569;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #e2e8f0;
     }
     .khgt-cal-weekdays .is-sun {
-      color: #fb7185;
+      color: #dc2626;
     }
     .khgt-cal-weekdays .is-fri {
-      color: #34d399;
+      color: #0b3d91;
     }
     .khgt-cal-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0.42rem;
-      margin-top: 0.7rem;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
     }
-    .khgt-tile {
-      position: relative;
-      background: rgba(23, 37, 58, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+    .khgt-cell {
+      border: 1px solid #cbd5e1;
       border-radius: 9px;
-      padding: 0.34rem 0.28rem 0.38rem;
-      min-height: 74px;
+      padding: 0.35rem 0.32rem;
+      min-height: 64px;
       min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      align-items: center;
+      gap: 0.2rem;
+      background: #ffffff;
       box-sizing: border-box;
-      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .khgt-tile:not(.is-empty):hover {
-      transform: translateY(-2px);
-      border-color: rgba(96, 165, 250, 0.65);
+    .khgt-cell.is-empty {
+      background: #f8fafc;
+      border: 1px dashed #e2e8f0;
+      opacity: 0.5;
     }
-    .khgt-tile.is-empty {
-      background: transparent;
-      border-color: transparent;
-      pointer-events: none;
+    .khgt-cell.is-friday:not(.is-today) {
+      background: #f0f7ff;
+      border-color: #bfdbfe;
     }
-    .khgt-tile.is-today {
-      border: 1.5px solid #f26522;
-      background: rgba(242, 101, 34, 0.18);
-      box-shadow: 0 0 0 2px rgba(242, 101, 34, 0.22);
+    .khgt-cell.is-today {
+      border: 2px solid #f26522;
+      background: #fff7ed;
     }
-    .khgt-tile-top {
-      width: 100%;
+    .khgt-cell-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.12rem;
-      line-height: 1;
-      padding: 0 0.06rem;
+      align-items: center;
+      gap: 0.15rem;
     }
-    .khgt-m-num {
-      color: #cbd5e1;
-      font-size: 0.68rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .khgt-m-tag {
-      background: rgba(59, 130, 246, 0.28);
-      color: #bfdbfe;
-      font-size: 0.5rem;
-      font-weight: 700;
-      padding: 0.09rem 0.24rem;
-      border-radius: 3px;
-      line-height: 1;
-    }
-    .khgt-h-num {
-      font-size: 1.32rem;
+    .khgt-m-date {
+      font-size: 0.82rem;
       font-weight: 800;
-      line-height: 1.05;
-      color: #f8fafc;
+      color: #0f172a;
       font-variant-numeric: tabular-nums;
-      margin: 0.06rem 0;
-    }
-    .khgt-tile.is-sunday .khgt-h-num {
-      color: #fb7185;
-    }
-    .khgt-tile.is-friday .khgt-h-num {
-      color: #34d399;
-    }
-    .khgt-tile.is-today .khgt-h-num {
-      color: #fdba74;
-    }
-    .khgt-pasaran {
-      font-size: 0.52rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      color: #94a3b8;
-      text-transform: uppercase;
       line-height: 1;
+    }
+    .khgt-cell.is-today .khgt-m-date {
+      color: #c2410c;
+    }
+    .khgt-today-tag {
+      background: #f26522;
+      color: #ffffff;
+      font-size: 0.52rem;
+      font-weight: 800;
+      padding: 0.1rem 0.28rem;
+      border-radius: 999px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .khgt-h-line {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #0b3d91;
+      line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 100%;
     }
-    .khgt-cal-card .khgt-legend {
-      margin-top: 0.85rem;
-      padding-top: 0.7rem;
-      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    .khgt-pas-line {
+      font-size: 0.56rem;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .khgt-legend {
+      margin-top: 0.8rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #e2e8f0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
-      font-size: 0.68rem;
-      color: #94a3b8;
+      font-size: 0.7rem;
+      color: #64748b;
     }
-    .khgt-cal-card .khgt-legend span {
+    .khgt-legend span {
       display: inline-flex;
       align-items: center;
-      gap: 0.32rem;
+      gap: 0.3rem;
       font-weight: 600;
     }
     .dot-today {
@@ -594,14 +532,7 @@ const todayPrayerList = [
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #34d399;
-      display: inline-block;
-    }
-    .dot-sun {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #fb7185;
+      background: #0b3d91;
       display: inline-block;
     }
 
@@ -621,14 +552,13 @@ const todayPrayerList = [
     }
     .khgt-table th {
       text-align: left;
-      padding: 0.68rem 0.6rem;
-      font-size: 0.75rem;
+      padding: 0.65rem 0.58rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
       white-space: nowrap;
     }
     .khgt-table td {
-      padding: 0.62rem 0.6rem;
+      padding: 0.6rem 0.58rem;
       border-bottom: 1px solid #f1f5f9;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -648,7 +578,7 @@ const todayPrayerList = [
       font-size: 0.7rem;
       color: #0b3d91;
       font-weight: 600;
-      margin-top: 0.1rem;
+      margin-top: 0.08rem;
     }
     .time-pill {
       display: inline-block;
@@ -687,11 +617,15 @@ const todayPrayerList = [
         'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syaban',
         'Ramadhan', 'Syawal', 'Dzulqaidah', 'Dzulhijjah'
       ];
+      const HIJRI_SHORT = [
+        'Muh', 'Saf', 'Rab.Aw', 'Rab.Ak',
+        'Jum.Aw', 'Jum.Ak', 'Raj', 'Sya',
+        'Ram', 'Syw', 'Dzq', 'Dzh'
+      ];
       const PASARAN_JAWA = ['LEGI', 'PAHING', 'PON', 'WAGE', 'KLIWON'];
 
-      // Default tampil: Desember 2026 (2026, m0 = 11) agar sesuai jadwal bulanan & posisi 3 Des 2026 = 24 Jumadil Akhir 1448 H
       let viewYear = 2026;
-      let viewMonth0 = 11;
+      let viewMonth0 = 11; // Desember
       let activeLat = -6.9139;
       let activeLng = 109.6096;
 
@@ -714,7 +648,7 @@ const todayPrayerList = [
         );
       }
 
-      // Acuan kalender: 3 Desember 2026 = 24 Jumadil Akhir 1448 H (9 Desember 2026 = 1 Rajab 1448 H)
+      // Acuan: 3 Desember 2026 = 24 Jumadil Akhir 1448 H
       const ANCHOR_JDN = gregorianToJdn(2026, 11, 3);
       const ANCHOR_H_YEAR = 1448;
       const ANCHOR_H_MONTH_IDX = 5; // Jumadil Akhir
@@ -727,7 +661,7 @@ const todayPrayerList = [
         return hMonthIdx % 2 === 0 ? 30 : 29;
       }
 
-      function getHijriByGregorian(y, m0, d) {
+      function getHijriParts(y, m0, d) {
         const jdn = gregorianToJdn(y, m0, d);
         const anchorMonthStartJdn = ANCHOR_JDN - (ANCHOR_H_DAY - 1);
         let hYear = ANCHOR_H_YEAR;
@@ -756,6 +690,7 @@ const todayPrayerList = [
           day: hDay,
           monthIdx: hMonthIdx,
           monthName: HIJRI_MONTHS[hMonthIdx],
+          monthShort: HIJRI_SHORT[hMonthIdx],
           year: hYear,
           full: hDay + ' ' + HIJRI_MONTHS[hMonthIdx] + ' ' + hYear + ' H',
         };
@@ -763,7 +698,7 @@ const todayPrayerList = [
 
       function getPasaranJawa(y, m0, d) {
         const jdn = gregorianToJdn(y, m0, d);
-        const epochJdn = gregorianToJdn(1970, 0, 1); // 1 Jan 1970 = Kamis Wage
+        const epochJdn = gregorianToJdn(1970, 0, 1); // Kamis Wage
         const idx = (((jdn - epochJdn + 3) % 5) + 5) % 5;
         return PASARAN_JAWA[idx];
       }
@@ -841,64 +776,31 @@ const todayPrayerList = [
 
       function renderCalendar(y, m0) {
         const labelEl = document.getElementById('khgt-month-label');
-        const yearBadgeEl = document.getElementById('khgt-hijri-year-badge');
-        const rangeEl = document.getElementById('khgt-masehi-range');
         const gridEl = document.getElementById('khgt-calendar-grid');
         if (!labelEl || !gridEl) return;
 
+        labelEl.textContent = MONTHS_ID[m0] + ' ' + y;
         const firstDay = new Date(Date.UTC(y, m0, 1)).getUTCDay();
         const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
         const todayIso = getTodayIsoWib();
 
-        const hMid = getHijriByGregorian(y, m0, Math.min(15, daysInMonth));
-        const hStart = getHijriByGregorian(y, m0, 1);
-        const hEnd = getHijriByGregorian(y, m0, daysInMonth);
-
-        labelEl.textContent = hMid.monthName;
-        if (yearBadgeEl) {
-          yearBadgeEl.textContent = hMid.year + ' H';
-        }
-        if (rangeEl) {
-          if (hStart.monthIdx === hEnd.monthIdx && hStart.year === hEnd.year) {
-            rangeEl.textContent = MONTHS_ID[m0] + ' ' + y + ' • ' + hMid.monthName.toUpperCase();
-          } else {
-            rangeEl.textContent =
-              MONTHS_ID[m0] +
-              ' ' +
-              y +
-              ' • ' +
-              hStart.monthName.toUpperCase() +
-              ' - ' +
-              hEnd.monthName.toUpperCase();
-          }
-        }
-
         const cells = [];
         for (let i = 0; i < firstDay; i++) {
-          cells.push('<div class="khgt-tile is-empty"></div>');
+          cells.push('<div class="khgt-cell is-empty"></div>');
         }
 
-        let prevHMonthIdx = hStart.monthIdx;
         for (let d = 1; d <= daysInMonth; d++) {
           const iso = toIsoDate(y, m0, d);
           const dow = new Date(Date.UTC(y, m0, d)).getUTCDay();
-          const hParts = getHijriByGregorian(y, m0, d);
+          const hParts = getHijriParts(y, m0, d);
           const pasaran = getPasaranJawa(y, m0, d);
           const isToday = iso === todayIso;
           const isFriday = dow === 5;
-          const isSunday = dow === 0;
-
-          const hijriSwitched = d > 1 && hParts.monthIdx !== prevHMonthIdx;
-          prevHMonthIdx = hParts.monthIdx;
-          const hijriTagHtml = hijriSwitched
-            ? '<span class="khgt-m-tag">' + hParts.monthName.slice(0, 3) + '</span>'
-            : '';
 
           cells.push(
-            '<div class="khgt-tile ' +
+            '<div class="khgt-cell ' +
               (isToday ? 'is-today ' : '') +
-              (isFriday ? 'is-friday ' : '') +
-              (isSunday ? 'is-sunday' : '') +
+              (isFriday ? 'is-friday' : '') +
               '" title="' +
               d +
               ' ' +
@@ -910,16 +812,20 @@ const todayPrayerList = [
               ' (' +
               pasaran +
               ')">' +
-              '<div class="khgt-tile-top">' +
-              '<span class="khgt-m-num">' +
+              '<div class="khgt-cell-top">' +
+              '<span class="khgt-m-date">' +
               d +
               '</span>' +
-              hijriTagHtml +
+              (isToday ? '<span class="khgt-today-tag">Hari Ini</span>' : '') +
               '</div>' +
-              '<div class="khgt-h-num">' +
+              '<div class="khgt-h-line">' +
               hParts.day +
-              '</div>' +
-              '<div class="khgt-pasaran">' +
+              ' ' +
+              hParts.monthShort +
+              ' ' +
+              hParts.year +
+              'H</div>' +
+              '<div class="khgt-pas-line">' +
               pasaran +
               '</div>' +
               '</div>'
@@ -972,7 +878,7 @@ const todayPrayerList = [
           const iso = toIsoDate(y, m0, d);
           const dt = new Date(Date.UTC(y, m0, d));
           const wdName = WEEKDAYS_ID[dt.getUTCDay()];
-          const hParts = getHijriByGregorian(y, m0, d);
+          const hParts = getHijriParts(y, m0, d);
           const pasaran = getPasaranJawa(y, m0, d);
           const times =
             apiRowsByDate.get(iso) || computeApproxTimes(y, m0, d, activeLat, activeLng);
