@@ -1,60 +1,117 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { createClient } from '@supabase/supabase-js';
 
 export const prerender = false;
 
-const programs = [
+const DEFAULT_PROFILE = {
+  badge: 'Unit Pendidikan Al-Qur’an • Kauman, Wiradesa',
+  title: 'Ma’had Tahfizhul Qur’an Sabilurrohman',
+  lead: 'Pusat pembinaan hafalan Al-Qur’an, tahsin bacaan, muraja’ah terstruktur, dan pembentukan adab Qur’ani di lingkungan Masjid Sabilurrohman Kauman–Wiradesa, Pekalongan.',
+  highlight_kicker: 'Ekosistem Ma’had',
+  highlight_title: 'Ruang Tumbuh Hafalan & Adab',
+  highlight_desc: 'Dirancang khusus untuk menghimpun seluruh informasi program, jadwal harian, profil pembinaan, serta layanan santri dan wali santri Ma’had Tahfizhul Qur’an Sabilurrohman dalam satu halaman terpadu.',
+  highlight_points: [
+    'Halaqah tahfidz & muraja’ah terarah',
+    'Pembiasaan sholat berjamaah & adab harian',
+    'Terhubung dengan agenda & layanan Masjid Sabilurrohman',
+  ],
+  pillars: [
+    {
+      title: 'Profil & Visi Ma’had',
+      text: 'Menyelenggarakan pendidikan tahfizhul Qur’an yang terarah, ramah, dan berakar pada nilai-nilai keislaman di lingkungan Masjid Sabilurrohman Kauman, Wiradesa.',
+    },
+    {
+      title: 'Pengasuh & Asatidz',
+      text: 'Dibina oleh jajaran pengasuh dan asatidz/musyrif yang mendampingi proses tahsin, ziyadah, muraja’ah, serta pembentukan karakter santri.',
+    },
+    {
+      title: 'Fasilitas & Lingkungan Belajar',
+      text: 'Lingkungan masjid yang kondusif, ruang halaqah yang nyaman, serta dukungan ekosistem kegiatan ibadah dan dakwah Masjid Sabilurrohman.',
+    },
+  ],
+  rhythm_subtitle: 'Gambaran alur pembinaan harian santri yang menyelaraskan waktu ibadah, setoran/muraja’ah Al-Qur’an, dan istirahat.',
+  cta_kicker: 'LAYANAN SANTRI & WALI SANTRI',
+  cta_title: 'Pendaftaran & Konsultasi Ma’had',
+  cta_desc: 'Ingin menanyakan alur pendaftaran santri baru, penempatan halaqah, atau kunjungan silaturahmi ke Ma’had Tahfizhul Qur’an Sabilurrohman? Silakan hubungi pengurus melalui halaman kontak resmi masjid.',
+};
+
+const DEFAULT_PROGRAMS = [
   {
     badge: 'Tahfidz Inti',
     title: 'Halaqah Setoran & Ziyadah',
-    desc: 'Setoran hafalan baru secara tartil dan terukur dengan pendampingan musyrif/ustadz sesuai target capaian masing-masing santri.',
+    description: 'Setoran hafalan baru secara tartil dan terukur dengan pendampingan musyrif/ustadz sesuai target capaian masing-masing santri.',
     meta: 'Target terukur • Bimbingan personal',
   },
   {
     badge: 'Penguatan Hafalan',
     title: 'Muraja’ah & Sima’an Berkala',
-    desc: 'Pengulangan hafalan lama secara konsisten agar mutqin, disertai sesi sima’an dan evaluasi hafalan per juz.',
+    description: 'Pengulangan hafalan lama secara konsisten agar mutqin, disertai sesi sima’an dan evaluasi hafalan per juz.',
     meta: 'Mutqin & terjaga • Evaluasi rutin',
   },
   {
     badge: 'Tahsin & Adab',
     title: 'Tahsin Tilawah & Pembinaan Adab',
-    desc: 'Pembenahan makharijul huruf, sifatul huruf, dan hukum tajwid yang dipadukan dengan penanaman adab penghafal Al-Qur’an.',
+    description: 'Pembenahan makharijul huruf, sifatul huruf, dan hukum tajwid yang dipadukan dengan penanaman adab penghafal Al-Qur’an.',
     meta: 'Sanad & adab • Akhlak Qur’ani',
   },
   {
     badge: 'Kaderisasi',
     title: 'Kajian Keislaman & Bina Pribadi',
-    desc: 'Pendampingan ibadah harian, fiqih praktis, dan pembiasaan karakter mandiri sebagai generasi Qur’ani di tengah masyarakat.',
+    description: 'Pendampingan ibadah harian, fiqih praktis, dan pembiasaan karakter mandiri sebagai generasi Qur’ani di tengah masyarakat.',
     meta: 'Pembiasaan harian • Berkarakter',
   },
 ];
 
-const dailyRhythm = [
-  { time: '04:00 – 06:00 WIB', activity: 'Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh' },
-  { time: '07:30 – 11:30 WIB', activity: 'Setoran Ziyadah / Tahsin & Muraja’ah Terbimbing' },
-  { time: '11:30 – 13:00 WIB', activity: 'Sholat Dzuhur Berjamaah, Makan Siang & Istirahat' },
-  { time: '15:00 – 17:30 WIB', activity: 'Muraja’ah Mandiri / Kelompok & Persiapan Sore' },
-  { time: '17:45 – 20:30 WIB', activity: 'Sholat Maghrib, Muraja’ah / Tadarus, Sholat Isya & Kajian' },
+const DEFAULT_RHYTHM = [
+  { time_range: '04:00 – 06:00 WIB', activity: 'Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh' },
+  { time_range: '07:30 – 11:30 WIB', activity: 'Setoran Ziyadah / Tahsin & Muraja’ah Terbimbing' },
+  { time_range: '11:30 – 13:00 WIB', activity: 'Sholat Dzuhur Berjamaah, Makan Siang & Istirahat' },
+  { time_range: '15:00 – 17:30 WIB', activity: 'Muraja’ah Mandiri / Kelompok & Persiapan Sore' },
+  { time_range: '17:45 – 20:30 WIB', activity: 'Sholat Maghrib, Muraja’ah / Tadarus, Sholat Isya & Kajian' },
 ];
 
-const pillarsInfo = [
-  {
-    title: 'Profil & Visi Ma’had',
-    text: 'Menyelenggarakan pendidikan tahfizhul Qur’an yang terarah, ramah, dan berakar pada nilai-nilai keislaman di lingkungan Masjid Sabilurrohman Kauman, Wiradesa.',
-  },
-  {
-    title: 'Pengasuh & Asatidz',
-    text: 'Dibina oleh jajaran pengasuh dan asatidz/musyrif yang mendampingi proses tahsin, ziyadah, muraja’ah, serta pembentukan karakter santri.',
-  },
-  {
-    title: 'Fasilitas & Lingkungan Belajar',
-    text: 'Lingkungan masjid yang kondusif, ruang halaqah yang nyaman, serta dukungan ekosistem kegiatan ibadah dan dakwah Masjid Sabilurrohman.',
-  },
-];
+let profile = { ...DEFAULT_PROFILE };
+let programs = [...DEFAULT_PROGRAMS];
+let dailyRhythm = [...DEFAULT_RHYTHM];
+
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || '';
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.PUBLIC_SUPABASE_ANON_KEY || '';
+
+if (supabaseUrl && supabaseAnonKey) {
+  try {
+    const sb = createClient(supabaseUrl, supabaseAnonKey);
+    const [{ data: profRow }, { data: progRows }, { data: rhythmRows }] = await Promise.all([
+      sb.from('mahad_profile').select('*').eq('id', 1).maybeSingle(),
+      sb.from('mahad_programs').select('*').order('sort_order', { ascending: true }),
+      sb.from('mahad_daily_rhythm').select('*').order('sort_order', { ascending: true }),
+    ]);
+
+    if (profRow) {
+      profile = {
+        ...DEFAULT_PROFILE,
+        ...profRow,
+        highlight_points: Array.isArray(profRow.highlight_points)
+          ? profRow.highlight_points
+          : DEFAULT_PROFILE.highlight_points,
+        pillars: Array.isArray(profRow.pillars) && profRow.pillars.length > 0
+          ? profRow.pillars
+          : DEFAULT_PROFILE.pillars,
+      };
+    }
+    if (Array.isArray(progRows) && progRows.length > 0) {
+      programs = progRows;
+    }
+    if (Array.isArray(rhythmRows) && rhythmRows.length > 0) {
+      dailyRhythm = rhythmRows;
+    }
+  } catch {
+    // Gunakan data bawaan bila query gagal
+  }
+}
 ---
 
-<BaseLayout title="Ma'had Tahfizhul Qur'an - Masjid Sabilurrohman Kauman Wiradesa">
+<BaseLayout title={`${profile.title} - Masjid Sabilurrohman Kauman Wiradesa`}>
   <div class="mahad-page">
     <section class="mahad-hero">
       <div class="mahad-container">
@@ -68,12 +125,9 @@ const pillarsInfo = [
 
         <div class="mahad-hero-grid">
           <div>
-            <span class="mahad-badge">Unit Pendidikan Al-Qur’an • Kauman, Wiradesa</span>
-            <h1 class="mahad-title">Ma’had Tahfizhul Qur’an Sabilurrohman</h1>
-            <p class="mahad-lead">
-              Pusat pembinaan hafalan Al-Qur’an, tahsin bacaan, muraja’ah terstruktur, dan pembentukan adab Qur’ani
-              di lingkungan <strong>Masjid Sabilurrohman Kauman–Wiradesa, Pekalongan</strong>.
-            </p>
+            <span class="mahad-badge">{profile.badge}</span>
+            <h1 class="mahad-title">{profile.title}</h1>
+            <p class="mahad-lead">{profile.lead}</p>
             <div class="mahad-hero-actions">
               <a href="#pendaftaran" class="btn-orange">Informasi &amp; Pendaftaran Santri</a>
               <a href="/infaq" class="btn-ghost">Dukung Infaq &amp; Operasional Ma’had</a>
@@ -81,16 +135,13 @@ const pillarsInfo = [
           </div>
 
           <div class="mahad-highlight-card">
-            <span class="highlight-kicker">Ekosistem Ma’had</span>
-            <h2>Ruang Tumbuh Hafalan &amp; Adab</h2>
-            <p>
-              Dirancang khusus untuk menghimpun seluruh informasi program, jadwal harian, profil pembinaan, serta
-              layanan santri dan wali santri Ma’had Tahfizhul Qur’an Sabilurrohman dalam satu halaman terpadu.
-            </p>
+            <span class="highlight-kicker">{profile.highlight_kicker}</span>
+            <h2>{profile.highlight_title}</h2>
+            <p>{profile.highlight_desc}</p>
             <ul class="highlight-list">
-              <li>Halaqah tahfidz &amp; muraja’ah terarah</li>
-              <li>Pembiasaan sholat berjamaah &amp; adab harian</li>
-              <li>Terhubung dengan agenda &amp; layanan Masjid Sabilurrohman</li>
+              {profile.highlight_points.map((pt: string) => (
+                <li>{pt}</li>
+              ))}
             </ul>
           </div>
         </div>
@@ -101,11 +152,11 @@ const pillarsInfo = [
       <div class="mahad-container">
         <div class="section-head">
           <small>PROFIL &amp; PEMBINAAN</small>
-          <h2>Tentang Ma’had Tahfizhul Qur’an Sabilurrohman</h2>
+          <h2>Tentang {profile.title}</h2>
         </div>
 
         <div class="three-col">
-          {pillarsInfo.map((item) => (
+          {profile.pillars.map((item: { title: string; text: string }) => (
             <article class="info-card">
               <h3>{item.title}</h3>
               <p>{item.text}</p>
@@ -127,8 +178,8 @@ const pillarsInfo = [
             <article class="prog-card">
               <span class="prog-tag">{prog.badge}</span>
               <h3>{prog.title}</h3>
-              <p>{prog.desc}</p>
-              <div class="prog-meta">{prog.meta}</div>
+              <p>{prog.description}</p>
+              {prog.meta && <div class="prog-meta">{prog.meta}</div>}
             </article>
           ))}
         </div>
@@ -141,15 +192,13 @@ const pillarsInfo = [
           <div class="section-head left">
             <small>RUTINITAS HARIAN</small>
             <h2>Agenda &amp; Ritme Kegiatan Santri</h2>
-            <p class="section-sub">
-              Gambaran alur pembinaan harian santri yang menyelaraskan waktu ibadah, setoran/muraja’ah Al-Qur’an, dan istirahat.
-            </p>
+            <p class="section-sub">{profile.rhythm_subtitle}</p>
           </div>
 
           <div class="rhythm-list">
             {dailyRhythm.map((row) => (
               <div class="rhythm-item">
-                <span class="rhythm-time">{row.time}</span>
+                <span class="rhythm-time">{row.time_range}</span>
                 <span class="rhythm-desc">{row.activity}</span>
               </div>
             ))}
@@ -157,12 +206,9 @@ const pillarsInfo = [
         </div>
 
         <aside id="pendaftaran" class="cta-box">
-          <small>LAYANAN SANTRI &amp; WALI SANTRI</small>
-          <h2>Pendaftaran &amp; Konsultasi Ma’had</h2>
-          <p>
-            Ingin menanyakan alur pendaftaran santri baru, penempatan halaqah, atau kunjungan silaturahmi ke Ma’had
-            Tahfizhul Qur’an Sabilurrohman? Silakan hubungi pengurus melalui halaman kontak resmi masjid.
-          </p>
+          <small>{profile.cta_kicker}</small>
+          <h2>{profile.cta_title}</h2>
+          <p>{profile.cta_desc}</p>
           <div class="cta-actions">
             <a href="/kontak" class="btn-orange">Hubungi Pengurus Ma’had</a>
             <a href="/agenda" class="btn-outline-blue">Lihat Agenda Masjid</a>

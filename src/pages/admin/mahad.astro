@@ -1,0 +1,703 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export const prerender = false;
+
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || '';
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.PUBLIC_SUPABASE_ANON_KEY || '';
+---
+
+<BaseLayout title="Kelola Ma'had Tahfizhul Qur'an - Admin Masjid Sabilurrohman">
+  <div class="adm-mahad-wrap" data-sb-url={supabaseUrl} data-sb-key={supabaseAnonKey}>
+    <div class="adm-container">
+      <div class="adm-top-bar">
+        <div>
+          <span class="adm-kicker">Panel Pengelola Konten</span>
+          <h1>Kelola Halaman Ma’had Tahfizhul Qur’an</h1>
+          <p>Semua perubahan yang disimpan di sini akan langsung tampil di halaman <a href="/unit/mahad-tahfizhul-quran" target="_blank" rel="noreferrer">/unit/mahad-tahfizhul-quran</a>.</p>
+        </div>
+        <div class="adm-top-links">
+          <a href="/unit/mahad-tahfizhul-quran" target="_blank" rel="noreferrer" class="adm-btn-outline">Lihat Halaman Publik ↗</a>
+          <a href="/admin" class="adm-btn-secondary">← Dashboard Admin</a>
+        </div>
+      </div>
+
+      <div id="adm-status-banner" class="adm-banner" hidden></div>
+
+      <form id="mahad-profile-form" class="adm-card">
+        <div class="adm-card-head">
+          <h2>1. Profil Utama, Hero &amp; Kotak Pendaftaran</h2>
+          <button type="submit" class="adm-btn-primary" id="btn-save-profile">Simpan Profil Ma’had</button>
+        </div>
+
+        <div class="adm-form-grid">
+          <label class="adm-field">
+            <span>Badge / Label Atas</span>
+            <input type="text" id="f-badge" required />
+          </label>
+          <label class="adm-field">
+            <span>Judul Utama Ma’had</span>
+            <input type="text" id="f-title" required />
+          </label>
+          <label class="adm-field full">
+            <span>Deskripsi Singkat (Lead Hero)</span>
+            <textarea id="f-lead" rows="3" required></textarea>
+          </label>
+
+          <label class="adm-field">
+            <span>Kicker Kartu Ekosistem</span>
+            <input type="text" id="f-highlight-kicker" required />
+          </label>
+          <label class="adm-field">
+            <span>Judul Kartu Ekosistem</span>
+            <input type="text" id="f-highlight-title" required />
+          </label>
+          <label class="adm-field full">
+            <span>Deskripsi Kartu Ekosistem</span>
+            <textarea id="f-highlight-desc" rows="2" required></textarea>
+          </label>
+          <label class="adm-field full">
+            <span>Poin Keunggulan Kartu Ekosistem (1 baris = 1 poin)</span>
+            <textarea id="f-highlight-points" rows="3" required></textarea>
+          </label>
+
+          <div class="adm-field full">
+            <span class="adm-sub-label">3 Kartu Profil &amp; Pembinaan (Tentang Ma’had)</span>
+            <div class="adm-three-grid">
+              <div class="adm-sub-box">
+                <input type="text" id="f-p1-title" placeholder="Judul Pilar 1" required />
+                <textarea id="f-p1-text" rows="3" placeholder="Isi Pilar 1" required></textarea>
+              </div>
+              <div class="adm-sub-box">
+                <input type="text" id="f-p2-title" placeholder="Judul Pilar 2" required />
+                <textarea id="f-p2-text" rows="3" placeholder="Isi Pilar 2" required></textarea>
+              </div>
+              <div class="adm-sub-box">
+                <input type="text" id="f-p3-title" placeholder="Judul Pilar 3" required />
+                <textarea id="f-p3-text" rows="3" placeholder="Isi Pilar 3" required></textarea>
+              </div>
+            </div>
+          </div>
+
+          <label class="adm-field full">
+            <span>Subjudul Bagian Rutinitas Harian</span>
+            <input type="text" id="f-rhythm-subtitle" required />
+          </label>
+
+          <label class="adm-field">
+            <span>Kicker Kotak Pendaftaran</span>
+            <input type="text" id="f-cta-kicker" required />
+          </label>
+          <label class="adm-field">
+            <span>Judul Kotak Pendaftaran</span>
+            <input type="text" id="f-cta-title" required />
+          </label>
+          <label class="adm-field full">
+            <span>Deskripsi Kotak Pendaftaran</span>
+            <textarea id="f-cta-desc" rows="3" required></textarea>
+          </label>
+        </div>
+      </form>
+
+      <div class="adm-card">
+        <div class="adm-card-head">
+          <h2>2. Program Unggulan &amp; Halaqah Santri</h2>
+          <button type="button" class="adm-btn-outline" id="btn-add-program">+ Tambah Program</button>
+        </div>
+        <div id="programs-editor-list" class="adm-stack"></div>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-card-head">
+          <h2>3. Agenda &amp; Rutinitas Harian Santri</h2>
+          <button type="button" class="adm-btn-outline" id="btn-add-rhythm">+ Tambah Jadwal Harian</button>
+        </div>
+        <div id="rhythm-editor-list" class="adm-stack"></div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .adm-mahad-wrap {
+      background: #f1f5f9;
+      min-height: 80vh;
+      padding: 2rem 0 3.5rem;
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+    }
+    .adm-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+    .adm-top-bar {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .adm-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f26522;
+    }
+    .adm-top-bar h1 {
+      margin: 0.2rem 0 0.25rem;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+    .adm-top-bar p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+    .adm-top-bar a {
+      color: #0b3d91;
+      font-weight: 700;
+    }
+    .adm-top-links {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .adm-banner {
+      padding: 0.8rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .adm-banner.is-ok {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .adm-banner.is-err {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .adm-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 1.3rem 1.4rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .adm-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .adm-card-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0b3d91;
+    }
+    .adm-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    @media (max-width: 760px) {
+      .adm-form-grid, .adm-three-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .adm-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .adm-field.full {
+      grid-column: 1 / -1;
+    }
+    .adm-sub-label {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .adm-three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .adm-sub-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #0b3d91;
+      box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.12);
+    }
+    .adm-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    :global(.adm-item-row) {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    :global(.adm-row-top) {
+      display: grid;
+      grid-template-columns: 150px 1fr 180px auto;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    :global(.adm-rhythm-top) {
+      display: grid;
+      grid-template-columns: 185px 1fr auto;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      :global(.adm-row-top), :global(.adm-rhythm-top) {
+        grid-template-columns: 1fr;
+      }
+    }
+    .adm-btn-primary, .adm-btn-outline, .adm-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .adm-btn-primary {
+      background: #f26522;
+      color: #ffffff;
+    }
+    .adm-btn-outline {
+      background: #eff6ff;
+      color: #0b3d91;
+      border-color: #bfdbfe;
+    }
+    .adm-btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+    :global(.adm-mini-save) {
+      background: #0b3d91;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    :global(.adm-mini-del) {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 7px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    :global(.adm-row-actions) {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+  </style>
+
+  <script is:inline>
+    (function () {
+      const wrap = document.querySelector('.adm-mahad-wrap');
+      const sbUrl = wrap?.getAttribute('data-sb-url') || '';
+      const sbKey = wrap?.getAttribute('data-sb-key') || '';
+      const banner = document.getElementById('adm-status-banner');
+
+      function showBanner(msg, ok) {
+        if (!banner) return;
+        banner.hidden = false;
+        banner.textContent = msg;
+        banner.className = 'adm-banner ' + (ok ? 'is-ok' : 'is-err');
+      }
+
+      function headersJson(extra) {
+        const h = {
+          'Content-Type': 'application/json',
+          apikey: sbKey,
+          Authorization: 'Bearer ' + sbKey,
+        };
+        if (extra) Object.assign(h, extra);
+        return h;
+      }
+
+      async function sbSelect(table, orderCol) {
+        const res = await fetch(
+          sbUrl + '/rest/v1/' + table + '?select=*&order=' + encodeURIComponent(orderCol),
+          { headers: headersJson() }
+        );
+        if (!res.ok) throw new Error('Gagal memuat ' + table);
+        return await res.json();
+      }
+
+      function fillProfileForm(p) {
+        document.getElementById('f-badge').value = p.badge || '';
+        document.getElementById('f-title').value = p.title || '';
+        document.getElementById('f-lead').value = p.lead || '';
+        document.getElementById('f-highlight-kicker').value = p.highlight_kicker || '';
+        document.getElementById('f-highlight-title').value = p.highlight_title || '';
+        document.getElementById('f-highlight-desc').value = p.highlight_desc || '';
+        document.getElementById('f-highlight-points').value = Array.isArray(p.highlight_points)
+          ? p.highlight_points.join('\n')
+          : '';
+
+        const pillars = Array.isArray(p.pillars) ? p.pillars : [];
+        document.getElementById('f-p1-title').value = pillars[0]?.title || '';
+        document.getElementById('f-p1-text').value = pillars[0]?.text || '';
+        document.getElementById('f-p2-title').value = pillars[1]?.title || '';
+        document.getElementById('f-p2-text').value = pillars[1]?.text || '';
+        document.getElementById('f-p3-title').value = pillars[2]?.title || '';
+        document.getElementById('f-p3-text').value = pillars[2]?.text || '';
+
+        document.getElementById('f-rhythm-subtitle').value = p.rhythm_subtitle || '';
+        document.getElementById('f-cta-kicker').value = p.cta_kicker || '';
+        document.getElementById('f-cta-title').value = p.cta_title || '';
+        document.getElementById('f-cta-desc').value = p.cta_desc || '';
+      }
+
+      function renderProgramsList(items) {
+        const container = document.getElementById('programs-editor-list');
+        if (!container) return;
+        container.innerHTML = '';
+
+        items.forEach(function (item, idx) {
+          const row = document.createElement('div');
+          row.className = 'adm-item-row';
+
+          const top = document.createElement('div');
+          top.className = 'adm-row-top';
+
+          const badgeInp = document.createElement('input');
+          badgeInp.type = 'text';
+          badgeInp.value = item.badge || '';
+          badgeInp.placeholder = 'Badge';
+
+          const titleInp = document.createElement('input');
+          titleInp.type = 'text';
+          titleInp.value = item.title || '';
+          titleInp.placeholder = 'Nama Program / Halaqah';
+
+          const metaInp = document.createElement('input');
+          metaInp.type = 'text';
+          metaInp.value = item.meta || '';
+          metaInp.placeholder = 'Catatan Singkat';
+
+          const acts = document.createElement('div');
+          acts.className = 'adm-row-actions';
+
+          const saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.className = 'adm-mini-save';
+          saveBtn.textContent = 'Simpan';
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'adm-mini-del';
+          delBtn.textContent = 'Hapus';
+
+          acts.appendChild(saveBtn);
+          acts.appendChild(delBtn);
+
+          top.appendChild(badgeInp);
+          top.appendChild(titleInp);
+          top.appendChild(metaInp);
+          top.appendChild(acts);
+
+          const descArea = document.createElement('textarea');
+          descArea.rows = 2;
+          descArea.value = item.description || '';
+          descArea.placeholder = 'Deskripsi program...';
+
+          saveBtn.addEventListener('click', async function () {
+            const payload = {
+              badge: badgeInp.value.trim(),
+              title: titleInp.value.trim(),
+              meta: metaInp.value.trim(),
+              description: descArea.value.trim(),
+              sort_order: item.sort_order || idx + 1,
+            };
+            try {
+              const url = item.id
+                ? sbUrl + '/rest/v1/mahad_programs?id=eq.' + encodeURIComponent(item.id)
+                : sbUrl + '/rest/v1/mahad_programs';
+              const method = item.id ? 'PATCH' : 'POST';
+              const res = await fetch(url, {
+                method: method,
+                headers: headersJson({ Prefer: 'return=representation' }),
+                body: JSON.stringify(payload),
+              });
+              if (!res.ok) throw new Error('Gagal menyimpan program');
+              showBanner('Program "' + payload.title + '" berhasil disimpan.', true);
+              await loadAll();
+            } catch (e) {
+              showBanner(e.message, false);
+            }
+          });
+
+          delBtn.addEventListener('click', async function () {
+            if (!item.id) {
+              row.remove();
+              return;
+            }
+            try {
+              const res = await fetch(
+                sbUrl + '/rest/v1/mahad_programs?id=eq.' + encodeURIComponent(item.id),
+                { method: 'DELETE', headers: headersJson() }
+              );
+              if (!res.ok) throw new Error('Gagal menghapus program');
+              showBanner('Program dihapus.', true);
+              await loadAll();
+            } catch (e) {
+              showBanner(e.message, false);
+            }
+          });
+
+          row.appendChild(top);
+          row.appendChild(descArea);
+          container.appendChild(row);
+        });
+      }
+
+      function renderRhythmList(items) {
+        const container = document.getElementById('rhythm-editor-list');
+        if (!container) return;
+        container.innerHTML = '';
+
+        items.forEach(function (item, idx) {
+          const row = document.createElement('div');
+          row.className = 'adm-item-row';
+
+          const top = document.createElement('div');
+          top.className = 'adm-rhythm-top';
+
+          const timeInp = document.createElement('input');
+          timeInp.type = 'text';
+          timeInp.value = item.time_range || '';
+          timeInp.placeholder = 'Contoh: 04:00 – 06:00 WIB';
+
+          const actInp = document.createElement('input');
+          actInp.type = 'text';
+          actInp.value = item.activity || '';
+          actInp.placeholder = 'Nama Kegiatan Santri';
+
+          const acts = document.createElement('div');
+          acts.className = 'adm-row-actions';
+
+          const saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.className = 'adm-mini-save';
+          saveBtn.textContent = 'Simpan';
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'adm-mini-del';
+          delBtn.textContent = 'Hapus';
+
+          acts.appendChild(saveBtn);
+          acts.appendChild(delBtn);
+
+          top.appendChild(timeInp);
+          top.appendChild(actInp);
+          top.appendChild(acts);
+
+          saveBtn.addEventListener('click', async function () {
+            const payload = {
+              time_range: timeInp.value.trim(),
+              activity: actInp.value.trim(),
+              sort_order: item.sort_order || idx + 1,
+            };
+            try {
+              const url = item.id
+                ? sbUrl + '/rest/v1/mahad_daily_rhythm?id=eq.' + encodeURIComponent(item.id)
+                : sbUrl + '/rest/v1/mahad_daily_rhythm';
+              const method = item.id ? 'PATCH' : 'POST';
+              const res = await fetch(url, {
+                method: method,
+                headers: headersJson({ Prefer: 'return=representation' }),
+                body: JSON.stringify(payload),
+              });
+              if (!res.ok) throw new Error('Gagal menyimpan jadwal harian');
+              showBanner('Jadwal harian "' + payload.time_range + '" berhasil disimpan.', true);
+              await loadAll();
+            } catch (e) {
+              showBanner(e.message, false);
+            }
+          });
+
+          delBtn.addEventListener('click', async function () {
+            if (!item.id) {
+              row.remove();
+              return;
+            }
+            try {
+              const res = await fetch(
+                sbUrl + '/rest/v1/mahad_daily_rhythm?id=eq.' + encodeURIComponent(item.id),
+                { method: 'DELETE', headers: headersJson() }
+              );
+              if (!res.ok) throw new Error('Gagal menghapus jadwal harian');
+              showBanner('Jadwal harian dihapus.', true);
+              await loadAll();
+            } catch (e) {
+              showBanner(e.message, false);
+            }
+          });
+
+          row.appendChild(top);
+          container.appendChild(row);
+        });
+      }
+
+      let currentPrograms = [];
+      let currentRhythm = [];
+
+      async function loadAll() {
+        if (!sbUrl || !sbKey) {
+          showBanner('Konfigurasi Supabase belum terpasang di environment.', false);
+          return;
+        }
+        try {
+          const [profs, progs, rhythms] = await Promise.all([
+            sbSelect('mahad_profile', 'id.asc'),
+            sbSelect('mahad_programs', 'sort_order.asc'),
+            sbSelect('mahad_daily_rhythm', 'sort_order.asc'),
+          ]);
+          if (profs && profs[0]) fillProfileForm(profs[0]);
+          currentPrograms = progs || [];
+          currentRhythm = rhythms || [];
+          renderProgramsList(currentPrograms);
+          renderRhythmList(currentRhythm);
+        } catch (e) {
+          showBanner('Pastikan tabel SQL mahad_profile, mahad_programs, dan mahad_daily_rhythm sudah dibuat. Detail: ' + e.message, false);
+        }
+      }
+
+      document.getElementById('mahad-profile-form')?.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        const points = document
+          .getElementById('f-highlight-points')
+          .value.split('\n')
+          .map(function (x) { return x.trim(); })
+          .filter(Boolean);
+
+        const pillars = [
+          {
+            title: document.getElementById('f-p1-title').value.trim(),
+            text: document.getElementById('f-p1-text').value.trim(),
+          },
+          {
+            title: document.getElementById('f-p2-title').value.trim(),
+            text: document.getElementById('f-p2-text').value.trim(),
+          },
+          {
+            title: document.getElementById('f-p3-title').value.trim(),
+            text: document.getElementById('f-p3-text').value.trim(),
+          },
+        ];
+
+        const payload = {
+          id: 1,
+          badge: document.getElementById('f-badge').value.trim(),
+          title: document.getElementById('f-title').value.trim(),
+          lead: document.getElementById('f-lead').value.trim(),
+          highlight_kicker: document.getElementById('f-highlight-kicker').value.trim(),
+          highlight_title: document.getElementById('f-highlight-title').value.trim(),
+          highlight_desc: document.getElementById('f-highlight-desc').value.trim(),
+          highlight_points: points,
+          pillars: pillars,
+          rhythm_subtitle: document.getElementById('f-rhythm-subtitle').value.trim(),
+          cta_kicker: document.getElementById('f-cta-kicker').value.trim(),
+          cta_title: document.getElementById('f-cta-title').value.trim(),
+          cta_desc: document.getElementById('f-cta-desc').value.trim(),
+          updated_at: new Date().toISOString(),
+        };
+
+        try {
+          const res = await fetch(sbUrl + '/rest/v1/mahad_profile?on_conflict=id', {
+            method: 'POST',
+            headers: headersJson({ Prefer: 'resolution=merge-duplicates,return=representation' }),
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error('Gagal menyimpan profil Ma’had');
+          showBanner('Seluruh profil & informasi utama Ma’had berhasil disimpan!', true);
+        } catch (e) {
+          showBanner(e.message, false);
+        }
+      });
+
+      document.getElementById('btn-add-program')?.addEventListener('click', function () {
+        currentPrograms.push({
+          id: null,
+          badge: 'Program Baru',
+          title: '',
+          description: '',
+          meta: '',
+          sort_order: currentPrograms.length + 1,
+        });
+        renderProgramsList(currentPrograms);
+      });
+
+      document.getElementById('btn-add-rhythm')?.addEventListener('click', function () {
+        currentRhythm.push({
+          id: null,
+          time_range: '',
+          activity: '',
+          sort_order: currentRhythm.length + 1,
+        });
+        renderRhythmList(currentRhythm);
+      });
+
+      loadAll();
+    })();
+  </script>
+</BaseLayout>
