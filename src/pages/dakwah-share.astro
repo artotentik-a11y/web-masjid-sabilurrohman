@@ -112,6 +112,7 @@ if (!articleId) {
 }
 
 Astro.response.headers.set("X-Dakwah-Share-Status", diagStatus);
+Astro.response.headers.set("X-Dakwah-Key-Info", supabaseKey ? `${supabaseKey.slice(0, 12)}...${supabaseKey.slice(-6)}(len:${supabaseKey.length})` : "empty");
 Astro.response.headers.set("X-Dakwah-Article-Matched", matchedArticle ? "1" : "0");
 Astro.response.headers.set(
   "Cache-Control",
