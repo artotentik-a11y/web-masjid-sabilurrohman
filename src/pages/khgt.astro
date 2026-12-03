@@ -84,10 +84,10 @@ const todayPrayerList = [
       <div class="khgt-container khgt-grid">
         <div class="khgt-panel khgt-cal-card">
           <div class="khgt-cal-banner">
-            <div class="khgt-month-nav">
-              <button type="button" id="khgt-prev-month" aria-label="Bulan sebelumnya">‹</button>
-              <span id="khgt-month-label">Desember 2026</span>
-              <button type="button" id="khgt-next-month" aria-label="Bulan berikutnya">›</button>
+            <div class="khgt-month-head-row">
+              <button type="button" id="khgt-prev-month" class="khgt-nav-btn" aria-label="Bulan sebelumnya">‹</button>
+              <h2 id="khgt-month-label" class="khgt-hijri-month-title">Jumadil Akhir</h2>
+              <button type="button" id="khgt-next-month" class="khgt-nav-btn" aria-label="Bulan berikutnya">›</button>
             </div>
             <span class="khgt-hijri-year-pill" id="khgt-hijri-year-badge">1448 H</span>
             <div class="khgt-masehi-range" id="khgt-masehi-range">DESEMBER 2026</div>
@@ -419,49 +419,69 @@ const todayPrayerList = [
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.45rem;
+      gap: 0.42rem;
       padding-bottom: 0.9rem;
       border-bottom: 1px solid rgba(148, 163, 184, 0.2);
       margin-bottom: 0.75rem;
+    }
+    .khgt-month-head-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .khgt-hijri-month-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .khgt-nav-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .khgt-nav-btn:hover {
+      background: #f26522;
+      border-color: #f26522;
+      color: #ffffff;
     }
     .khgt-hijri-year-pill {
       background: rgba(16, 185, 129, 0.18);
       border: 1px solid rgba(52, 211, 153, 0.45);
       color: #6ee7b7;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 0.2rem 0.7rem;
+      padding: 0.18rem 0.65rem;
       border-radius: 999px;
       letter-spacing: 0.06em;
     }
     .khgt-masehi-range {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: #94a3b8;
       text-transform: uppercase;
-    }
-    .khgt-cal-card .khgt-month-nav {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-    }
-    .khgt-cal-card .khgt-month-nav button {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-    }
-    .khgt-cal-card .khgt-month-nav button:hover {
-      background: #f26522;
-      border-color: #f26522;
-      color: #ffffff;
     }
     .khgt-cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0.35rem;
+      gap: 0.42rem;
       text-align: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.05em;
       color: #94a3b8;
@@ -477,16 +497,16 @@ const todayPrayerList = [
     .khgt-cal-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0.38rem;
+      gap: 0.42rem;
       margin-top: 0.65rem;
     }
     .khgt-tile {
       position: relative;
-      background: rgba(30, 41, 59, 0.75);
+      background: rgba(30, 41, 59, 0.78);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 10px;
-      padding: 0.35rem 0.3rem 0.42rem;
-      min-height: 68px;
+      padding: 0.36rem 0.28rem 0.42rem;
+      min-height: 74px;
       min-width: 0;
       display: flex;
       flex-direction: column;
@@ -498,7 +518,7 @@ const todayPrayerList = [
     .khgt-tile:not(.is-empty):hover {
       transform: translateY(-2px);
       border-color: #60a5fa;
-      background: rgba(30, 58, 95, 0.9);
+      background: rgba(30, 58, 95, 0.92);
     }
     .khgt-tile.is-empty {
       background: transparent;
@@ -507,7 +527,7 @@ const todayPrayerList = [
     }
     .khgt-tile.is-today {
       border: 2px solid #f26522;
-      background: rgba(242, 101, 34, 0.18);
+      background: rgba(242, 101, 34, 0.2);
       box-shadow: 0 0 0 2px rgba(242, 101, 34, 0.2);
     }
     .khgt-tile-top {
@@ -515,28 +535,33 @@ const todayPrayerList = [
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.62rem;
+      gap: 0.15rem;
+      font-size: 0.68rem;
       line-height: 1;
+      padding: 0 0.08rem;
     }
     .khgt-m-num {
       color: #94a3b8;
       font-weight: 700;
+      font-size: 0.68rem;
       font-variant-numeric: tabular-nums;
     }
     .khgt-m-tag {
       background: rgba(59, 130, 246, 0.28);
       color: #bfdbfe;
-      font-size: 0.54rem;
+      font-size: 0.52rem;
       font-weight: 800;
-      padding: 0.08rem 0.25rem;
+      padding: 0.08rem 0.24rem;
       border-radius: 4px;
+      line-height: 1;
     }
     .khgt-h-num {
-      font-size: 1.05rem;
+      font-size: 1.32rem;
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.05;
       color: #f8fafc;
       font-variant-numeric: tabular-nums;
+      margin: 0.08rem 0;
     }
     .khgt-tile.is-sunday .khgt-h-num {
       color: #fb7185;
@@ -550,10 +575,10 @@ const todayPrayerList = [
     .khgt-pasaran {
       font-size: 0.54rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: #94a3b8;
       text-transform: uppercase;
-      line-height: 1;
+      line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -568,7 +593,7 @@ const todayPrayerList = [
       align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: #94a3b8;
     }
     .khgt-cal-card .khgt-legend span {
