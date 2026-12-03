@@ -25,29 +25,41 @@ function resolveImageUrl(rawUrl) {
 }
 
 const urlObj = new URL(Astro.request.url);
-const articleId =
-  urlObj.searchParams.get("artikel") || urlObj.searchParams.get("id") || "";
+const articleId = (
+  urlObj.searchParams.get("artikel") ||
+  urlObj.searchParams.get("id") ||
+  ""
+).trim();
 
 const canonicalUrl = articleId
   ? `${SITE_ORIGIN}/dakwah?artikel=${encodeURIComponent(articleId)}`
   : `${SITE_ORIGIN}/dakwah/`;
 
-const supabaseUrl =
+const supabaseUrl = (
   import.meta.env.PUBLIC_SUPABASE_URL ||
   process.env.PUBLIC_SUPABASE_URL ||
   process.env.SUPABASE_URL ||
-  "https://qpaxokryaffbeoxkuyao.supabase.co";
-const supabaseKey =
+  "https://qpaxokryaffbeoxkuyao.supabase.co"
+).trim();
+
+const supabaseKey = (
   import.meta.env.PUBLIC_SUPABASE_ANON_KEY ||
   process.env.PUBLIC_SUPABASE_ANON_KEY ||
   process.env.SUPABASE_ANON_KEY ||
-  "";
+  ""
+).trim();
 
 let title = DEFAULT_TITLE;
 let description = DEFAULT_DESC;
 let image = DEFAULT_IMAGE;
+let matchedArticle = false;
+let diagStatus = "no-id";
 
-if (articleId && supabaseUrl && supabaseKey) {
+if (!articleId) {
+  diagStatus = "no-id";
+} else if (!supabaseUrl || !supabaseKey) {
+  diagStatus = "missing-key";
+} else {
   try {
     const endpoint = new URL(`${supabaseUrl}/rest/v1/articles`);
     endpoint.searchParams.set("select", "*");
@@ -61,11 +73,18 @@ if (articleId && supabaseUrl && supabaseKey) {
       },
     });
 
-    if (response.ok) {
+    if (!response.ok) {
+      diagStatus = `http-${response.status}`;
+    } else {
       const rows = await response.json();
       const article = Array.isArray(rows) ? rows[0] : null;
 
-      if (article) {
+      if (!article) {
+        diagStatus = "empty-rows";
+      } else {
+        matchedArticle = true;
+        diagStatus = "found";
+
         title = article.title
           ? `${article.title} - Masjid Sabilurrohman`
           : DEFAULT_TITLE;
@@ -89,10 +108,12 @@ if (articleId && supabaseUrl && supabaseKey) {
       }
     }
   } catch {
-    // Gunakan metadata default jika fetch gagal
+    diagStatus = "fetch-error";
   }
 }
 
+Astro.response.headers.set("X-Dakwah-Share-Status", diagStatus);
+Astro.response.headers.set("X-Dakwah-Article-Matched", matchedArticle ? "1" : "0");
 Astro.response.headers.set(
   "Cache-Control",
   "public, s-maxage=300, stale-while-revalidate=600"
