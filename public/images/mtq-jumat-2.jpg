@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#ecfdf5"/>
+  <rect x="36" y="36" width="728" height="528" rx="28" fill="#ffffff" stroke="#a7f3d0" stroke-width="4"/>
+  <circle cx="400" cy="235" r="56" fill="#d1fae5"/>
+  <path d="M375 245 L393 220 L408 238 L420 225 L435 245 Z" fill="#047857"/>
+  <circle cx="422" cy="212" r="9" fill="#d97706"/>
+  <text x="400" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#064e3b">MTQ Sabilurrohman</text>
+  <text x="400" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#475569">Ganti file ini di folder public/images/</text>
+</svg>

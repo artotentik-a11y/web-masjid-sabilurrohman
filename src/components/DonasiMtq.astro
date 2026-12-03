@@ -1,0 +1,468 @@
+﻿---
+export interface ProgramDonasi {
+  id: string;
+  judul: string;
+  kategori: string;
+  targetNominal?: string;
+  ringkasan: string;
+  manfaat: string;
+  galeri: {
+    src: string;
+    caption: string;
+  }[];
+}
+
+const waPengurusMtq = "6281234567890";
+const logoMtq = "/images/logo-mtq-sabilurrohman.png";
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
+
+const programs: ProgramDonasi[] = [
+  {
+    id: "donatur-jumat",
+    judul: "Donatur Jumat Berkah Santri",
+    kategori: "Konsumsi & Asupan",
+    targetNominal: "Rp 50.000 / porsi",
+    ringkasan:
+      "Dukungan hidangan bergizi dan snack Jumat bagi santri penghafal Al-Qur'an dan pengajar MTQ Sabilurrohman.",
+    manfaat:
+      "Menjaga stamina belajar santri sekaligus menghidupkan tradisi berbagi hari Jumat di lingkungan Ma'had.",
+    galeri: [
+      {
+        src: "/images/mtq-jumat-1.jpg",
+        caption: "Persiapan konsumsi Jumat santri MTQ Sabilurrohman",
+      },
+      {
+        src: "/images/mtq-jumat-2.jpg",
+        caption: "Kebersamaan santri dan pengajar saat Jumat berkah",
+      },
+    ],
+  },
+  {
+    id: "token-listrik",
+    judul: "Token Listrik Asrama & Belajar",
+    kategori: "Operasional Ma'had",
+    targetNominal: "Fleksibel / Rutin",
+    ringkasan:
+      "Menopang penerangan ruang halaqah, muraja'ah malam, kipas/sirkulasi udara, dan kebutuhan listrik harian santri.",
+    manfaat:
+      "Memastikan proses menghafal dan belajar malam berjalan nyaman tanpa hambatan pemadaman.",
+    galeri: [
+      {
+        src: "/images/mtq-listrik-1.jpg",
+        caption: "Penerangan ruang belajar dan muraja'ah santri",
+      },
+      {
+        src: "/images/mtq-listrik-2.jpg",
+        caption: "Aktivitas malam hari di area Ma'had / MTQ",
+      },
+    ],
+  },
+  {
+    id: "beras-santri",
+    judul: "Beras & Bahan Pokok Santri",
+    kategori: "Ketahanan Pangan",
+    targetNominal: "Rp 75.000 / 5 kg",
+    ringkasan:
+      "Penyediaan beras dan bahan pokok utama untuk dapur santri agar kebutuhan makan harian terpenuhi secara berkelanjutan.",
+    manfaat:
+      "Meringankan beban operasional dapur Ma'had dan menjaga ketahanan pangan santri mukim maupun binaan.",
+    galeri: [
+      {
+        src: "/images/mtq-beras-1.jpg",
+        caption: "Penyaluran karung beras untuk kebutuhan dapur santri",
+      },
+      {
+        src: "/images/mtq-beras-2.jpg",
+        caption: "Pendataan logistik beras dan bahan pokok MTQ",
+      },
+    ],
+  },
+];
+---
+
+<section
+  id="donasi-mtq"
+  data-wa-pengurus={waPengurusMtq}
+  data-supabase-url={supabaseUrl}
+  data-supabase-key={supabaseAnonKey}
+  class="py-14 bg-slate-50 text-slate-800"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white border border-emerald-100 rounded-3xl p-6 sm:p-8 shadow-sm mb-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="flex items-start sm:items-center gap-4">
+          <img
+            src={logoMtq}
+            alt="Logo MTQ Sabilurrohman"
+            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-contain bg-emerald-50 p-2 border border-emerald-100 shrink-0"
+          />
+          <div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+              Program Donatur Tetap &amp; Insidental
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              Donasi MTQ Sabilurrohman
+            </h2>
+            <p class="mt-1.5 text-sm sm:text-base text-slate-600 max-w-2xl">
+              Salurkan kebaikan terbaik Anda untuk mendukung pendidikan Al-Qur'an, kebutuhan pokok, dan operasional harian santri melalui tiga program utama.
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="#form-donatur-mtq"
+          class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition shadow-sm shrink-0"
+        >
+          Daftar Jadi Donatur
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+      {programs.map((prog) => (
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="px-6 pt-6 pb-4 border-b border-slate-100">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+                  {prog.kategori}
+                </span>
+                {prog.targetNominal && (
+                  <span class="text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200/80 px-2.5 py-1 rounded-md">
+                    {prog.targetNominal}
+                  </span>
+                )}
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">{prog.judul}</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">{prog.ringkasan}</p>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50/70">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
+                Dampak Program
+              </p>
+              <p class="text-sm text-slate-700 leading-relaxed">{prog.manfaat}</p>
+            </div>
+
+            <div class="px-6 py-4">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2.5">
+                Dokumentasi Kegiatan
+              </p>
+              <div class="grid grid-cols-2 gap-2.5">
+                {prog.galeri.map((foto) => (
+                  <button
+                    type="button"
+                    data-lightbox-src={foto.src}
+                    data-lightbox-caption={foto.caption}
+                    class="group relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-left"
+                  >
+                    <img
+                      src={foto.src}
+                      alt={foto.caption}
+                      loading="lazy"
+                      class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                    />
+                    <span class="sr-only">Lihat foto: {foto.caption}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2">
+            <button
+              type="button"
+              data-pilih-program={prog.judul}
+              class="pilih-program-btn w-full py-2.5 px-4 rounded-xl border border-emerald-700 text-emerald-800 hover:bg-emerald-700 hover:text-white text-sm font-semibold transition cursor-pointer"
+            >
+              Pilih Program Ini
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div id="form-donatur-mtq" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="mb-6">
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
+            Form Pendaftaran &amp; Konfirmasi Donatur MTQ
+          </h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Isi data di bawah ini untuk menyimpan pendaftaran donatur dan mengirim konfirmasi ke pengurus MTQ.
+          </p>
+        </div>
+
+        <form id="mtqDonaturForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="namaDonatur" class="block text-sm font-medium text-slate-700 mb-1">
+                Nama Lengkap / Hamba Allah
+              </label>
+              <input
+                id="namaDonatur"
+                name="nama"
+                type="text"
+                required
+                placeholder="Contoh: Ahmad Fauzi"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="waDonatur" class="block text-sm font-medium text-slate-700 mb-1">
+                Nomor WhatsApp Anda
+              </label>
+              <input
+                id="waDonatur"
+                name="wa"
+                type="tel"
+                required
+                placeholder="08xxxxxxxxxx"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="programDonasi" class="block text-sm font-medium text-slate-700 mb-1">
+                Program Pilihan
+              </label>
+              <select
+                id="programDonasi"
+                name="program"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"
+              >
+                <option value="Donatur Jumat Berkah Santri">Donatur Jumat Berkah Santri</option>
+                <option value="Token Listrik Asrama & Belajar">Token Listrik Asrama &amp; Belajar</option>
+                <option value="Beras & Bahan Pokok Santri">Beras &amp; Bahan Pokok Santri</option>
+                <option value="Gabungan Tiga Program MTQ">Gabungan Tiga Program MTQ</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="polaDonasi" class="block text-sm font-medium text-slate-700 mb-1">
+                Pola &amp; Rencana Nominal
+              </label>
+              <input
+                id="polaDonasi"
+                name="nominal"
+                type="text"
+                placeholder="Contoh: Rutin tiap Jumat Rp 100.000"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="catatanDonatur" class="block text-sm font-medium text-slate-700 mb-1">
+              Doa / Catatan Tambahan
+            </label>
+            <textarea
+              id="catatanDonatur"
+              name="catatan"
+              rows="2"
+              placeholder="Opsional: titip doa atau jadwal transfer..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <button
+              type="submit"
+              id="submitDonaturBtn"
+              class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-sm font-semibold transition cursor-pointer"
+            >
+              Simpan &amp; Siapkan Ringkasan
+            </button>
+            <span id="statusSimpanMtq" class="text-xs text-slate-500">
+              Otomatis tersimpan ke Supabase jika env dikonfigurasi.
+            </span>
+          </div>
+        </form>
+
+        <div id="ringkasanDonaturBox" class="hidden mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <p class="text-sm font-bold text-emerald-900">Ringkasan Pendaftaran Donatur</p>
+            <div class="flex items-center gap-2">
+              <a
+                id="kirimWaBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 transition"
+              >
+                Kirim ke WhatsApp
+              </a>
+              <button
+                type="button"
+                id="salinRingkasanBtn"
+                class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white text-emerald-800 border border-emerald-300 hover:bg-emerald-100 transition cursor-pointer"
+              >
+                Salin Teks
+              </button>
+            </div>
+          </div>
+          <pre id="ringkasanTeks" class="whitespace-pre-wrap text-xs sm:text-sm text-emerald-950 font-sans leading-relaxed"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="mtqLightbox"
+    class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+        <p id="mtqLightboxCaption" class="text-sm font-medium text-slate-800"></p>
+        <button
+          type="button"
+          id="mtqLightboxClose"
+          class="text-slate-500 hover:text-slate-800 text-sm font-semibold px-2 py-1 cursor-pointer"
+        >
+          Tutup [X]
+        </button>
+      </div>
+      <div class="bg-slate-900 flex items-center justify-center max-h-[75vh] overflow-hidden">
+        <img id="mtqLightboxImg" src="" alt="" class="max-h-[75vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { createClient } from "@supabase/supabase-js";
+
+  const sectionMtq = document.getElementById("donasi-mtq");
+  const waPengurus = (sectionMtq?.dataset.waPengurus || "6281234567890").replace(/\D/g, "");
+  const sbUrl = sectionMtq?.dataset.supabaseUrl || "";
+  const sbKey = sectionMtq?.dataset.supabaseKey || "";
+  const supabase = sbUrl && sbKey ? createClient(sbUrl, sbKey) : null;
+
+  const selectProgram = document.getElementById("programDonasi") as HTMLSelectElement | null;
+  const formDonatur = document.getElementById("mtqDonaturForm") as HTMLFormElement | null;
+  const submitBtn = document.getElementById("submitDonaturBtn") as HTMLButtonElement | null;
+  const statusSimpan = document.getElementById("statusSimpanMtq");
+  const ringkasanBox = document.getElementById("ringkasanDonaturBox");
+  const ringkasanTeks = document.getElementById("ringkasanTeks");
+  const kirimWaBtn = document.getElementById("kirimWaBtn") as HTMLAnchorElement | null;
+  const salinBtn = document.getElementById("salinRingkasanBtn");
+
+  document.querySelectorAll<HTMLButtonElement>(".pilih-program-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const namaProg = btn.dataset.pilihProgram;
+      if (selectProgram && namaProg) {
+        selectProgram.value = namaProg;
+      }
+      document.getElementById("form-donatur-mtq")?.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  formDonatur?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = new FormData(formDonatur);
+    const nama = String(data.get("nama") || "").trim();
+    const wa = String(data.get("wa") || "").trim();
+    const program = String(data.get("program") || "").trim();
+    const nominal = String(data.get("nominal") || "").trim();
+    const catatan = String(data.get("catatan") || "").trim();
+
+    const teks = [
+      "Assalamu'alaikum, saya ingin mendaftar/konfirmasi Donatur MTQ Sabilurrohman:",
+      `- Nama: ${nama}`,
+      `- No. WA: ${wa}`,
+      `- Program: ${program}`,
+      `- Pola/Nominal: ${nominal || "-"}`,
+      `- Catatan/Doa: ${catatan || "-"}`,
+    ].join("\n");
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Menyimpan...";
+    }
+
+    if (supabase) {
+      const { error } = await supabase.from("donatur_mtq").insert({
+        nama,
+        no_wa: wa,
+        program,
+        pola_nominal: nominal || null,
+        catatan: catatan || null,
+      });
+
+      if (statusSimpan) {
+        if (error) {
+          statusSimpan.textContent = "Gagal simpan ke database, ringkasan tetap siap dikirim.";
+          statusSimpan.className = "text-xs text-amber-700";
+        } else {
+          statusSimpan.textContent = "Tersimpan ke Supabase.";
+          statusSimpan.className = "text-xs text-emerald-700 font-medium";
+        }
+      }
+    } else if (statusSimpan) {
+      statusSimpan.textContent = "Mode ringkasan aktif (PUBLIC_SUPABASE_URL/KEY belum diatur).";
+      statusSimpan.className = "text-xs text-slate-500";
+    }
+
+    if (ringkasanTeks && ringkasanBox) {
+      ringkasanTeks.textContent = teks;
+      if (kirimWaBtn) {
+        kirimWaBtn.href = `https://wa.me/${waPengurus}?text=${encodeURIComponent(teks)}`;
+      }
+      ringkasanBox.classList.remove("hidden");
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Simpan & Siapkan Ringkasan";
+    }
+  });
+
+  salinBtn?.addEventListener("click", async () => {
+    if (!ringkasanTeks?.textContent) return;
+    try {
+      await navigator.clipboard.writeText(ringkasanTeks.textContent);
+      salinBtn.textContent = "Tersalin";
+      setTimeout(() => {
+        salinBtn.textContent = "Salin Teks";
+      }, 2000);
+    } catch {
+      salinBtn.textContent = "Gagal salin";
+    }
+  });
+
+  const lightbox = document.getElementById("mtqLightbox");
+  const lightboxImg = document.getElementById("mtqLightboxImg") as HTMLImageElement | null;
+  const lightboxCaption = document.getElementById("mtqLightboxCaption");
+  const lightboxClose = document.getElementById("mtqLightboxClose");
+
+  document.querySelectorAll<HTMLButtonElement>("[data-lightbox-src]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const src = btn.dataset.lightboxSrc;
+      const caption = btn.dataset.lightboxCaption || "";
+      if (lightbox && lightboxImg && src) {
+        lightboxImg.src = src;
+        lightboxImg.alt = caption;
+        if (lightboxCaption) lightboxCaption.textContent = caption;
+        lightbox.classList.remove("hidden");
+        lightbox.classList.add("flex");
+      }
+    });
+  });
+
+  function tutupLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.add("hidden");
+    lightbox.classList.remove("flex");
+  }
+
+  lightboxClose?.addEventListener("click", tutupLightbox);
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) tutupLightbox();
+  });
+</script>
