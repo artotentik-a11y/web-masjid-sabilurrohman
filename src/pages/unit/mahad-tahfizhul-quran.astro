@@ -1,0 +1,487 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export const prerender = false;
+
+const programs = [
+  {
+    badge: 'Tahfidz Inti',
+    title: 'Halaqah Setoran & Ziyadah',
+    desc: 'Setoran hafalan baru secara tartil dan terukur dengan pendampingan musyrif/ustadz sesuai target capaian masing-masing santri.',
+    meta: 'Target terukur • Bimbingan personal',
+  },
+  {
+    badge: 'Penguatan Hafalan',
+    title: 'Muraja’ah & Sima’an Berkala',
+    desc: 'Pengulangan hafalan lama secara konsisten agar mutqin, disertai sesi sima’an dan evaluasi hafalan per juz.',
+    meta: 'Mutqin & terjaga • Evaluasi rutin',
+  },
+  {
+    badge: 'Tahsin & Adab',
+    title: 'Tahsin Tilawah & Pembinaan Adab',
+    desc: 'Pembenahan makharijul huruf, sifatul huruf, dan hukum tajwid yang dipadukan dengan penanaman adab penghafal Al-Qur’an.',
+    meta: 'Sanad & adab • Akhlak Qur’ani',
+  },
+  {
+    badge: 'Kaderisasi',
+    title: 'Kajian Keislaman & Bina Pribadi',
+    desc: 'Pendampingan ibadah harian, fiqih praktis, dan pembiasaan karakter mandiri sebagai generasi Qur’ani di tengah masyarakat.',
+    meta: 'Pembiasaan harian • Berkarakter',
+  },
+];
+
+const dailyRhythm = [
+  { time: '04:00 – 06:00 WIB', activity: 'Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh' },
+  { time: '07:30 – 11:30 WIB', activity: 'Setoran Ziyadah / Tahsin & Muraja’ah Terbimbing' },
+  { time: '11:30 – 13:00 WIB', activity: 'Sholat Dzuhur Berjamaah, Makan Siang & Istirahat' },
+  { time: '15:00 – 17:30 WIB', activity: 'Muraja’ah Mandiri / Kelompok & Persiapan Sore' },
+  { time: '17:45 – 20:30 WIB', activity: 'Sholat Maghrib, Muraja’ah / Tadarus, Sholat Isya & Kajian' },
+];
+
+const pillarsInfo = [
+  {
+    title: 'Profil & Visi Ma’had',
+    text: 'Menyelenggarakan pendidikan tahfizhul Qur’an yang terarah, ramah, dan berakar pada nilai-nilai keislaman di lingkungan Masjid Sabilurrohman Kauman, Wiradesa.',
+  },
+  {
+    title: 'Pengasuh & Asatidz',
+    text: 'Dibina oleh jajaran pengasuh dan asatidz/musyrif yang mendampingi proses tahsin, ziyadah, muraja’ah, serta pembentukan karakter santri.',
+  },
+  {
+    title: 'Fasilitas & Lingkungan Belajar',
+    text: 'Lingkungan masjid yang kondusif, ruang halaqah yang nyaman, serta dukungan ekosistem kegiatan ibadah dan dakwah Masjid Sabilurrohman.',
+  },
+];
+---
+
+<BaseLayout title="Ma'had Tahfizhul Qur'an - Masjid Sabilurrohman Kauman Wiradesa">
+  <div class="mahad-page">
+    <section class="mahad-hero">
+      <div class="mahad-container">
+        <div class="mahad-breadcrumb">
+          <a href="/">Beranda</a>
+          <span>/</span>
+          <a href="/unit">Unit</a>
+          <span>/</span>
+          <span>Ma’had Tahfizhul Qur’an</span>
+        </div>
+
+        <div class="mahad-hero-grid">
+          <div>
+            <span class="mahad-badge">Unit Pendidikan Al-Qur’an • Kauman, Wiradesa</span>
+            <h1 class="mahad-title">Ma’had Tahfizhul Qur’an Sabilurrohman</h1>
+            <p class="mahad-lead">
+              Pusat pembinaan hafalan Al-Qur’an, tahsin bacaan, muraja’ah terstruktur, dan pembentukan adab Qur’ani
+              di lingkungan <strong>Masjid Sabilurrohman Kauman–Wiradesa, Pekalongan</strong>.
+            </p>
+            <div class="mahad-hero-actions">
+              <a href="#pendaftaran" class="btn-orange">Informasi &amp; Pendaftaran Santri</a>
+              <a href="/infaq" class="btn-ghost">Dukung Infaq &amp; Operasional Ma’had</a>
+            </div>
+          </div>
+
+          <div class="mahad-highlight-card">
+            <span class="highlight-kicker">Ekosistem Ma’had</span>
+            <h2>Ruang Tumbuh Hafalan &amp; Adab</h2>
+            <p>
+              Dirancang khusus untuk menghimpun seluruh informasi program, jadwal harian, profil pembinaan, serta
+              layanan santri dan wali santri Ma’had Tahfizhul Qur’an Sabilurrohman dalam satu halaman terpadu.
+            </p>
+            <ul class="highlight-list">
+              <li>Halaqah tahfidz &amp; muraja’ah terarah</li>
+              <li>Pembiasaan sholat berjamaah &amp; adab harian</li>
+              <li>Terhubung dengan agenda &amp; layanan Masjid Sabilurrohman</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mahad-section">
+      <div class="mahad-container">
+        <div class="section-head">
+          <small>PROFIL &amp; PEMBINAAN</small>
+          <h2>Tentang Ma’had Tahfizhul Qur’an Sabilurrohman</h2>
+        </div>
+
+        <div class="three-col">
+          {pillarsInfo.map((item) => (
+            <article class="info-card">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mahad-section alt-bg">
+      <div class="mahad-container">
+        <div class="section-head">
+          <small>PROGRAM UNGGULAN</small>
+          <h2>Kurikulum &amp; Halaqah Santri</h2>
+        </div>
+
+        <div class="two-col">
+          {programs.map((prog) => (
+            <article class="prog-card">
+              <span class="prog-tag">{prog.badge}</span>
+              <h3>{prog.title}</h3>
+              <p>{prog.desc}</p>
+              <div class="prog-meta">{prog.meta}</div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mahad-section">
+      <div class="mahad-container schedule-split">
+        <div>
+          <div class="section-head left">
+            <small>RUTINITAS HARIAN</small>
+            <h2>Agenda &amp; Ritme Kegiatan Santri</h2>
+            <p class="section-sub">
+              Gambaran alur pembinaan harian santri yang menyelaraskan waktu ibadah, setoran/muraja’ah Al-Qur’an, dan istirahat.
+            </p>
+          </div>
+
+          <div class="rhythm-list">
+            {dailyRhythm.map((row) => (
+              <div class="rhythm-item">
+                <span class="rhythm-time">{row.time}</span>
+                <span class="rhythm-desc">{row.activity}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <aside id="pendaftaran" class="cta-box">
+          <small>LAYANAN SANTRI &amp; WALI SANTRI</small>
+          <h2>Pendaftaran &amp; Konsultasi Ma’had</h2>
+          <p>
+            Ingin menanyakan alur pendaftaran santri baru, penempatan halaqah, atau kunjungan silaturahmi ke Ma’had
+            Tahfizhul Qur’an Sabilurrohman? Silakan hubungi pengurus melalui halaman kontak resmi masjid.
+          </p>
+          <div class="cta-actions">
+            <a href="/kontak" class="btn-orange">Hubungi Pengurus Ma’had</a>
+            <a href="/agenda" class="btn-outline-blue">Lihat Agenda Masjid</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <style>
+    .mahad-page {
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    }
+    .mahad-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .mahad-hero {
+      background: linear-gradient(125deg, #0b3d91 0%, #1354bd 60%, #092c6b 100%);
+      color: #ffffff;
+      padding: 2.2rem 0 2.6rem;
+      border-bottom: 4px solid #f26522;
+    }
+    .mahad-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      color: #bfdbfe;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .mahad-breadcrumb a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .mahad-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .mahad-hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .mahad-hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .mahad-badge {
+      display: inline-block;
+      background: #f26522;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+    .mahad-title {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.7rem, 3.3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.18;
+    }
+    .mahad-lead {
+      margin: 0 0 1.3rem;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+    }
+    .mahad-hero-actions {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .btn-orange {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #f26522;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.68rem 1.1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid #f26522;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.68rem 1.1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .mahad-highlight-card {
+      background: rgba(8, 25, 58, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 1.35rem;
+    }
+    .highlight-kicker {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fdba74;
+      margin-bottom: 0.35rem;
+    }
+    .mahad-highlight-card h2 {
+      margin: 0 0 0.55rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .mahad-highlight-card p {
+      margin: 0 0 0.9rem;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #dbeafe;
+    }
+    .highlight-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #ffffff;
+    }
+
+    .mahad-section {
+      padding: 2.8rem 0;
+    }
+    .mahad-section.alt-bg {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+    .section-head.left {
+      text-align: left;
+      margin-bottom: 1.2rem;
+    }
+    .section-head small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #f26522;
+      margin-bottom: 0.25rem;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .section-sub {
+      margin: 0.5rem 0 0;
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.55;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    @media (max-width: 900px) {
+      .three-col, .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    .info-card, .prog-card {
+      background: #ffffff;
+      border: 1px solid #dbe2ea;
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    .mahad-section.alt-bg .prog-card {
+      background: #f8fafc;
+    }
+    .info-card h3, .prog-card h3 {
+      margin: 0.25rem 0 0.45rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0b3d91;
+    }
+    .info-card p, .prog-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: #334155;
+    }
+    .prog-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: #0b3d91;
+      border: 1px solid #bfdbfe;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+    }
+    .prog-meta {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .schedule-split {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .schedule-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    .rhythm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .rhythm-item {
+      background: #ffffff;
+      border: 1px solid #dbe2ea;
+      border-left: 4px solid #0b3d91;
+      border-radius: 10px;
+      padding: 0.78rem 1rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .rhythm-time {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0b3d91;
+      min-width: 135px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rhythm-desc {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .cta-box {
+      background: #ffffff;
+      border: 1px solid #dbe2ea;
+      border-top: 4px solid #f26522;
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+    .cta-box small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #f26522;
+      margin-bottom: 0.25rem;
+    }
+    .cta-box h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .cta-box p {
+      margin: 0 0 1.15rem;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: #475569;
+    }
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .btn-outline-blue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #eff6ff;
+      color: #0b3d91;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid #bfdbfe;
+    }
+  </style>
+</BaseLayout>
