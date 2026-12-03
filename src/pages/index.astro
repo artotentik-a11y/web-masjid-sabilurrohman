@@ -47,7 +47,7 @@ function extractKhgtTimes(payload) {
     const subuh = normalizeHm(cur.subuh || cur.fajr || cur.Subuh || cur.Fajr);
     const dzuhur = normalizeHm(cur.dzuhur || cur.zuhur || cur.dhuhr || cur.Dzuhur || cur.Zuhur || cur.Dhuhr);
     const ashar = normalizeHm(cur.ashar || cur.asr || cur.Ashar || cur.Asr);
-    const maghrib = normalizeHm(cur.maghrib || cur.magrib || cur.Maghrib);
+    const maghrib = normalizeHm(cur.maghrib || cur.Maghrib);
     const isya = normalizeHm(cur.isya || cur.isha || cur.Isya || cur.Isha);
 
     if (subuh && dzuhur && ashar && maghrib && isya) {
@@ -69,28 +69,31 @@ function extractKhgtTimes(payload) {
 
 async function getKhgtPrayerTimes() {
   const dateStr = getWibDateString();
-  const cacheKey = `kauman-wiradesa:${dateStr}`;
+  const cacheKey = `kauman-wiradesa:post:${dateStr}`;
   const cached = khgtDailyCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) {
     return cached.times;
   }
 
-  const endpoints = [
-    `https://api-khgt.muhammadiyah.or.id/api/jadwal-sholat?tanggal=${dateStr}&lat=-6.885&lng=109.615`,
-    `https://api-khgt.muhammadiyah.or.id/api/prayer-times?date=${dateStr}&lat=-6.885&lng=109.615`,
-    `https://api-khgt.muhammadiyah.or.id/api/sholat?tanggal=${dateStr}&kota=Pekalongan`,
-  ];
-
-  for (const url of endpoints) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 2500);
-    try {
-      const res = await fetch(url, {
-        headers: { Accept: 'application/json' },
-        signal: controller.signal,
-      });
-      clearTimeout(timer);
-      if (!res.ok) continue;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3000);
+  try {
+    const res = await fetch('https://api-khgt.muhammadiyah.or.id/api/sholat/schedule', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        lat: -6.885,
+        lng: 109.615,
+        date: dateStr,
+        mode: 'daily',
+      }),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (res.ok) {
       const data = await res.json();
       const parsed = extractKhgtTimes(data);
       if (parsed) {
@@ -100,9 +103,9 @@ async function getKhgtPrayerTimes() {
         });
         return parsed;
       }
-    } catch {
-      clearTimeout(timer);
     }
+  } catch {
+    clearTimeout(timer);
   }
 
   return DEFAULT_PRAYER_TIMES;
