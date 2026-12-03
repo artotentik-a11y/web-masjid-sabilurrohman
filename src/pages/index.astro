@@ -30,6 +30,16 @@ const HIJRI_MONTHS_ID = [
 
 const khgtDailyCache = globalThis.__khgtPrayerCache || (globalThis.__khgtPrayerCache = new Map());
 
+function getWibGregorianLabel(date = new Date()) {
+  return new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'Asia/Jakarta',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(date);
+}
+
 function getWibDateString(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Jakarta',
@@ -210,6 +220,7 @@ async function getKhgtPrayerTimes() {
 const khgtSchedule = await getKhgtPrayerTimes();
 const prayerTimes = khgtSchedule.times;
 const hijriDateLabel = khgtSchedule.hijriDate;
+const gregorianDateLabel = getWibGregorianLabel();
 
 const pillars = [
   {
@@ -321,7 +332,8 @@ try {
       <div class="sr-container sr-prayer-inner">
         <div class="sr-prayer-meta">
           <span class="sr-badge">Kauman • Wiradesa</span>
-          <span class="sr-prayer-hijri">{hijriDateLabel}</span>
+          <span class="sr-prayer-date">{gregorianDateLabel}</span>
+          <span class="sr-prayer-hijri">• {hijriDateLabel}</span>
           <span class="sr-prayer-note">Waktu Shalat Harian (WIB)</span>
         </div>
         <div class="sr-prayer-list">
@@ -535,7 +547,13 @@ try {
     letter-spacing: 0.02em;
   }
 
-  .sr-prayer-hijri {
+  .sr-prayer-date {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .sr-prayer-hijri {
       font-size: 0.78rem;
       font-weight: 700;
       color: #fde68a;
