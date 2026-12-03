@@ -157,7 +157,7 @@ const todayPrayerList = [
       font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
     }
     .khgt-container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 0 1.25rem;
     }
@@ -274,11 +274,11 @@ const todayPrayerList = [
     }
     .khgt-two-col {
       display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 1.25rem;
+      grid-template-columns: minmax(350px, 1.05fr) minmax(440px, 1.35fr);
+      gap: 1.35rem;
       align-items: start;
     }
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .khgt-two-col {
         grid-template-columns: 1fr;
       }
@@ -358,17 +358,17 @@ const todayPrayerList = [
     .cal-days-head .sun { color: #dc2626; }
     .cal-days-head .fri { color: #0b3d91; }
 
-    .cal-grid {
+    :global(.cal-grid) {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 0.35rem;
       margin-top: 0.55rem;
     }
-    .c-box {
+    :global(.c-box) {
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 0.32rem 0.26rem;
-      min-height: 60px;
+      padding: 0.34rem 0.28rem;
+      min-height: 62px;
       min-width: 0;
       background: #ffffff;
       display: flex;
@@ -378,20 +378,20 @@ const todayPrayerList = [
       box-sizing: border-box;
       overflow: hidden;
     }
-    .c-box.empty {
+    :global(.c-box.empty) {
       background: #f8fafc;
       border: 1px dashed #e2e8f0;
       opacity: 0.45;
     }
-    .c-box.fri-box:not(.today-box) {
+    :global(.c-box.fri-box:not(.today-box)) {
       background: #f0f7ff;
       border-color: #bfdbfe;
     }
-    .c-box.today-box {
+    :global(.c-box.today-box) {
       border: 2px solid #f26522;
       background: #fff7ed;
     }
-    .c-top {
+    :global(.c-top) {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -399,13 +399,13 @@ const todayPrayerList = [
       line-height: 1;
       min-width: 0;
     }
-    .c-masehi {
+    :global(.c-masehi) {
       font-size: 0.78rem;
       font-weight: 800;
       color: #0f172a;
       font-variant-numeric: tabular-nums;
     }
-    .c-today-flag {
+    :global(.c-today-flag) {
       background: #f26522;
       color: #ffffff;
       font-size: 0.48rem;
@@ -415,7 +415,7 @@ const todayPrayerList = [
       line-height: 1;
       white-space: nowrap;
     }
-    .c-hijri {
+    :global(.c-hijri) {
       font-size: 0.58rem;
       font-weight: 700;
       color: #0b3d91;
@@ -424,7 +424,7 @@ const todayPrayerList = [
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .c-pas {
+    :global(.c-pas) {
       font-size: 0.5rem;
       font-weight: 700;
       color: #64748b;
@@ -471,42 +471,42 @@ const todayPrayerList = [
     }
     .jadwal-tbl th {
       text-align: left;
-      padding: 0.6rem 0.55rem;
+      padding: 0.62rem 0.58rem;
       font-size: 0.72rem;
       font-weight: 700;
       white-space: nowrap;
     }
-    .jadwal-tbl td {
-      padding: 0.55rem 0.55rem;
+    :global(.jadwal-tbl td) {
+      padding: 0.56rem 0.58rem;
       border-bottom: 1px solid #f1f5f9;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
-    .jadwal-tbl tr.today-row {
+    :global(.jadwal-tbl tr.today-row) {
       background: #eff6ff;
       box-shadow: inset 3px 0 0 #f26522;
     }
-    .d-title { font-weight: 700; color: #0f172a; }
-    .d-hijri { font-size: 0.68rem; font-weight: 600; color: #0b3d91; }
-    .jam {
+    :global(.d-title) { font-weight: 700; color: #0f172a; }
+    :global(.d-hijri) { font-size: 0.68rem; font-weight: 600; color: #0b3d91; }
+    :global(.jam) {
       display: inline-block;
       background: #f1f5f9;
       color: #0f172a;
       font-weight: 700;
       font-size: 0.76rem;
-      padding: 0.2rem 0.45rem;
+      padding: 0.2rem 0.46rem;
       border-radius: 6px;
     }
-    .jam.maghrib {
+    :global(.jam.maghrib) {
       background: #fff7ed;
       color: #c2410c;
       border: 1px solid #fed7aa;
     }
-    .jadwal-tbl tr.today-row .jam {
+    :global(.jadwal-tbl tr.today-row .jam) {
       background: #0b3d91;
       color: #ffffff;
     }
-    .jadwal-tbl tr.today-row .jam.maghrib {
+    :global(.jadwal-tbl tr.today-row .jam.maghrib) {
       background: #f26522;
       color: #ffffff;
       border-color: #f26522;
