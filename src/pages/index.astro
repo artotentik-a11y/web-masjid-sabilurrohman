@@ -108,6 +108,15 @@ try {
 ---
 
 <BaseLayout description="Website resmi Masjid Sabilurrohman Kauman Wiradesa. Pusat ibadah, dakwah, pembinaan jamaah, dan pelayanan umat." image="/images/mosque-hero.webp" title="Beranda">
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </Fragment>
+
   <div class="sr-page">
     <section class="sr-prayer-strip" aria-label="Jadwal Waktu Shalat">
       <div class="sr-container sr-prayer-inner">
@@ -139,7 +148,7 @@ try {
           </p>
           <div class="sr-hero-actions">
             <a href="/dakwah" class="sr-btn sr-btn-primary">Baca Artikel Dakwah</a>
-            <a href="/infaq" class="sr-btn sr-btn-secondary">Dukung Program &amp; Infaq</a>
+            <a href="/infaq" class="sr-btn sr-btn-accent">Dukung Program &amp; Infaq</a>
           </div>
           <div class="sr-hero-highlights">
             <div>
@@ -266,16 +275,25 @@ try {
 
 <style>
   .sr-page {
+    --sr-font: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --sr-bg: #ffffff;
-    --sr-surface: #f7f9f8;
-    --sr-ink: #11201a;
-    --sr-muted: #52635b;
-    --sr-border: #e2e8e5;
-    --sr-primary: #0f5132;
-    --sr-primary-dark: #093822;
-    --sr-accent: #198754;
+    --sr-surface: #f4f8fc;
+    --sr-ink: #0f253e;
+    --sr-muted: #4b617a;
+    --sr-border: #dce6f2;
+    --sr-blue: #15549a;
+    --sr-blue-dark: #0d3b6e;
+    --sr-blue-soft: #eaf2fb;
+    --sr-orange: #ea6c1b;
+    --sr-orange-dark: #c8560e;
+    --sr-orange-soft: #fff2e8;
     background: var(--sr-bg);
     color: var(--sr-ink);
+    font-family: var(--sr-font);
+  }
+
+  .sr-page :is(h1, h2, h3, h4, p, a, span, strong, div, button) {
+    font-family: inherit;
   }
 
   .sr-container {
@@ -283,10 +301,11 @@ try {
     margin-inline: auto;
   }
 
+  /* Bilah Jadwal Shalat */
   .sr-prayer-strip {
-    background: var(--sr-ink);
+    background: var(--sr-blue-dark);
     color: #ffffff;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 2px solid var(--sr-orange);
     padding: 0.75rem 0;
     font-size: 0.875rem;
   }
@@ -306,39 +325,43 @@ try {
   }
 
   .sr-badge {
-    background: rgba(25, 135, 84, 0.24);
-    color: #9be7c4;
-    border: 1px solid rgba(155, 231, 196, 0.3);
-    padding: 0.18rem 0.55rem;
+    background: rgba(234, 108, 27, 0.22);
+    color: #ffd3b3;
+    border: 1px solid rgba(255, 184, 133, 0.45);
+    padding: 0.2rem 0.6rem;
     border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
   }
 
   .sr-prayer-note {
-    color: #cbd5d0;
+    color: #d6e4f2;
     font-size: 0.8rem;
+    font-weight: 500;
   }
 
   .sr-prayer-list {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1rem;
+    gap: 0.5rem 0.85rem;
   }
 
   .sr-prayer-item {
     display: inline-flex;
     align-items: baseline;
     gap: 0.35rem;
-    background: rgba(255, 255, 255, 0.06);
-    padding: 0.25rem 0.6rem;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.25rem 0.65rem;
     border-radius: 0.45rem;
   }
 
   .sr-prayer-name {
-    color: #c7d4ce;
-    font-size: 0.78rem;
+    color: #cde0f5;
+    font-size: 0.76rem;
+    font-weight: 500;
   }
 
   .sr-prayer-time {
@@ -349,20 +372,22 @@ try {
   }
 
   .sr-prayer-link {
-    color: #9be7c4;
+    color: #ffc299;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.82rem;
     white-space: nowrap;
   }
 
   .sr-prayer-link:hover {
+    color: #ffffff;
     text-decoration: underline;
   }
 
+  /* Hero */
   .sr-hero {
     padding: clamp(2.5rem, 5vw, 4.5rem) 0;
-    background: linear-gradient(180deg, #f4f8f6 0%, #ffffff 100%);
+    background: linear-gradient(180deg, #eff5fb 0%, #ffffff 100%);
   }
 
   .sr-hero-grid {
@@ -373,17 +398,17 @@ try {
   }
 
   .sr-eyebrow {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--sr-primary);
+    color: var(--sr-orange-dark);
     margin: 0 0 0.6rem;
   }
 
   .sr-hero-title {
-    font-size: clamp(2rem, 4vw, 3.1rem);
-    line-height: 1.15;
+    font-size: clamp(1.95rem, 3.8vw, 3rem);
+    line-height: 1.16;
     font-weight: 800;
     letter-spacing: -0.02em;
     margin: 0 0 1rem;
@@ -391,11 +416,12 @@ try {
   }
 
   .sr-hero-desc {
-    font-size: 1.05rem;
-    line-height: 1.65;
+    font-size: 1rem;
+    line-height: 1.68;
     color: var(--sr-muted);
     margin: 0 0 1.5rem;
     max-width: 58ch;
+    font-weight: 400;
   }
 
   .sr-hero-actions {
@@ -411,40 +437,39 @@ try {
     justify-content: center;
     padding: 0.78rem 1.3rem;
     border-radius: 0.65rem;
-    font-weight: 600;
-    font-size: 0.92rem;
+    font-weight: 700;
+    font-size: 0.88rem;
     text-decoration: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
   }
 
   .sr-btn-primary {
-    background: var(--sr-primary);
+    background: var(--sr-blue);
     color: #ffffff;
   }
 
   .sr-btn-primary:hover {
-    background: var(--sr-primary-dark);
+    background: var(--sr-blue-dark);
   }
 
-  .sr-btn-secondary {
-    background: #ffffff;
-    color: var(--sr-primary);
-    border: 1px solid #b8d3c5;
+  .sr-btn-accent {
+    background: var(--sr-orange);
+    color: #ffffff;
   }
 
-  .sr-btn-secondary:hover {
-    background: #eef6f1;
+  .sr-btn-accent:hover {
+    background: var(--sr-orange-dark);
   }
 
   .sr-btn-ghost {
-    color: var(--sr-primary);
-    background: #f1f7f4;
-    border: 1px solid #d5e6dd;
-    padding: 0.6rem 1rem;
+    color: var(--sr-blue);
+    background: var(--sr-blue-soft);
+    border: 1px solid #c6daf0;
+    padding: 0.62rem 1.05rem;
   }
 
   .sr-btn-ghost:hover {
-    background: #e4f0ea;
+    background: #dce9f7;
   }
 
   .sr-hero-highlights {
@@ -457,12 +482,13 @@ try {
 
   .sr-hero-highlights strong {
     display: block;
-    font-size: 0.9rem;
-    color: var(--sr-ink);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--sr-blue-dark);
   }
 
   .sr-hero-highlights span {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--sr-muted);
   }
 
@@ -471,7 +497,7 @@ try {
     border: 1px solid var(--sr-border);
     border-radius: 1rem;
     overflow: hidden;
-    box-shadow: 0 14px 34px rgba(17, 32, 26, 0.07);
+    box-shadow: 0 14px 34px rgba(15, 37, 62, 0.08);
   }
 
   .sr-hero-img {
@@ -483,13 +509,14 @@ try {
 
   .sr-hero-caption {
     padding: 1.15rem 1.25rem;
+    border-top: 3px solid var(--sr-orange);
   }
 
   .sr-caption-label {
     display: inline-block;
-    font-size: 0.75rem;
+    font-size: 0.73rem;
     font-weight: 700;
-    color: var(--sr-primary);
+    color: var(--sr-blue);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-bottom: 0.35rem;
@@ -497,8 +524,8 @@ try {
 
   .sr-caption-text {
     margin: 0 0 0.9rem;
-    font-size: 0.9rem;
-    line-height: 1.55;
+    font-size: 0.88rem;
+    line-height: 1.58;
     color: var(--sr-muted);
   }
 
@@ -506,19 +533,21 @@ try {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
-    font-size: 0.84rem;
-    font-weight: 600;
+    font-size: 0.82rem;
+    font-weight: 700;
   }
 
   .sr-caption-links a {
-    color: var(--sr-primary);
+    color: var(--sr-blue);
     text-decoration: none;
   }
 
   .sr-caption-links a:hover {
+    color: var(--sr-orange-dark);
     text-decoration: underline;
   }
 
+  /* Section Umum */
   .sr-section {
     padding: clamp(3rem, 5.5vw, 4.5rem) 0;
   }
@@ -539,7 +568,7 @@ try {
   }
 
   .sr-section-title {
-    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+    font-size: clamp(1.5rem, 2.7vw, 2.05rem);
     font-weight: 800;
     letter-spacing: -0.015em;
     margin: 0;
@@ -550,10 +579,11 @@ try {
     margin: 0;
     max-width: 44ch;
     color: var(--sr-muted);
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-size: 0.92rem;
+    line-height: 1.62;
   }
 
+  /* Pilar */
   .sr-pillars-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -563,6 +593,7 @@ try {
   .sr-pillar-card {
     background: #ffffff;
     border: 1px solid var(--sr-border);
+    border-top: 3px solid var(--sr-blue);
     border-radius: 0.9rem;
     padding: 1.35rem;
     display: flex;
@@ -571,40 +602,46 @@ try {
   }
 
   .sr-pillar-tag {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: var(--sr-accent);
+    color: var(--sr-orange-dark);
+    background: var(--sr-orange-soft);
+    align-self: flex-start;
+    padding: 0.22rem 0.55rem;
+    border-radius: 0.4rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
   }
 
   .sr-pillar-title {
     margin: 0;
-    font-size: 1.12rem;
+    font-size: 1.08rem;
     font-weight: 700;
     color: var(--sr-ink);
   }
 
   .sr-pillar-desc {
     margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.6;
+    font-size: 0.88rem;
+    line-height: 1.62;
     color: var(--sr-muted);
     flex: 1;
   }
 
   .sr-card-link {
-    color: var(--sr-primary);
-    font-weight: 600;
-    font-size: 0.88rem;
+    color: var(--sr-blue);
+    font-weight: 700;
+    font-size: 0.85rem;
     text-decoration: none;
     margin-top: 0.25rem;
   }
 
   .sr-card-link:hover {
+    color: var(--sr-orange-dark);
     text-decoration: underline;
   }
 
+  /* Artikel */
   .sr-articles-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -623,7 +660,7 @@ try {
   .sr-article-media {
     display: block;
     overflow: hidden;
-    background: #eef3f0;
+    background: var(--sr-blue-soft);
   }
 
   .sr-article-img {
@@ -647,17 +684,17 @@ try {
   }
 
   .sr-article-cat {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: var(--sr-primary);
+    color: var(--sr-orange-dark);
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
 
   .sr-article-title {
     margin: 0;
-    font-size: 1.08rem;
-    line-height: 1.4;
+    font-size: 1.04rem;
+    line-height: 1.42;
     font-weight: 700;
   }
 
@@ -667,25 +704,27 @@ try {
   }
 
   .sr-article-title a:hover {
-    color: var(--sr-primary);
+    color: var(--sr-blue);
   }
 
   .sr-article-excerpt {
     margin: 0;
-    font-size: 0.88rem;
-    line-height: 1.6;
+    font-size: 0.86rem;
+    line-height: 1.62;
     color: var(--sr-muted);
     flex: 1;
   }
 
+  /* CTA Band */
   .sr-cta-band {
     padding-top: 0;
   }
 
   .sr-cta-box {
-    background: var(--sr-primary);
+    background: linear-gradient(135deg, var(--sr-blue-dark) 0%, var(--sr-blue) 100%);
     color: #ffffff;
     border-radius: 1.1rem;
+    border-bottom: 4px solid var(--sr-orange);
     padding: clamp(1.75rem, 4vw, 2.75rem);
     display: flex;
     flex-wrap: wrap;
@@ -695,12 +734,12 @@ try {
   }
 
   .sr-eyebrow-light {
-    color: #a7f3d0;
+    color: #ffc299;
   }
 
   .sr-cta-title {
     margin: 0 0 0.5rem;
-    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
     font-weight: 800;
     color: #ffffff;
   }
@@ -708,9 +747,9 @@ try {
   .sr-cta-desc {
     margin: 0;
     max-width: 52ch;
-    color: #d9efe4;
-    font-size: 0.95rem;
-    line-height: 1.6;
+    color: #dfeaf5;
+    font-size: 0.92rem;
+    line-height: 1.62;
   }
 
   .sr-cta-actions {
@@ -720,22 +759,22 @@ try {
   }
 
   .sr-btn-light {
-    background: #ffffff;
-    color: var(--sr-primary);
+    background: var(--sr-orange);
+    color: #ffffff;
   }
 
   .sr-btn-light:hover {
-    background: #edf7f1;
+    background: var(--sr-orange-dark);
   }
 
   .sr-btn-outline-light {
     background: transparent;
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.5);
   }
 
   .sr-btn-outline-light:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.12);
   }
 
   @media (max-width: 1024px) {
