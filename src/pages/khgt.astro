@@ -85,12 +85,14 @@ const todayPrayerList = [
         <div class="khgt-panel khgt-cal-card">
           <div class="khgt-cal-banner">
             <div class="khgt-month-head-row">
-              <button type="button" id="khgt-prev-month" class="khgt-nav-btn" aria-label="Bulan sebelumnya">‹</button>
-              <h2 id="khgt-month-label" class="khgt-hijri-month-title">Jumadil Akhir</h2>
-              <button type="button" id="khgt-next-month" class="khgt-nav-btn" aria-label="Bulan berikutnya">›</button>
+              <button type="button" id="khgt-prev-month" class="khgt-nav-btn" aria-label="Bulan Hijriah sebelumnya">‹</button>
+              <div class="khgt-cal-title-group">
+                <h2 id="khgt-month-label" class="khgt-hijri-month-title">Rajab</h2>
+                <span class="khgt-hijri-year-pill" id="khgt-hijri-year-badge">1448 H</span>
+              </div>
+              <button type="button" id="khgt-next-month" class="khgt-nav-btn" aria-label="Bulan Hijriah berikutnya">›</button>
             </div>
-            <span class="khgt-hijri-year-pill" id="khgt-hijri-year-badge">1448 H</span>
-            <div class="khgt-masehi-range" id="khgt-masehi-range">DESEMBER 2026</div>
+            <div class="khgt-masehi-range" id="khgt-masehi-range">DESEMBER 2026 - JANUARI 2027</div>
           </div>
 
           <div class="khgt-cal-weekdays">
@@ -410,19 +412,22 @@ const todayPrayerList = [
     }
 
     .khgt-cal-card {
-      background: linear-gradient(180deg, #0f294a 0%, #0b1f38 100%);
-      border: 1px solid #1e3a5f;
-      color: #ffffff;
+      background: linear-gradient(180deg, #10233d 0%, #091526 100%);
+      border: 1px solid #1e3554;
+      border-radius: 16px;
+      padding: 1.25rem;
+      color: #f8fafc;
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.28);
     }
     .khgt-cal-banner {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.42rem;
+      gap: 0.45rem;
       padding-bottom: 0.9rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-      margin-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      margin-bottom: 0.8rem;
     }
     .khgt-month-head-row {
       width: 100%;
@@ -431,23 +436,29 @@ const todayPrayerList = [
       justify-content: space-between;
       gap: 0.5rem;
     }
+    .khgt-cal-title-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.32rem;
+    }
     .khgt-hijri-month-title {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: #ffffff;
       letter-spacing: -0.01em;
-      line-height: 1.2;
+      line-height: 1.15;
     }
     .khgt-nav-btn {
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      width: 30px;
-      height: 30px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 800;
+      font-size: 1.05rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -460,33 +471,34 @@ const todayPrayerList = [
       color: #ffffff;
     }
     .khgt-hijri-year-pill {
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #34d399;
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 0.18rem 0.65rem;
+      padding: 0.16rem 0.65rem;
       border-radius: 999px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
     }
     .khgt-masehi-range {
       font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.14em;
       color: #94a3b8;
       text-transform: uppercase;
+      margin-top: 0.1rem;
     }
     .khgt-cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0.42rem;
+      gap: 0.45rem;
       text-align: center;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: #94a3b8;
-      padding-bottom: 0.55rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
     }
     .khgt-cal-weekdays .is-sun {
       color: #fb7185;
@@ -497,28 +509,27 @@ const todayPrayerList = [
     .khgt-cal-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0.42rem;
-      margin-top: 0.65rem;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
     }
     .khgt-tile {
       position: relative;
-      background: rgba(30, 41, 59, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 10px;
-      padding: 0.36rem 0.28rem 0.42rem;
-      min-height: 74px;
+      background: rgba(23, 37, 58, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 9px;
+      padding: 0.34rem 0.28rem 0.4rem;
+      min-height: 76px;
       min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       box-sizing: border-box;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
     .khgt-tile:not(.is-empty):hover {
       transform: translateY(-2px);
-      border-color: #60a5fa;
-      background: rgba(30, 58, 95, 0.92);
+      border-color: rgba(96, 165, 250, 0.65);
     }
     .khgt-tile.is-empty {
       background: transparent;
@@ -526,42 +537,41 @@ const todayPrayerList = [
       pointer-events: none;
     }
     .khgt-tile.is-today {
-      border: 2px solid #f26522;
-      background: rgba(242, 101, 34, 0.2);
-      box-shadow: 0 0 0 2px rgba(242, 101, 34, 0.2);
+      border: 1.5px solid #f26522;
+      box-shadow: 0 0 0 2px rgba(242, 101, 34, 0.22);
     }
     .khgt-tile-top {
       width: 100%;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 0.15rem;
-      font-size: 0.68rem;
       line-height: 1;
-      padding: 0 0.08rem;
+      padding: 0 0.06rem;
     }
     .khgt-m-num {
-      color: #94a3b8;
-      font-weight: 700;
+      color: #cbd5e1;
       font-size: 0.68rem;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
     .khgt-m-tag {
-      background: rgba(59, 130, 246, 0.28);
-      color: #bfdbfe;
-      font-size: 0.52rem;
-      font-weight: 800;
-      padding: 0.08rem 0.24rem;
-      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      font-size: 0.5rem;
+      font-weight: 700;
+      padding: 0.1rem 0.24rem;
+      border-radius: 3px;
       line-height: 1;
+      text-transform: capitalize;
     }
     .khgt-h-num {
-      font-size: 1.32rem;
+      font-size: 1.38rem;
       font-weight: 800;
       line-height: 1.05;
       color: #f8fafc;
       font-variant-numeric: tabular-nums;
-      margin: 0.08rem 0;
+      margin: 0.06rem 0;
     }
     .khgt-tile.is-sunday .khgt-h-num {
       color: #fb7185;
@@ -573,21 +583,21 @@ const todayPrayerList = [
       color: #fdba74;
     }
     .khgt-pasaran {
-      font-size: 0.54rem;
+      font-size: 0.52rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       color: #94a3b8;
       text-transform: uppercase;
-      line-height: 1.1;
+      line-height: 1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
     }
     .khgt-cal-card .khgt-legend {
-      margin-top: 0.85rem;
-      padding-top: 0.7rem;
-      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -599,7 +609,7 @@ const todayPrayerList = [
     .khgt-cal-card .khgt-legend span {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.32rem;
       font-weight: 600;
     }
     .dot-today {
@@ -712,8 +722,8 @@ const todayPrayerList = [
         'Ramadhan', 'Syawal', 'Dzulqaidah', 'Dzulhijjah'
       ];
 
-      let viewYear = 2026;
-      let viewMonth = 11; // Desember
+      let hCursorYear = 1448;
+      let hCursorMonthIdx = 6; // 0-indexed: 6 = Rajab (awal Rajab 1448 H jatuh pada 9 Desember 2026)
       let activeLat = -6.9139;
       let activeLng = 109.6096;
 
@@ -725,8 +735,6 @@ const todayPrayerList = [
         return `${y}-${pad2(m0 + 1)}-${pad2(d)}`;
       }
 
-      // Acuan kalender: 3 Desember 2026 = 24 Jumadil Akhir 1448 H
-      // Siklus 30-tahun tabular Hijriah: 10631 hari per 360 bulan
       function gregorianToJdn(y, m0, d) {
         const year = m0 + 1 <= 2 ? y - 1 : y;
         const month = m0 + 1 <= 2 ? m0 + 13 : m0 + 1;
@@ -738,65 +746,117 @@ const todayPrayerList = [
         );
       }
 
+      // Acuan pasti: 3 Desember 2026 = 24 Jumadil Akhir 1448 H
+      const ANCHOR_JDN = gregorianToJdn(2026, 11, 3);
+      const ANCHOR_H_YEAR = 1448;
+      const ANCHOR_H_MONTH_IDX = 5; // Jumadil Akhir
+      const ANCHOR_H_DAY = 24;
+
+      const LEAP_YEARS_30 = new Set([2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29]);
+
+      function getHijriMonthLength(hYear, hMonthIdx) {
+        const yrIn30 = (((hYear - 1) % 30) + 30) % 30 + 1;
+        if (hMonthIdx === 11 && LEAP_YEARS_30.has(yrIn30)) return 30;
+        return hMonthIdx % 2 === 0 ? 30 : 29;
+      }
+
+      function hijriMonthStartJdn(hYear, hMonthIdx) {
+        // Hitung offset bulan dari Jumadil Akhir 1448 H
+        const targetMonthOrdinal = hYear * 12 + hMonthIdx;
+        const anchorMonthOrdinal = ANCHOR_H_YEAR * 12 + ANCHOR_H_MONTH_IDX;
+        let diffMonths = targetMonthOrdinal - anchorMonthOrdinal;
+
+        // JDN awal bulan acuan (1 Jumadil Akhir 1448 H)
+        const anchorMonthStartJdn = ANCHOR_JDN - (ANCHOR_H_DAY - 1);
+        let jdn = anchorMonthStartJdn;
+
+        if (diffMonths > 0) {
+          let curY = ANCHOR_H_YEAR;
+          let curM = ANCHOR_H_MONTH_IDX;
+          for (let i = 0; i < diffMonths; i++) {
+            jdn += getHijriMonthLength(curY, curM);
+            curM += 1;
+            if (curM >= 12) {
+              curM = 0;
+              curY += 1;
+            }
+          }
+        } else if (diffMonths < 0) {
+          let curY = ANCHOR_H_YEAR;
+          let curM = ANCHOR_H_MONTH_IDX;
+          for (let i = 0; i < Math.abs(diffMonths); i++) {
+            curM -= 1;
+            if (curM < 0) {
+              curM = 11;
+              curY -= 1;
+            }
+            jdn -= getHijriMonthLength(curY, curM);
+          }
+        }
+        return jdn;
+      }
+
+      function jdnToGregorian(jdn) {
+        const a = jdn + 32044;
+        const b = Math.floor((4 * a + 3) / 146097);
+        const c = a - Math.floor((146097 * b) / 4);
+        const d = Math.floor((4 * c + 3) / 1461);
+        const e = c - Math.floor((1461 * d) / 4);
+        const m = Math.floor((5 * e + 2) / 153);
+        const day = e - Math.floor((153 * m + 2) / 5) + 1;
+        const month = m + 3 - 12 * Math.floor(m / 10);
+        const year = 100 * b + d - 4800 + Math.floor(m / 10);
+        return {
+          year,
+          month0: month - 1,
+          day,
+          iso: `${year}-${pad2(month)}-${pad2(day)}`,
+          dow: ((jdn + 1) % 7 + 7) % 7, // 0 = Ahad, 5 = Jumat
+        };
+      }
+
       function getKhgtHijriParts(y, m0, d) {
         const jdn = gregorianToJdn(y, m0, d);
-        const anchorJdn = gregorianToJdn(2026, 11, 3); // 3 Des 2026
-        const anchorHDay = 24;
-        const anchorHMonthIdx = 5; // Jumadil Akhir (0-indexed)
-        const anchorHYear = 1448;
+        const anchorMonthStartJdn = ANCHOR_JDN - (ANCHOR_H_DAY - 1);
+        let hYear = ANCHOR_H_YEAR;
+        let hMonthIdx = ANCHOR_H_MONTH_IDX;
+        let startJdn = anchorMonthStartJdn;
 
-        // Hitung selisih hari dari 24 Jumadil Akhir 1448 H
-        const deltaDays = jdn - anchorJdn;
-        // Panjang bulan Jumadil Akhir 1448 H (standar 29 atau 30 hari)
-        // Konversi ke indeks hari sejak 1 Muharram 1 H (JDN epoch 1948440)
-        const epochHijriJdn = 1948440;
-        const daysSinceEpoch =
-          (anchorHYear - 1) * 354 +
-          Math.floor((3 + 11 * anchorHYear) / 30) +
-          Math.round(anchorHMonthIdx * 29.5) +
-          (anchorHDay - 1) +
-          deltaDays;
-
-        const cycle30 = Math.floor(daysSinceEpoch / 10631);
-        const remInCycle = ((daysSinceEpoch % 10631) + 10631) % 10631;
-
-        let yearInCycle = 0;
-        let accDays = 0;
-        const leapYears = new Set([2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29]);
-        for (let yr = 1; yr <= 30; yr++) {
-          const yLen = leapYears.has(yr) ? 355 : 354;
-          if (accDays + yLen > remInCycle) {
-            yearInCycle = yr;
-            break;
+        while (jdn >= startJdn + getHijriMonthLength(hYear, hMonthIdx)) {
+          startJdn += getHijriMonthLength(hYear, hMonthIdx);
+          hMonthIdx += 1;
+          if (hMonthIdx >= 12) {
+            hMonthIdx = 0;
+            hYear += 1;
           }
-          accDays += yLen;
+        }
+        while (jdn < startJdn) {
+          hMonthIdx -= 1;
+          if (hMonthIdx < 0) {
+            hMonthIdx = 11;
+            hYear -= 1;
+          }
+          startJdn -= getHijriMonthLength(hYear, hMonthIdx);
         }
 
-        const hYear = cycle30 * 30 + yearInCycle;
-        const dayOfYearH = remInCycle - accDays;
-
-        // Bulan ganjil 30 hari, bulan genap 29 hari (kecuali bulan ke-12 di tahun kabisat = 30 hari)
-        let monthIdx = 0;
-        let dayAcc = 0;
-        for (let m = 0; m < 12; m++) {
-          let mLen = m % 2 === 0 ? 30 : 29;
-          if (m === 11 && leapYears.has(yearInCycle)) mLen = 30;
-          if (dayAcc + mLen > dayOfYearH) {
-            monthIdx = m;
-            break;
-          }
-          dayAcc += mLen;
-        }
-
-        const hDay = dayOfYearH - dayAcc + 1;
+        const hDay = jdn - startJdn + 1;
         return {
           day: hDay,
-          monthIdx,
-          monthName: HIJRI_MONTHS[monthIdx],
-          monthShort: HIJRI_SHORT[monthIdx],
+          monthIdx: hMonthIdx,
+          monthName: HIJRI_MONTHS[hMonthIdx],
+          monthShort: HIJRI_SHORT[hMonthIdx],
           year: hYear,
-          full: `${hDay} ${HIJRI_MONTHS[monthIdx]} ${hYear} H`,
+          full: `${hDay} ${HIJRI_MONTHS[hMonthIdx]} ${hYear} H`,
         };
+      }
+
+      const PASARAN_JAWA = ['LEGI', 'PAHING', 'PON', 'WAGE', 'KLIWON'];
+
+      function getPasaranJawaByJdn(jdn) {
+        const epochJdn = gregorianToJdn(1970, 0, 1); // 1 Jan 1970 = Kamis Wage
+        const diff = jdn - epochJdn;
+        const idx = (((diff + 3) % 5) + 5) % 5;
+        return PASARAN_JAWA[idx];
       }
 
       function normHm(v) {
@@ -864,63 +924,59 @@ const todayPrayerList = [
         return `${wibParts.find((x) => x.type === 'year')?.value}-${wibParts.find((x) => x.type === 'month')?.value}-${wibParts.find((x) => x.type === 'day')?.value}`;
       }
 
-      const PASARAN_JAWA = ['LEGI', 'PAHING', 'PON', 'WAGE', 'KLIWON'];
-
-      function getPasaranJawa(y, m0, d) {
-        // Acuan: 3 Desember 2026 (Kamis) -> hitung selisih hari dari 1 Januari 1970 (Kamis Wage)
-        const daysSinceEpoch = Math.floor(Date.UTC(y, m0, d) / 86400000);
-        // 1 Jan 1970 = Kamis Wage -> offset +3 agar Wage berada di indeks 3
-        const idx = (((daysSinceEpoch + 3) % 5) + 5) % 5;
-        return PASARAN_JAWA[idx];
-      }
-
-      function renderCalendar(y, m0) {
+      function renderCalendar(hYear, hMonthIdx) {
         const labelEl = document.getElementById('khgt-month-label');
         const yearBadgeEl = document.getElementById('khgt-hijri-year-badge');
         const rangeEl = document.getElementById('khgt-masehi-range');
         const gridEl = document.getElementById('khgt-calendar-grid');
         if (!labelEl || !gridEl) return;
 
-        const firstDay = new Date(Date.UTC(y, m0, 1)).getUTCDay();
-        const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
+        const hMonthName = HIJRI_MONTHS[hMonthIdx];
+        const hDaysCount = getHijriMonthLength(hYear, hMonthIdx);
+        const startJdn = hijriMonthStartJdn(hYear, hMonthIdx);
+        const firstGreg = jdnToGregorian(startJdn);
+        const lastGreg = jdnToGregorian(startJdn + hDaysCount - 1);
         const todayIso = getTodayIsoWib();
 
-        const hStart = getKhgtHijriParts(y, m0, 1);
-        const hMid = getKhgtHijriParts(y, m0, 15);
-        const activeHijriMonth = hMid.monthName;
-
-        labelEl.textContent = activeHijriMonth;
+        labelEl.textContent = hMonthName;
         if (yearBadgeEl) {
-          yearBadgeEl.textContent = `${hMid.year} H`;
+          yearBadgeEl.textContent = `${hYear} H`;
         }
         if (rangeEl) {
-          const nextM0 = (m0 + 1) % 12;
-          const nextY = m0 === 11 ? y + 1 : y;
-          rangeEl.textContent = `${MONTHS_ID[m0]} ${y} - ${MONTHS_ID[nextM0]} ${nextY}`;
+          if (firstGreg.year === lastGreg.year && firstGreg.month0 === lastGreg.month0) {
+            rangeEl.textContent = `${MONTHS_ID[firstGreg.month0]} ${firstGreg.year}`;
+          } else {
+            rangeEl.textContent = `${MONTHS_ID[firstGreg.month0]} ${firstGreg.year} - ${MONTHS_ID[lastGreg.month0]} ${lastGreg.year}`;
+          }
         }
 
         const cells = [];
-        for (let i = 0; i < firstDay; i++) {
+        for (let i = 0; i < firstGreg.dow; i++) {
           cells.push('<div class="khgt-tile is-empty"></div>');
         }
 
-        for (let d = 1; d <= daysInMonth; d++) {
-          const iso = toIsoDate(y, m0, d);
-          const dow = new Date(Date.UTC(y, m0, d)).getUTCDay();
-          const hParts = getKhgtHijriParts(y, m0, d);
-          const pasaran = getPasaranJawa(y, m0, d);
-          const isToday = iso === todayIso;
-          const isFriday = dow === 5;
-          const isSunday = dow === 0;
-          const showMonthTag = d === 1 ? `<span class="khgt-m-tag">${MONTHS_ID[m0].slice(0, 3)}</span>` : '';
+        let prevGregMonth0 = firstGreg.month0;
+        for (let hDay = 1; hDay <= hDaysCount; hDay++) {
+          const curJdn = startJdn + (hDay - 1);
+          const g = jdnToGregorian(curJdn);
+          const pasaran = getPasaranJawaByJdn(curJdn);
+          const isToday = g.iso === todayIso;
+          const isFriday = g.dow === 5;
+          const isSunday = g.dow === 0;
+
+          const monthSwitched = hDay > 1 && g.month0 !== prevGregMonth0;
+          prevGregMonth0 = g.month0;
+          const monthTagHtml = monthSwitched
+            ? `<span class="khgt-m-tag">${MONTHS_ID[g.month0].slice(0, 3)}</span>`
+            : '';
 
           cells.push(`
-            <div class="khgt-tile ${isToday ? 'is-today' : ''} ${isFriday ? 'is-friday' : ''} ${isSunday ? 'is-sunday' : ''}" title="${d} ${MONTHS_ID[m0]} ${y} • ${hParts.full} (${pasaran})">
+            <div class="khgt-tile ${isToday ? 'is-today' : ''} ${isFriday ? 'is-friday' : ''} ${isSunday ? 'is-sunday' : ''}" title="${hDay} ${hMonthName} ${hYear} H • ${g.day} ${MONTHS_ID[g.month0]} ${g.year} (${pasaran})">
               <div class="khgt-tile-top">
-                <span class="khgt-m-num">${d}</span>
-                ${showMonthTag}
+                <span class="khgt-m-num">${g.day}</span>
+                ${monthTagHtml}
               </div>
-              <div class="khgt-h-num">${hParts.day}</div>
+              <div class="khgt-h-num">${hDay}</div>
               <div class="khgt-pasaran">${pasaran}</div>
             </div>
           `);
@@ -929,7 +985,7 @@ const todayPrayerList = [
         gridEl.innerHTML = cells.join('');
       }
 
-      async function renderMonthSchedule(y, m0) {
+      async function renderMonthSchedule(hYear, hMonthIdx) {
         const tbody = document.getElementById('khgt-schedule-tbody');
         const coordNote = document.getElementById('khgt-coord-note');
         if (!tbody) return;
@@ -938,13 +994,14 @@ const todayPrayerList = [
           coordNote.textContent = `Lat ${activeLat} • Lng ${activeLng} • WIB`;
         }
 
-        const firstIso = toIsoDate(y, m0, 1);
-        const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
+        const startJdn = hijriMonthStartJdn(hYear, hMonthIdx);
+        const hDaysCount = getHijriMonthLength(hYear, hMonthIdx);
+        const firstGreg = jdnToGregorian(startJdn);
         const todayIso = getTodayIsoWib();
 
         let apiRowsByDate = new Map();
         try {
-          const apiData = await fetchKhgtSchedule(firstIso, 'monthly');
+          const apiData = await fetchKhgtSchedule(firstGreg.iso, 'monthly');
           const queue = [apiData];
           const visited = new Set();
           while (queue.length > 0) {
@@ -968,14 +1025,15 @@ const todayPrayerList = [
         } catch {}
 
         const rowsHtml = [];
-        for (let d = 1; d <= daysInMonth; d++) {
-          const iso = toIsoDate(y, m0, d);
-          const dt = new Date(Date.UTC(y, m0, d));
-          const wdName = WEEKDAYS_ID[dt.getUTCDay()];
-          const hParts = getKhgtHijriParts(y, m0, d);
-          const fallbackMatch = FALLBACK_DEC_2026.find((r) => r.date === iso);
+        for (let hDay = 1; hDay <= hDaysCount; hDay++) {
+          const curJdn = startJdn + (hDay - 1);
+          const g = jdnToGregorian(curJdn);
+          const wdName = WEEKDAYS_ID[g.dow];
+          const pasaran = getPasaranJawaByJdn(curJdn);
+          const hijriFull = `${hDay} ${HIJRI_MONTHS[hMonthIdx]} ${hYear} H`;
+          const fallbackMatch = FALLBACK_DEC_2026.find((r) => r.date === g.iso);
           const times =
-            apiRowsByDate.get(iso) ||
+            apiRowsByDate.get(g.iso) ||
             (fallbackMatch
               ? {
                   subuh: fallbackMatch.subuh,
@@ -984,14 +1042,14 @@ const todayPrayerList = [
                   maghrib: fallbackMatch.maghrib,
                   isya: fallbackMatch.isya,
                 }
-              : computeApproxTimes(y, m0, d, activeLat, activeLng));
+              : computeApproxTimes(g.year, g.month0, g.day, activeLat, activeLng));
 
-          const isToday = iso === todayIso;
+          const isToday = g.iso === todayIso;
           rowsHtml.push(`
             <tr class="${isToday ? 'is-today' : ''}">
               <td>
-                <div class="khgt-day-main">${pad2(d)} ${wdName}</div>
-                <div class="khgt-day-sub">${hParts.full}</div>
+                <div class="khgt-day-main">${pad2(g.day)} ${wdName} • ${pasaran}</div>
+                <div class="khgt-day-sub">${hijriFull}</div>
               </td>
               <td><span class="time-pill">${times.subuh}</span></td>
               <td><span class="time-pill">${times.dzuhur}</span></td>
@@ -1014,7 +1072,7 @@ const todayPrayerList = [
               if (el) el.textContent = val;
             });
             const hTodayEl = document.getElementById('khgt-hijri-today');
-            if (hTodayEl) hTodayEl.textContent = hParts.full;
+            if (hTodayEl) hTodayEl.textContent = hijriFull;
           }
         }
 
@@ -1026,23 +1084,23 @@ const todayPrayerList = [
       const locBtn = document.getElementById('btn-use-my-location');
 
       prevBtn?.addEventListener('click', () => {
-        viewMonth -= 1;
-        if (viewMonth < 0) {
-          viewMonth = 11;
-          viewYear -= 1;
+        hCursorMonthIdx -= 1;
+        if (hCursorMonthIdx < 0) {
+          hCursorMonthIdx = 11;
+          hCursorYear -= 1;
         }
-        renderCalendar(viewYear, viewMonth);
-        renderMonthSchedule(viewYear, viewMonth);
+        renderCalendar(hCursorYear, hCursorMonthIdx);
+        renderMonthSchedule(hCursorYear, hCursorMonthIdx);
       });
 
       nextBtn?.addEventListener('click', () => {
-        viewMonth += 1;
-        if (viewMonth > 11) {
-          viewMonth = 0;
-          viewYear += 1;
+        hCursorMonthIdx += 1;
+        if (hCursorMonthIdx > 11) {
+          hCursorMonthIdx = 0;
+          hCursorYear += 1;
         }
-        renderCalendar(viewYear, viewMonth);
-        renderMonthSchedule(viewYear, viewMonth);
+        renderCalendar(hCursorYear, hCursorMonthIdx);
+        renderMonthSchedule(hCursorYear, hCursorMonthIdx);
       });
 
       locBtn?.addEventListener('click', () => {
@@ -1055,7 +1113,7 @@ const todayPrayerList = [
             const locEl = document.querySelector('[data-khgt-location]');
             if (locEl) locEl.textContent = `Lokasi Anda (${activeLat}, ${activeLng})`;
             locBtn.innerHTML = '<span>✅</span> Lokasi Aktif';
-            renderMonthSchedule(viewYear, viewMonth);
+            renderMonthSchedule(hCursorYear, hCursorMonthIdx);
           },
           () => {
             locBtn.innerHTML = '<span>📍</span> Gunakan Lokasi Saya';
@@ -1064,8 +1122,8 @@ const todayPrayerList = [
         );
       });
 
-      renderCalendar(viewYear, viewMonth);
-      renderMonthSchedule(viewYear, viewMonth);
+      renderCalendar(hCursorYear, hCursorMonthIdx);
+      renderMonthSchedule(hCursorYear, hCursorMonthIdx);
     })();
   </script>
 </BaseLayout>
