@@ -412,10 +412,10 @@ const todayPrayerList = [
 
     .khgt-cal-weekdays {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 0.35rem;
       text-align: center;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       color: #475569;
       padding-bottom: 0.55rem;
@@ -429,72 +429,87 @@ const todayPrayerList = [
     }
     .khgt-cal-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 0.4rem;
-      margin-top: 0.6rem;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.35rem;
+      margin-top: 0.55rem;
     }
     .khgt-cal-cell {
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 0.45rem 0.42rem;
-      min-height: 64px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 0.42rem 0.38rem;
+      min-height: 68px;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 0.25rem;
       background: #ffffff;
+      box-sizing: border-box;
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
     .khgt-cal-cell:not(.is-empty):hover {
-      transform: translateY(-2px);
-      border-color: #93c5fd;
-      box-shadow: 0 4px 12px rgba(11, 61, 145, 0.08);
+      transform: translateY(-1px);
+      border-color: #2563eb;
+      box-shadow: 0 4px 10px rgba(11, 61, 145, 0.08);
     }
     .khgt-cal-cell.is-empty {
       background: #f8fafc;
-      border-style: dashed;
-      border-color: #e2e8f0;
-      opacity: 0.55;
+      border: 1px dashed #e2e8f0;
+      opacity: 0.5;
     }
     .khgt-cal-cell.is-friday:not(.is-today) {
-      background: #f8fbff;
-      border-color: #dbeafe;
+      background: #f0f7ff;
+      border-color: #bfdbfe;
     }
     .khgt-cal-cell.is-today {
       border: 2px solid #f26522;
       background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
-      box-shadow: 0 6px 16px rgba(242, 101, 34, 0.18);
+      box-shadow: 0 4px 12px rgba(242, 101, 34, 0.18);
     }
     .khgt-cal-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.2rem;
     }
     .khgt-cal-m {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: #0f172a;
       font-variant-numeric: tabular-nums;
+      line-height: 1;
     }
     .khgt-cal-cell.is-today .khgt-cal-m {
       color: #c2410c;
     }
     .khgt-today-pip {
-      font-size: 0.58rem;
+      font-size: 0.54rem;
       font-weight: 800;
       text-transform: uppercase;
       background: #f26522;
       color: #ffffff;
-      padding: 0.08rem 0.35rem;
+      padding: 0.1rem 0.28rem;
       border-radius: 999px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .khgt-cal-h-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+      min-width: 0;
     }
     .khgt-cal-h-day {
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 700;
       color: #0b3d91;
       line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .khgt-cal-h-mon {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 600;
       color: #475569;
       line-height: 1.15;
@@ -504,9 +519,9 @@ const todayPrayerList = [
     }
 
     .khgt-legend {
-      margin-top: 0.9rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid #f1f5f9;
+      margin-top: 0.85rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid #e2e8f0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -619,8 +634,8 @@ const todayPrayerList = [
         'Ramadhan', 'Syawal', 'Dzulqaidah', 'Dzulhijjah'
       ];
       const HIJRI_SHORT = [
-        'Muharram', 'Safar', 'Rabiul Aw.', 'Rabiul Ak.',
-        'Jumadil Aw.', 'Jumadil Ak.', 'Rajab', 'Syaban',
+        'Muharram', 'Safar', 'Rab. Aw', 'Rab. Ak',
+        'Jum. Aw', 'Jum. Ak', 'Rajab', 'Syaban',
         'Ramadhan', 'Syawal', 'Dzulqaidah', 'Dzulhijjah'
       ];
 
@@ -804,7 +819,7 @@ const todayPrayerList = [
                 <span class="khgt-cal-m">${d}</span>
                 ${isToday ? '<span class="khgt-today-pip">Hari Ini</span>' : ''}
               </div>
-              <div>
+              <div class="khgt-cal-h-wrap">
                 <div class="khgt-cal-h-day">${hParts.day} ${hParts.monthShort}</div>
                 <div class="khgt-cal-h-mon">${hParts.year} H</div>
               </div>
