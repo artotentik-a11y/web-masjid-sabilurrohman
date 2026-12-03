@@ -12,6 +12,22 @@ const DEFAULT_PRAYER_TIMES = [
   { name: 'Isya', time: '19:03' },
 ];
 
+const DEFAULT_HIJRI_DATE = '24 Jumadil Akhir 1448 H';
+const HIJRI_MONTHS_ID = [
+  'Muharram',
+  'Safar',
+  'Rabiul Awal',
+  'Rabiul Akhir',
+  'Jumadil Awal',
+  'Jumadil Akhir',
+  'Rajab',
+  'Syaban',
+  'Ramadhan',
+  'Syawal',
+  'Dzulqaidah',
+  'Dzulhijjah',
+];
+
 const khgtDailyCache = globalThis.__khgtPrayerCache || (globalThis.__khgtPrayerCache = new Map());
 
 function getWibDateString(date = new Date()) {
@@ -27,6 +43,24 @@ function getWibDateString(date = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
+function getFallbackHijriDate(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  if (!y || !m || !d) return DEFAULT_HIJRI_DATE;
+  const utcMs = Date.UTC(y, m - 1, d);
+  const anchorMs = Date.UTC(2026, 11, 3); // 03 Des 2026 = 24 Jumadil Akhir 1448 H
+  const dayDiff = Math.round((utcMs - anchorMs) / 86400000);
+  // Kalender tabular/ummul-qura sekitar rata-rata 29.53059 hari per bulan Hijriah
+  const approxMonthsFromAnchor = dayDiff / 29.53059;
+  const totalMonths1448Start = 1447 * 12 + 5 + approxMonthsFromAnchor;
+  const hijriYear = Math.floor(totalMonths1448Start / 12);
+  const monthIdx = ((Math.floor(totalMonths1448Start) % 12) + 12) % 12;
+  const monthStartDayOffset = Math.round((Math.floor(totalMonths1448Start) - (1447 * 12 + 5)) * 29.53059);
+  let hijriDay = 24 + (dayDiff - monthStartDayOffset);
+  if (hijriDay < 1) hijriDay = 1;
+  if (hijriDay > 30) hijriDay = 30;
+  return `${hijriDay} ${HIJRI_MONTHS_ID[monthIdx]} ${hijriYear} H`;
+}
+
 function normalizeHm(val) {
   if (!val || typeof val !== 'string') return null;
   const match = val.trim().match(/^(\d{1,2}):(\d{2})/);
@@ -36,9 +70,42 @@ function normalizeHm(val) {
   return `${hh}:${mm}`;
 }
 
-function extractKhgtTimes(payload, targetDate = '') {
+function extractHijriLabel(cur) {
+  if (!cur || typeof cur !== 'object') return null;
+  const direct =
+    cur.hijri_date ||
+    cur.hijriDate ||
+    cur.tanggal_hijriah ||
+    cur.tanggalHijriah ||
+    cur.hijriyah ||
+    cur.hijri;
+  if (typeof direct === 'string' && direct.trim()) {
+    const clean = direct.trim();
+    return clean.toUpperCase().endsWith('H') ? clean : `${clean} H`;
+  }
+  if (direct && typeof direct === 'object') {
+    const day = direct.day || direct.tanggal || direct.tgl || direct.dd;
+    const monthName =
+      direct.month_name ||
+      direct.monthName ||
+      direct.bulan_nama ||
+      direct.bulanNama ||
+      (typeof direct.month === 'string' ? direct.month : null) ||
+      (typeof direct.bulan === 'string' ? direct.bulan : null);
+    const year = direct.year || direct.tahun || direct.yy;
+    if (day && monthName && year) {
+      return `${day} ${monthName} ${year} H`;
+    }
+  }
+  return null;
+}
+
+function extractKhgtSchedule(payload, targetDate = '') {
   const queue = [payload];
   const visited = new Set();
+  let foundHijri = null;
+  let foundTimes = null;
+
   while (queue.length > 0) {
     const cur = queue.shift();
     if (!cur || typeof cur !== 'object' || visited.has(cur)) continue;
@@ -51,35 +118,49 @@ function extractKhgtTimes(payload, targetDate = '') {
       if (matchedRow) queue.unshift(matchedRow);
     }
 
-    const subuh = normalizeHm(cur.subuh || cur.fajr || cur.Subuh || cur.Fajr);
-    const dzuhur = normalizeHm(cur.dzuhur || cur.zuhur || cur.dhuhr || cur.Dzuhur || cur.Zuhur || cur.Dhuhr);
-    const ashar = normalizeHm(cur.ashar || cur.asr || cur.Ashar || cur.Asr);
-    const maghrib = normalizeHm(cur.maghrib || cur.Maghrib);
-    const isya = normalizeHm(cur.isya || cur.isha || cur.Isya || cur.Isha);
-
-    if (subuh && dzuhur && ashar && maghrib && isya) {
-      return [
-        { name: 'Subuh', time: subuh },
-        { name: 'Dzuhur', time: dzuhur },
-        { name: 'Ashar', time: ashar },
-        { name: 'Maghrib', time: maghrib },
-        { name: 'Isya', time: isya },
-      ];
+    if (!foundHijri) {
+      foundHijri = extractHijriLabel(cur);
     }
+
+    if (!foundTimes) {
+      const subuh = normalizeHm(cur.subuh || cur.fajr || cur.Subuh || cur.Fajr);
+      const dzuhur = normalizeHm(cur.dzuhur || cur.zuhur || cur.dhuhr || cur.Dzuhur || cur.Zuhur || cur.Dhuhr);
+      const ashar = normalizeHm(cur.ashar || cur.asr || cur.Ashar || cur.Asr);
+      const maghrib = normalizeHm(cur.maghrib || cur.Maghrib);
+      const isya = normalizeHm(cur.isya || cur.isha || cur.Isya || cur.Isha);
+
+      if (subuh && dzuhur && ashar && maghrib && isya) {
+        foundTimes = [
+          { name: 'Subuh', time: subuh },
+          { name: 'Dzuhur', time: dzuhur },
+          { name: 'Ashar', time: ashar },
+          { name: 'Maghrib', time: maghrib },
+          { name: 'Isya', time: isya },
+        ];
+      }
+    }
+
+    if (foundTimes && foundHijri) break;
 
     for (const val of Object.values(cur)) {
       if (val && typeof val === 'object') queue.push(val);
     }
   }
-  return null;
+
+  if (!foundTimes) return null;
+  return {
+    times: foundTimes,
+    hijriDate: foundHijri || getFallbackHijriDate(targetDate),
+  };
 }
 
 async function getKhgtPrayerTimes() {
   const dateStr = getWibDateString();
-  const cacheKey = `wiradesa-51152:${dateStr}`;
+  const fallbackHijri = getFallbackHijriDate(dateStr);
+  const cacheKey = `wiradesa-51152-hijri:${dateStr}`;
   const cached = khgtDailyCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) {
-    return cached.times;
+    return cached.data;
   }
 
   const controller = new AbortController();
@@ -102,10 +183,10 @@ async function getKhgtPrayerTimes() {
     clearTimeout(timer);
     if (res.ok) {
       const data = await res.json();
-      const parsed = extractKhgtTimes(data, dateStr);
+      const parsed = extractKhgtSchedule(data, dateStr);
       if (parsed) {
         khgtDailyCache.set(cacheKey, {
-          times: parsed,
+          data: parsed,
           expiresAt: Date.now() + 12 * 60 * 60 * 1000,
         });
         return parsed;
@@ -115,10 +196,20 @@ async function getKhgtPrayerTimes() {
     clearTimeout(timer);
   }
 
-  return DEFAULT_PRAYER_TIMES;
+  const fallbackResult = {
+    times: DEFAULT_PRAYER_TIMES,
+    hijriDate: fallbackHijri,
+  };
+  khgtDailyCache.set(cacheKey, {
+    data: fallbackResult,
+    expiresAt: Date.now() + 60 * 60 * 1000,
+  });
+  return fallbackResult;
 }
 
-const prayerTimes = await getKhgtPrayerTimes();
+const khgtSchedule = await getKhgtPrayerTimes();
+const prayerTimes = khgtSchedule.times;
+const hijriDateLabel = khgtSchedule.hijriDate;
 
 const pillars = [
   {
@@ -230,6 +321,7 @@ try {
       <div class="sr-container sr-prayer-inner">
         <div class="sr-prayer-meta">
           <span class="sr-badge">Kauman • Wiradesa</span>
+          <span class="sr-prayer-hijri">{hijriDateLabel}</span>
           <span class="sr-prayer-note">Waktu Shalat Harian (WIB)</span>
         </div>
         <div class="sr-prayer-list">
@@ -443,7 +535,13 @@ try {
     letter-spacing: 0.02em;
   }
 
-  .sr-prayer-note {
+  .sr-prayer-hijri {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fde68a;
+      letter-spacing: 0.02em;
+    }
+    .sr-prayer-note {
     color: #d6e4f2;
     font-size: 0.8rem;
     font-weight: 500;
