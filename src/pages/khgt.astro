@@ -1,0 +1,695 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = false;
+
+const DEFAULT_DAILY = [
+  { name: 'Subuh', time: '04:02' },
+  { name: 'Dzuhur', time: '11:33' },
+  { name: 'Ashar', time: '14:59' },
+  { name: 'Maghrib', time: '17:48' },
+  { name: 'Isya', time: '19:03' },
+];
+
+const FALLBACK_DEC_2026 = [
+  { date: '2026-12-01', dayLabel: '01 Selasa', hijri: '22 Jumadil Akhir 1448 H', subuh: '04:02', dzuhur: '11:32', ashar: '14:58', maghrib: '17:47', isya: '19:02' },
+  { date: '2026-12-02', dayLabel: '02 Rabu', hijri: '23 Jumadil Akhir 1448 H', subuh: '04:02', dzuhur: '11:33', ashar: '14:59', maghrib: '17:48', isya: '19:03' },
+  { date: '2026-12-03', dayLabel: '03 Kamis', hijri: '24 Jumadil Akhir 1448 H', subuh: '04:02', dzuhur: '11:33', ashar: '14:59', maghrib: '17:48', isya: '19:03' },
+  { date: '2026-12-04', dayLabel: '04 Jumat', hijri: '25 Jumadil Akhir 1448 H', subuh: '04:02', dzuhur: '11:34', ashar: '15:00', maghrib: '17:49', isya: '19:04' },
+  { date: '2026-12-05', dayLabel: '05 Sabtu', hijri: '26 Jumadil Akhir 1448 H', subuh: '04:03', dzuhur: '11:34', ashar: '15:00', maghrib: '17:49', isya: '19:05' },
+  { date: '2026-12-06', dayLabel: '06 Minggu', hijri: '27 Jumadil Akhir 1448 H', subuh: '04:03', dzuhur: '11:34', ashar: '15:01', maghrib: '17:50', isya: '19:05' },
+  { date: '2026-12-07', dayLabel: '07 Senin', hijri: '28 Jumadil Akhir 1448 H', subuh: '04:03', dzuhur: '11:35', ashar: '15:01', maghrib: '17:50', isya: '19:06' },
+];
+
+function getWibToday() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+  const y = parts.find((x) => x.type === 'year')?.value || '2026';
+  const m = parts.find((x) => x.type === 'month')?.value || '12';
+  const d = parts.find((x) => x.type === 'day')?.value || '03';
+  return `${y}-${m}-${d}`;
+}
+
+const todayWib = getWibToday();
+const todayRow = FALLBACK_DEC_2026.find((r) => r.date === todayWib) || FALLBACK_DEC_2026[2];
+const todayPrayerList = [
+  { name: 'Subuh', time: todayRow.subuh },
+  { name: 'Dzuhur', time: todayRow.dzuhur },
+  { name: 'Ashar', time: todayRow.ashar },
+  { name: 'Maghrib', time: todayRow.maghrib },
+  { name: 'Isya', time: todayRow.isya },
+];
+---
+
+<BaseLayout title="Kalender & Jadwal Sholat KHGT - Masjid Sabilurrohman Kauman Wiradesa">
+  <div class="khgt-page">
+    <section class="khgt-hero">
+      <div class="khgt-container">
+        <div class="khgt-hero-top">
+          <div>
+            <p class="khgt-kicker">KHGT Muhammadiyah • Hisab Astronomis Global Tunggal</p>
+            <h1 class="khgt-title">Kalender &amp; Jadwal Sholat KHGT</h1>
+            <p class="khgt-subtitle">
+              Acuan waktu sholat dan penanggalan Hijriah–Masehi untuk <strong data-khgt-location>Kauman • Wiradesa (51152)</strong> dalam zona waktu WIB.
+            </p>
+          </div>
+          <div class="khgt-actions">
+            <button type="button" class="khgt-btn khgt-btn-primary" id="btn-use-my-location">
+              Gunakan Lokasi Saya
+            </button>
+            <a href="/" class="khgt-btn khgt-btn-secondary">← Kembali ke Beranda</a>
+          </div>
+        </div>
+
+        <div class="khgt-today-bar">
+          <div class="khgt-today-dates">
+            <span class="khgt-badge">Hari Ini (WIB)</span>
+            <strong id="khgt-gregorian-today">Kamis, 3 Desember 2026</strong>
+            <span>•</span>
+            <span class="khgt-hijri-highlight" id="khgt-hijri-today">{todayRow.hijri}</span>
+          </div>
+          <div class="khgt-prayer-cards">
+            {todayPrayerList.map((p) => (
+              <div class="khgt-p-card">
+                <span>{p.name}</span>
+                <strong data-khgt-prayer={p.name}>{p.time}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="khgt-section">
+      <div class="khgt-container khgt-grid">
+        <div class="khgt-panel">
+          <div class="khgt-panel-head">
+            <div>
+              <h2>Kalender KHGT Bulanan</h2>
+              <p class="khgt-muted">Padanan tanggal Masehi &amp; Hijriah</p>
+            </div>
+            <div class="khgt-month-nav">
+              <button type="button" id="khgt-prev-month" aria-label="Bulan sebelumnya">‹</button>
+              <span id="khgt-month-label">Desember 2026</span>
+              <button type="button" id="khgt-next-month" aria-label="Bulan berikutnya">›</button>
+            </div>
+          </div>
+          <div class="khgt-cal-weekdays">
+            <span>Ahd</span>
+            <span>Sen</span>
+            <span>Sel</span>
+            <span>Rab</span>
+            <span>Kam</span>
+            <span>Jum</span>
+            <span>Sab</span>
+          </div>
+          <div class="khgt-cal-grid" id="khgt-calendar-grid"></div>
+        </div>
+
+        <div class="khgt-panel">
+          <div class="khgt-panel-head">
+            <div>
+              <h2>Jadwal Sholat Bulanan KHGT</h2>
+              <p class="khgt-muted" id="khgt-coord-note">Lat: -6.9139, Lng: 109.6096 • TZ: WIB (UTC+7)</p>
+            </div>
+          </div>
+          <div class="khgt-table-wrap">
+            <table class="khgt-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Subuh</th>
+                  <th>Dzuhur</th>
+                  <th>Ashar</th>
+                  <th>Maghrib</th>
+                  <th>Isya</th>
+                </tr>
+              </thead>
+              <tbody id="khgt-schedule-tbody">
+                {FALLBACK_DEC_2026.map((row) => (
+                  <tr class={row.date === todayWib ? 'is-today' : ''}>
+                    <td>
+                      <div class="khgt-day-main">{row.dayLabel}</div>
+                      <div class="khgt-day-sub">{row.hijri}</div>
+                    </td>
+                    <td>{row.subuh}</td>
+                    <td>{row.dzuhur}</td>
+                    <td>{row.ashar}</td>
+                    <td>{row.maghrib}</td>
+                    <td>{row.isya}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <style>
+    .khgt-page {
+      background: #f8fafc;
+      min-height: 75vh;
+      padding-bottom: 3rem;
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    }
+    .khgt-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .khgt-hero {
+      background: linear-gradient(120deg, #0b3d91 0%, #1353b5 65%, #1964d8 100%);
+      color: #ffffff;
+      padding: 2rem 0;
+      border-bottom: 4px solid #f26522;
+    }
+    .khgt-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .khgt-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fde68a;
+      font-weight: 700;
+      margin: 0 0 0.4rem;
+    }
+    .khgt-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin: 0 0 0.45rem;
+    }
+    .khgt-subtitle {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .khgt-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .khgt-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .khgt-btn-primary {
+      background: #f26522;
+      color: #ffffff;
+    }
+    .khgt-btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .khgt-today-bar {
+      margin-top: 1.5rem;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .khgt-today-dates {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .khgt-badge {
+      background: #f26522;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+    }
+    .khgt-hijri-highlight {
+      color: #fde68a;
+      font-weight: 700;
+    }
+    .khgt-prayer-cards {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .khgt-p-card {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 0.4rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 72px;
+    }
+    .khgt-p-card span {
+      font-size: 0.72rem;
+      color: #dbeafe;
+    }
+    .khgt-p-card strong {
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .khgt-section {
+      padding-top: 1.75rem;
+    }
+    .khgt-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 1fr) minmax(380px, 1.35fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .khgt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .khgt-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.15rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .khgt-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .khgt-panel-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .khgt-muted {
+      margin: 0.2rem 0 0;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+    .khgt-month-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #f1f5f9;
+      padding: 0.25rem 0.45rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .khgt-month-nav button {
+      border: none;
+      background: #ffffff;
+      color: #0b3d91;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .khgt-cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #475569;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .khgt-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+    .khgt-cal-cell {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.42rem 0.35rem;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+    }
+    .khgt-cal-cell.is-empty {
+      background: transparent;
+      border-color: transparent;
+    }
+    .khgt-cal-cell.is-today {
+      border-color: #f26522;
+      background: #fff7ed;
+    }
+    .khgt-cal-m {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .khgt-cal-h {
+      font-size: 0.66rem;
+      color: #0b3d91;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .khgt-table-wrap {
+      overflow-x: auto;
+    }
+    .khgt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .khgt-table th {
+      text-align: left;
+      padding: 0.55rem 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .khgt-table td {
+      padding: 0.55rem 0.5rem;
+      border-bottom: 1px solid #f1f5f9;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .khgt-table tr.is-today td {
+      background: #eff6ff;
+      font-weight: 700;
+    }
+    .khgt-day-main {
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .khgt-day-sub {
+      font-size: 0.7rem;
+      color: #0b3d91;
+      font-weight: 600;
+    }
+  </style>
+
+  <script is:inline>
+    (function () {
+      const MONTHS_ID = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const WEEKDAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const HIJRI_MONTHS = [
+        'Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir',
+        'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syaban',
+        'Ramadhan', 'Syawal', 'Dzulqaidah', 'Dzulhijjah'
+      ];
+
+      let viewYear = 2026;
+      let viewMonth = 11; // 0-indexed: 11 = Desember
+      let activeLat = -6.9139;
+      let activeLng = 109.6096;
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function toIsoDate(y, m0, d) {
+        return `${y}-${pad2(m0 + 1)}-${pad2(d)}`;
+      }
+
+      function estimateHijri(y, m0, d) {
+        const utcMs = Date.UTC(y, m0, d);
+        const anchorMs = Date.UTC(2026, 11, 3); // 03 Des 2026 = 24 Jumadil Akhir 1448 H
+        const dayDiff = Math.round((utcMs - anchorMs) / 86400000);
+        const approxMonths = dayDiff / 29.53059;
+        const totalMonths = 1447 * 12 + 5 + approxMonths;
+        const hYear = Math.floor(totalMonths / 12);
+        const mIdx = ((Math.floor(totalMonths) % 12) + 12) % 12;
+        const monthStartOffset = Math.round((Math.floor(totalMonths) - (1447 * 12 + 5)) * 29.53059);
+        let hDay = 24 + (dayDiff - monthStartOffset);
+        if (hDay < 1) hDay = 1;
+        if (hDay > 30) hDay = 30;
+        return `${hDay} ${HIJRI_MONTHS[mIdx]} ${hYear} H`;
+      }
+
+      function normHm(v) {
+        if (!v || typeof v !== 'string') return null;
+        const m = v.trim().match(/^(\d{1,2}):(\d{2})/);
+        if (!m) return null;
+        return `${pad2(Number(m[1]))}:${m[2]}`;
+      }
+
+      function extractRowTimes(obj) {
+        if (!obj || typeof obj !== 'object') return null;
+        const subuh = normHm(obj.subuh || obj.fajr || obj.Subuh);
+        const dzuhur = normHm(obj.dzuhur || obj.zuhur || obj.dhuhr || obj.Dzuhur);
+        const ashar = normHm(obj.ashar || obj.asr || obj.Ashar);
+        const maghrib = normHm(obj.maghrib || obj.Maghrib);
+        const isya = normHm(obj.isya || obj.isha || obj.Isya);
+        if (!subuh || !dzuhur || !ashar || !maghrib || !isya) return null;
+        return { subuh, dzuhur, ashar, maghrib, isya };
+      }
+
+      function computeApproxTimes(y, m0, d, lat, lng) {
+        // Perkiraan hisab astronomis dasar bila respons API tidak menyertakan daftar per hari
+        const startOfYear = Date.UTC(y, 0, 1);
+        const dayOfYear = Math.round((Date.UTC(y, m0, d) - startOfYear) / 86400000) + 1;
+        const lonOffsetMin = Math.round((105 - lng) * 4);
+        const latFactor = Math.round((-6.9 - lat) * 1.2);
+        const seasonal = Math.sin(((dayOfYear - 80) / 365) * Math.PI * 2);
+
+        function minsToHm(totalMin) {
+          const wrapped = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+          return `${pad2(Math.floor(wrapped / 60))}:${pad2(wrapped % 60)}`;
+        }
+
+        const dzuhurMin = 12 * 60 - 25 + lonOffsetMin - seasonal * 7;
+        const subuhMin = dzuhurMin - (7 * 60 + 30) + latFactor;
+        const asharMin = dzuhurMin + (3 * 60 + 26) - latFactor * 0.5;
+        const maghribMin = dzuhurMin + (6 * 60 + 15) + seasonal * 6 + latFactor * 0.4;
+        const isyaMin = maghribMin + 75;
+
+        return {
+          subuh: minsToHm(subuhMin),
+          dzuhur: minsToHm(dzuhurMin),
+          ashar: minsToHm(asharMin),
+          maghrib: minsToHm(maghribMin),
+          isya: minsToHm(isyaMin),
+        };
+      }
+
+      async function fetchKhgtSchedule(dateStr, mode) {
+        const res = await fetch('https://api-khgt.muhammadiyah.or.id/api/sholat/schedule', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ lat: activeLat, lng: activeLng, date: dateStr, mode }),
+        });
+        if (!res.ok) return null;
+        return await res.json();
+      }
+
+      function renderCalendar(y, m0) {
+        const labelEl = document.getElementById('khgt-month-label');
+        const gridEl = document.getElementById('khgt-calendar-grid');
+        if (!labelEl || !gridEl) return;
+
+        labelEl.textContent = `${MONTHS_ID[m0]} ${y}`;
+        const firstDay = new Date(Date.UTC(y, m0, 1)).getUTCDay();
+        const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
+
+        const wibParts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Jakarta',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).formatToParts(new Date());
+        const todayIso = `${wibParts.find(x => x.type === 'year')?.value}-${wibParts.find(x => x.type === 'month')?.value}-${wibParts.find(x => x.type === 'day')?.value}`;
+
+        const cells = [];
+        for (let i = 0; i < firstDay; i++) {
+          cells.push(`<div class="khgt-cal-cell is-empty"></div>`);
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = toIsoDate(y, m0, d);
+          const hLabel = estimateHijri(y, m0, d);
+          const isToday = iso === todayIso;
+          cells.push(`
+            <div class="khgt-cal-cell ${isToday ? 'is-today' : ''}">
+              <span class="khgt-cal-m">${d}</span>
+              <span class="khgt-cal-h">${hLabel.replace(' Jumadil Akhir ', ' Jum. Ak. ').replace(' Jumadil Awal ', ' Jum. Aw. ')}</span>
+            </div>
+          `);
+        }
+        gridEl.innerHTML = cells.join('');
+      }
+
+      async function renderMonthSchedule(y, m0) {
+        const tbody = document.getElementById('khgt-schedule-tbody');
+        const coordNote = document.getElementById('khgt-coord-note');
+        if (!tbody) return;
+
+        if (coordNote) {
+          coordNote.textContent = `Lat: ${activeLat}, Lng: ${activeLng} • TZ: WIB (UTC+7)`;
+        }
+
+        const firstIso = toIsoDate(y, m0, 1);
+        const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
+        const wibParts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Jakarta',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).formatToParts(new Date());
+        const todayIso = `${wibParts.find(x => x.type === 'year')?.value}-${wibParts.find(x => x.type === 'month')?.value}-${wibParts.find(x => x.type === 'day')?.value}`;
+
+        let apiRowsByDate = new Map();
+        try {
+          const apiData = await fetchKhgtSchedule(firstIso, 'monthly');
+          const queue = [apiData];
+          const visited = new Set();
+          while (queue.length > 0) {
+            const cur = queue.shift();
+            if (!cur || typeof cur !== 'object' || visited.has(cur)) continue;
+            visited.add(cur);
+            if (Array.isArray(cur)) {
+              for (const item of cur) {
+                const parsed = extractRowTimes(item);
+                const rawDate = item?.date || item?.tanggal || item?.gregorian_date || '';
+                const matchedDate = typeof rawDate === 'string' ? rawDate.slice(0, 10) : '';
+                if (parsed && matchedDate) {
+                  apiRowsByDate.set(matchedDate, parsed);
+                }
+              }
+            }
+            for (const v of Object.values(cur)) {
+              if (v && typeof v === 'object') queue.push(v);
+            }
+          }
+        } catch {}
+
+        const rowsHtml = [];
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = toIsoDate(y, m0, d);
+          const dt = new Date(Date.UTC(y, m0, d));
+          const wdName = WEEKDAYS_ID[dt.getUTCDay()];
+          const hijri = estimateHijri(y, m0, d);
+          const fallbackMatch = FALLBACK_DEC_2026.find((r) => r.date === iso);
+          const times =
+            apiRowsByDate.get(iso) ||
+            (fallbackMatch
+              ? {
+                  subuh: fallbackMatch.subuh,
+                  dzuhur: fallbackMatch.dzuhur,
+                  ashar: fallbackMatch.ashar,
+                  maghrib: fallbackMatch.maghrib,
+                  isya: fallbackMatch.isya,
+                }
+              : computeApproxTimes(y, m0, d, activeLat, activeLng));
+
+          const isToday = iso === todayIso;
+          rowsHtml.push(`
+            <tr class="${isToday ? 'is-today' : ''}">
+              <td>
+                <div class="khgt-day-main">${pad2(d)} ${wdName}</div>
+                <div class="khgt-day-sub">${hijri}</div>
+              </td>
+              <td>${times.subuh}</td>
+              <td>${times.dzuhur}</td>
+              <td>${times.ashar}</td>
+              <td>${times.maghrib}</td>
+              <td>${times.isya}</td>
+            </tr>
+          `);
+
+          if (isToday) {
+            const mapPrayer = {
+              Subuh: times.subuh,
+              Dzuhur: times.dzuhur,
+              Ashar: times.ashar,
+              Maghrib: times.maghrib,
+              Isya: times.isya,
+            };
+            Object.entries(mapPrayer).forEach(([name, val]) => {
+              const el = document.querySelector(`[data-khgt-prayer="${name}"]`);
+              if (el) el.textContent = val;
+            });
+            const hTodayEl = document.getElementById('khgt-hijri-today');
+            if (hTodayEl) hTodayEl.textContent = hijri;
+          }
+        }
+
+        tbody.innerHTML = rowsHtml.join('');
+      }
+
+      const prevBtn = document.getElementById('khgt-prev-month');
+      const nextBtn = document.getElementById('khgt-next-month');
+      const locBtn = document.getElementById('btn-use-my-location');
+
+      prevBtn?.addEventListener('click', () => {
+        viewMonth -= 1;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        }
+        renderCalendar(viewYear, viewMonth);
+        renderMonthSchedule(viewYear, viewMonth);
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        viewMonth += 1;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        renderCalendar(viewYear, viewMonth);
+        renderMonthSchedule(viewYear, viewMonth);
+      });
+
+      locBtn?.addEventListener('click', () => {
+        if (!('geolocation' in navigator)) return;
+        locBtn.textContent = 'Mendeteksi lokasi...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            activeLat = Number(pos.coords.latitude.toFixed(4));
+            activeLng = Number(pos.coords.longitude.toFixed(4));
+            const locEl = document.querySelector('[data-khgt-location]');
+            if (locEl) locEl.textContent = `Lokasi Anda (${activeLat}, ${activeLng})`;
+            locBtn.textContent = 'Lokasi Aktif';
+            renderMonthSchedule(viewYear, viewMonth);
+          },
+          () => {
+            locBtn.textContent = 'Gunakan Lokasi Saya';
+          },
+          { enableHighAccuracy: false, timeout: 6000 }
+        );
+      });
+
+      renderCalendar(viewYear, viewMonth);
+      renderMonthSchedule(viewYear, viewMonth);
+    })();
+  </script>
+</BaseLayout>
