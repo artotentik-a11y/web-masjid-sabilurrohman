@@ -335,7 +335,7 @@ try {
     <section class="sr-prayer-strip" aria-label="Jadwal Waktu Shalat">
       <div class="sr-container sr-prayer-inner">
         <div class="sr-prayer-meta">
-          <span class="sr-badge">Kauman • Wiradesa</span>
+          <span class="sr-badge" data-prayer-badge>Kauman • Wiradesa</span>
           <span class="sr-prayer-dates">
             <span class="sr-prayer-date">{gregorianDateLabel}</span>
             <span class="sr-prayer-sep">•</span>
@@ -347,7 +347,7 @@ try {
           {prayerTimes.map((item) => (
             <div class="sr-prayer-item">
               <span class="sr-prayer-name">{item.name}</span>
-              <strong class="sr-prayer-time">{item.time}</strong>
+              <strong class="sr-prayer-time" data-prayer-time={item.name}>{item.time}</strong>
             </div>
           ))}
         </div>
@@ -489,6 +489,126 @@ try {
         </div>
       </div>
     </section>
+
+    <script is:inline>
+      (function () {
+        if (!('geolocation' in navigator)) return;
+
+        function getWibDate() {
+          const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Jakarta',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+          }).formatToParts(new Date());
+          const y = parts.find((x) => x.type === 'year')?.value || '2026';
+          const m = parts.find((x) => x.type === 'month')?.value || '12';
+          const d = parts.find((x) => x.type === 'day')?.value || '03';
+          return y + '-' + m + '-' + d;
+        }
+
+        function normHm(val) {
+          if (!val || typeof val !== 'string') return null;
+          const m = val.trim().match(/^(\d{1,2}):(\d{2})/);
+          if (!m) return null;
+          return m[1].padStart(2, '0') + ':' + m[2];
+        }
+
+        function pickTimes(payload, targetDate) {
+          const queue = [payload];
+          const visited = new Set();
+          while (queue.length > 0) {
+            const cur = queue.shift();
+            if (!cur || typeof cur !== 'object' || visited.has(cur)) continue;
+            visited.add(cur);
+
+            if (Array.isArray(cur) && targetDate) {
+              const row = cur.find((r) => r && typeof r === 'object' && JSON.stringify(r).includes(targetDate));
+              if (row) queue.unshift(row);
+            }
+
+            const Subuh = normHm(cur.subuh || cur.fajr || cur.Subuh || cur.Fajr);
+            const Dzuhur = normHm(cur.dzuhur || cur.zuhur || cur.dhuhr || cur.Dzuhur || cur.Zuhur || cur.Dhuhr);
+            const Ashar = normHm(cur.ashar || cur.asr || cur.Ashar || cur.Asr);
+            const Maghrib = normHm(cur.maghrib || cur.Maghrib);
+            const Isya = normHm(cur.isya || cur.isha || cur.Isya || cur.Isha);
+
+            if (Subuh && Dzuhur && Ashar && Maghrib && Isya) {
+              return { Subuh, Dzuhur, Ashar, Maghrib, Isya };
+            }
+
+            for (const v of Object.values(cur)) {
+              if (v && typeof v === 'object') queue.push(v);
+            }
+          }
+          return null;
+        }
+
+        function applySchedule(times, label) {
+          Object.entries(times).forEach(([name, time]) => {
+            const el = document.querySelector('[data-prayer-time="' + name + '"]');
+            if (el && time) el.textContent = time;
+          });
+          const badge = document.querySelector('[data-prayer-badge]');
+          if (badge && label) badge.textContent = label;
+        }
+
+        const dateStr = getWibDate();
+
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            const lat = Number(pos.coords.latitude.toFixed(4));
+            const lng = Number(pos.coords.longitude.toFixed(4));
+            const cacheKey = 'khgt-geo:' + dateStr + ':' + lat.toFixed(2) + ':' + lng.toFixed(2);
+
+            try {
+              const cached = sessionStorage.getItem(cacheKey);
+              if (cached) {
+                const parsedCache = JSON.parse(cached);
+                if (parsedCache && parsedCache.times) {
+                  applySchedule(parsedCache.times, parsedCache.label || 'Lokasi Anda');
+                  return;
+                }
+              }
+
+              const res = await fetch('https://api-khgt.muhammadiyah.or.id/api/sholat/schedule', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Accept: 'application/json',
+                },
+                body: JSON.stringify({
+                  lat,
+                  lng,
+                  date: dateStr,
+                  mode: 'daily',
+                }),
+              });
+              if (!res.ok) return;
+              const data = await res.json();
+              const times = pickTimes(data, dateStr);
+              if (!times) return;
+
+              const locLabel =
+                data?.data?.location_name ||
+                data?.data?.display_name ||
+                data?.meta?.location ||
+                'Lokasi Anda';
+
+              try {
+                sessionStorage.setItem(cacheKey, JSON.stringify({ times, label: locLabel }));
+              } catch {}
+
+              applySchedule(times, locLabel);
+            } catch {}
+          },
+          () => {
+            // Jika izin lokasi ditolak atau tidak tersedia, tetap gunakan jadwal Wiradesa
+          },
+          { enableHighAccuracy: false, timeout: 6000, maximumAge: 3600000 }
+        );
+      })();
+    </script>
   </div>
 </BaseLayout>
 
