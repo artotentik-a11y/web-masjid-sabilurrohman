@@ -4,13 +4,111 @@ import { supabase } from '../lib/supabase.js';
 
 export const prerender = false;
 
-const prayerTimes = [
+const DEFAULT_PRAYER_TIMES = [
   { name: 'Subuh', time: '04:12' },
   { name: 'Dzuhur', time: '11:38' },
   { name: 'Ashar', time: '15:02' },
   { name: 'Maghrib', time: '17:54' },
   { name: 'Isya', time: '19:07' },
 ];
+
+const khgtDailyCache = globalThis.__khgtPrayerCache || (globalThis.__khgtPrayerCache = new Map());
+
+function getWibDateString(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date);
+  const y = parts.find((x) => x.type === 'year')?.value || '2026';
+  const m = parts.find((x) => x.type === 'month')?.value || '12';
+  const d = parts.find((x) => x.type === 'day')?.value || '03';
+  return `${y}-${m}-${d}`;
+}
+
+function normalizeHm(val) {
+  if (!val || typeof val !== 'string') return null;
+  const match = val.trim().match(/^(\d{1,2}):(\d{2})/);
+  if (!match) return null;
+  const hh = match[1].padStart(2, '0');
+  const mm = match[2];
+  return `${hh}:${mm}`;
+}
+
+function extractKhgtTimes(payload) {
+  const queue = [payload];
+  const visited = new Set();
+  while (queue.length > 0) {
+    const cur = queue.shift();
+    if (!cur || typeof cur !== 'object' || visited.has(cur)) continue;
+    visited.add(cur);
+
+    const subuh = normalizeHm(cur.subuh || cur.fajr || cur.Subuh || cur.Fajr);
+    const dzuhur = normalizeHm(cur.dzuhur || cur.zuhur || cur.dhuhr || cur.Dzuhur || cur.Zuhur || cur.Dhuhr);
+    const ashar = normalizeHm(cur.ashar || cur.asr || cur.Ashar || cur.Asr);
+    const maghrib = normalizeHm(cur.maghrib || cur.magrib || cur.Maghrib);
+    const isya = normalizeHm(cur.isya || cur.isha || cur.Isya || cur.Isha);
+
+    if (subuh && dzuhur && ashar && maghrib && isya) {
+      return [
+        { name: 'Subuh', time: subuh },
+        { name: 'Dzuhur', time: dzuhur },
+        { name: 'Ashar', time: ashar },
+        { name: 'Maghrib', time: maghrib },
+        { name: 'Isya', time: isya },
+      ];
+    }
+
+    for (const val of Object.values(cur)) {
+      if (val && typeof val === 'object') queue.push(val);
+    }
+  }
+  return null;
+}
+
+async function getKhgtPrayerTimes() {
+  const dateStr = getWibDateString();
+  const cacheKey = `kauman-wiradesa:${dateStr}`;
+  const cached = khgtDailyCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.times;
+  }
+
+  const endpoints = [
+    `https://api-khgt.muhammadiyah.or.id/api/jadwal-sholat?tanggal=${dateStr}&lat=-6.885&lng=109.615`,
+    `https://api-khgt.muhammadiyah.or.id/api/prayer-times?date=${dateStr}&lat=-6.885&lng=109.615`,
+    `https://api-khgt.muhammadiyah.or.id/api/sholat?tanggal=${dateStr}&kota=Pekalongan`,
+  ];
+
+  for (const url of endpoints) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    try {
+      const res = await fetch(url, {
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (!res.ok) continue;
+      const data = await res.json();
+      const parsed = extractKhgtTimes(data);
+      if (parsed) {
+        khgtDailyCache.set(cacheKey, {
+          times: parsed,
+          expiresAt: Date.now() + 12 * 60 * 60 * 1000,
+        });
+        return parsed;
+      }
+    } catch {
+      clearTimeout(timer);
+    }
+  }
+
+  return DEFAULT_PRAYER_TIMES;
+}
+
+const prayerTimes = await getKhgtPrayerTimes();
 
 const pillars = [
   {
