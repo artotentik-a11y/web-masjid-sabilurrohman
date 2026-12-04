@@ -872,9 +872,30 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
     return DEFAULT_ITEMS.map(function (x) { return Object.assign({}, x); });
   }
 
+  
+  async function syncGalleryToSupabase(list) {
+    try {
+      const wrapEl = document.querySelector(".adm-mahad-wrap");
+      const sbUrl = (wrapEl && wrapEl.getAttribute("data-sb-url") || "").replace(/\/+$/, "");
+      const sbKey = (wrapEl && wrapEl.getAttribute("data-sb-key") || "");
+      if (!sbUrl || !sbKey) return;
+      await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default", {
+        method: "PATCH",
+        headers: {
+          "apikey": sbKey,
+          "Authorization": "Bearer " + sbKey,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({ items: list, updated_at: new Date().toISOString() })
+      });
+    } catch (_) {}
+  }
+
   function saveItems() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      syncGalleryToSupabase(items);
       return true;
     } catch (_) {
       setStatus("Ukuran foto terlalu besar untuk penyimpanan browser. Coba pilih foto yang lebih kecil.", false);

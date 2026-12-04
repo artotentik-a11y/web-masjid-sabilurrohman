@@ -649,6 +649,24 @@ if (supabaseUrl && supabaseAnonKey) {
   } catch (_) {}
 
   applySliderStyles();
+
+  (async function loadFromSupabase() {
+    try {
+      const sbUrl = (document.querySelector("[data-sb-url]")?.getAttribute("data-sb-url") || window.__PUBLIC_SUPABASE_URL__ || "").replace(/\/+$/, "");
+      const sbKey = (document.querySelector("[data-sb-key]")?.getAttribute("data-sb-key") || window.__PUBLIC_SUPABASE_ANON_KEY__ || "");
+      if (!sbUrl || !sbKey) return;
+      const res = await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default&select=items", {
+        headers: { "apikey": sbKey, "Authorization": "Bearer " + sbKey }
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      const sbItems = rows && rows[0] && rows[0].items;
+      if (Array.isArray(sbItems) && sbItems.length) {
+        try { localStorage.setItem(storageKey, JSON.stringify(sbItems)); } catch (_) {}
+        renderCards(sbItems);
+      }
+    } catch (_) {}
+  })();
 })();
 </script>
 
