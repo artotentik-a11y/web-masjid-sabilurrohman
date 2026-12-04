@@ -1038,17 +1038,19 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
 
 <script>
 (function () {
+  
+<script is:inline>
+(function () {
   const wrap = document.querySelector(".adm-mahad-wrap");
   if (!wrap) return;
 
-  const sbUrl = (wrap.getAttribute("data-sb-url") || "").replace(//+$/, "");
+  const sbUrl = (wrap.getAttribute("data-sb-url") || "").replace(/\/+$/, "");
   const sbKey = wrap.getAttribute("data-sb-key") || "";
   const container = wrap.querySelector(".adm-container");
   const gate = document.getElementById("mahad-auth-gate");
   const form = document.getElementById("mahad-login-form");
   const msgEl = document.getElementById("mahad-auth-msg");
 
-  // Daftar email khusus admin Ma'had (opsional; kosongkan [] jika semua akun admin terautentikasi Supabase diizinkan)
   const ALLOWED_MAHAD_EMAILS = ["mahad@masjidsabilurrohman.or.id"];
 
   function showAuthMsg(text, ok) {
@@ -1066,8 +1068,8 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
         const k = localStorage.key(i) || "";
         if (k.startsWith("sb-") && k.endsWith("-auth-token")) {
           const parsed = JSON.parse(localStorage.getItem(k) || "null");
-          const session = parsed?.currentSession || parsed;
-          if (session?.access_token && session?.user) {
+          const session = parsed && (parsed.currentSession || parsed);
+          if (session && session.access_token && session.user) {
             return { key: k, session: session };
           }
         }
@@ -1103,10 +1105,13 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
       '<button type="button" id="mahad-btn-logout" style="padding:0.38rem 0.75rem;border-radius:8px;border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;font-weight:700;font-size:0.78rem;cursor:pointer;">Keluar Akun</button>';
     topBar.appendChild(bar);
 
-    document.getElementById("mahad-btn-logout")?.addEventListener("click", function () {
-      clearStoredSession();
-      window.location.reload();
-    });
+    const logoutBtn = document.getElementById("mahad-btn-logout");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", function () {
+        clearStoredSession();
+        window.location.reload();
+      });
+    }
   }
 
   function unlockPanel(userEmail) {
@@ -1126,9 +1131,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
     if (gate) gate.style.display = "block";
 
     const stored = getStoredSession();
-    if (!stored || !sbUrl || !sbKey) {
-      return;
-    }
+    if (!stored || !sbUrl || !sbKey) return;
 
     try {
       const res = await fetch(sbUrl + "/auth/v1/user", {
@@ -1142,7 +1145,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
         return;
       }
       const userData = await res.json();
-      const email = userData?.email || stored.session.user?.email || "";
+      const email = (userData && userData.email) || (stored.session.user && stored.session.user.email) || "";
       if (!isEmailAllowed(email)) {
         clearStoredSession();
         lockPanel("Akun " + email + " tidak terdaftar sebagai admin Ma'had.");
@@ -1150,59 +1153,64 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
       }
       unlockPanel(email);
     } catch (_) {
-      const fallbackEmail = stored.session.user?.email || "";
+      const fallbackEmail = (stored.session.user && stored.session.user.email) || "";
       if (isEmailAllowed(fallbackEmail)) {
         unlockPanel(fallbackEmail);
       }
     }
   }
 
-  form?.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    const email = (document.getElementById("mahad-login-email")?.value || "").trim();
-    const password = document.getElementById("mahad-login-password")?.value || "";
-    const submitBtn = document.getElementById("mahad-login-submit");
+  if (form) {
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const emailInput = document.getElementById("mahad-login-email");
+      const passInput = document.getElementById("mahad-login-password");
+      const submitBtn = document.getElementById("mahad-login-submit");
+      const email = emailInput ? emailInput.value.trim() : "";
+      const password = passInput ? passInput.value : "";
 
-    if (!sbUrl || !sbKey) {
-      showAuthMsg("Konfigurasi Supabase belum tersedia di halaman ini.", false);
-      return;
-    }
-    if (!isEmailAllowed(email)) {
-      showAuthMsg("Akun ini bukan admin Ma'had Tahfizhul Qur'an.", false);
-      return;
-    }
-
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Memeriksa akun...";
-    }
-
-    try {
-      const res = await fetch(sbUrl + "/auth/v1/token?grant_type=password", {
-        method: "POST",
-        headers: {
-          "apikey": sbKey,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ email: email, password: password })
-      });
-      const data = await res.json();
-      if (!res.ok || !data?.access_token) {
-        throw new Error(data?.error_description || data?.msg || "Email atau kata sandi tidak valid.");
+      if (!sbUrl || !sbKey) {
+        showAuthMsg("Konfigurasi Supabase belum tersedia di halaman ini.", false);
+        return;
+      }
+      if (!isEmailAllowed(email)) {
+        showAuthMsg("Akun ini bukan admin Ma'had Tahfizhul Qur'an.", false);
+        return;
       }
 
-      const projectRef = (sbUrl.match(/https?://([a-z0-9-]+)./i) || [])[1] || "supabase";
-      localStorage.setItem("sb-" + projectRef + "-auth-token", JSON.stringify(data));
-      unlockPanel(data.user?.email || email);
-    } catch (err) {
-      showAuthMsg(err.message || "Gagal masuk.", false);
-    } finally {
       if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Masuk Admin Ma'had";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Memeriksa akun...";
       }
-    }
-  });
+
+      try {
+        const res = await fetch(sbUrl + "/auth/v1/token?grant_type=password", {
+          method: "POST",
+          headers: {
+            "apikey": sbKey,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email: email, password: password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data || !data.access_token) {
+          throw new Error((data && (data.error_description || data.msg)) || "Email atau kata sandi tidak valid.");
+        }
+
+        const projectRefMatch = sbUrl.match(/https?:\/\/([a-z0-9-]+)\./i);
+        const projectRef = projectRefMatch ? projectRefMatch[1] : "supabase";
+        localStorage.setItem("sb-" + projectRef + "-auth-token", JSON.stringify(data));
+        unlockPanel((data.user && data.user.email) || email);
+      } catch (err) {
+        showAuthMsg((err && err.message) || "Gagal masuk.", false);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Masuk Admin Ma'had";
+        }
+      }
+    });
+  }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", verifyExistingSession);
