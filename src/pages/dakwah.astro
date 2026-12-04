@@ -42,34 +42,6 @@ const metaDescription = sharedArticle?.content
 const rawArticleImage = String(sharedArticle?.image_url || "").trim();
 const metaImage = rawArticleImage || "/images/mosque-hero.webp";
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { supabase } from "../lib/supabase.js";
-
-export const prerender = false;
-
-const requestedArtikelId = Astro.url.searchParams.get("artikel")?.trim() || "";
-
-let sharedArticle: any = null;
-if (requestedArtikelId) {
-  const { data } = await supabase
-    .from("articles")
-    .select("*")
-    .eq("id", requestedArtikelId)
-    .maybeSingle();
-  sharedArticle = data || null;
-}
-
-const metaTitle = sharedArticle?.title
-  ? `${sharedArticle.title} — Masjid Sabilurrohman`
-  : "Dakwah & Artikel";
-
-const metaDescription = sharedArticle?.content
-  ? String(sharedArticle.content).replace(/\s+/g, " ").trim().slice(0, 155)
-  : "Kegiatan dakwah, khutbah Jumat, dan pengajian Masjid Sabilurrohman Kauman Wiradesa.";
-
-const rawArticleImage = String(sharedArticle?.image_url || "").trim();
-const metaImage = rawArticleImage || "/images/mosque-hero.webp";
----
 <BaseLayout title={metaTitle} description={metaDescription} image={metaImage}>
   <style>
     .portal-articles-section {
@@ -606,7 +578,11 @@ const metaImage = rawArticleImage || "/images/mosque-hero.webp";
   </div>
 
   <script>
-    import { supabase } from "../lib/supabase.js";
+    import { createClient } from "@supabase/supabase-js";
+
+    const clientUrl = import.meta.env.PUBLIC_SUPABASE_URL || "";
+    const clientKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || "";
+    const supabase = clientUrl && clientKey ? createClient(clientUrl, clientKey) : null;
 
     const fallbackVideos = [
       {
@@ -718,6 +694,10 @@ const metaImage = rawArticleImage || "/images/mosque-hero.webp";
     }
 
     async function loadYoutubeVideosFromDb() {
+      if (!supabase) {
+        renderYoutubePlaylist(fallbackVideos);
+        return;
+      }
       const { data, error } = await supabase
         .from("youtube_videos")
         .select("*")
@@ -929,6 +909,12 @@ const metaImage = rawArticleImage || "/images/mosque-hero.webp";
       const params = new URLSearchParams(window.location.search);
       const requestedId = params.get("artikel");
 
+      if (!supabase) {
+        if (container) container.innerHTML = `<div class="notice" style="grid-column: 1 / -1;">Konfigurasi Supabase belum tersedia.</div>`;
+        if (khutbahEl) khutbahEl.innerHTML = `<div class="notice" style="grid-column: 1 / -1;">Konfigurasi Supabase belum tersedia.</div>`;
+        return;
+      }
+
       const { data: rawData, error } = await supabase
         .from("articles")
         .select("*")
@@ -1006,4 +992,3 @@ const metaImage = rawArticleImage || "/images/mosque-hero.webp";
     fetchArticles();
   </script>
 </BaseLayout>
-
