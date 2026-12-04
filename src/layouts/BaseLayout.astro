@@ -11,7 +11,7 @@ const siteOrigin = 'https://masjidsabilurrohman.or.id';
 const fullTitle = `${title} â€” Masjid Sabilurrohman Kauman Wiradesa`;
 const ogImageUrl = image.startsWith('http') ? image : `${siteOrigin}${image.startsWith('/') ? '' : '/'}${image}`;
 const currentSearch = Astro.url.search || "";
-const canonicalUrl = `\\\`;
+const canonicalUrl = `${siteOrigin}${currentPath}${currentSearch}`;
 
 const navItems = [
   { href: '/', label: 'Beranda' },
@@ -511,3 +511,4 @@ const navItems = [
 </style>
 </body>
 </html>
+
