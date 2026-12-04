@@ -1,7 +1,33 @@
 ﻿---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { supabase } from "../lib/supabase.js";
+
+export const prerender = false;
+
+const requestedArtikelId = Astro.url.searchParams.get("artikel")?.trim() || "";
+
+let sharedArticle: any = null;
+if (requestedArtikelId) {
+  const { data } = await supabase
+    .from("articles")
+    .select("*")
+    .eq("id", requestedArtikelId)
+    .maybeSingle();
+  sharedArticle = data || null;
+}
+
+const metaTitle = sharedArticle?.title
+  ? `${sharedArticle.title} — Masjid Sabilurrohman`
+  : "Dakwah & Artikel";
+
+const metaDescription = sharedArticle?.content
+  ? String(sharedArticle.content).replace(/\s+/g, " ").trim().slice(0, 155)
+  : "Kegiatan dakwah, khutbah Jumat, dan pengajian Masjid Sabilurrohman Kauman Wiradesa.";
+
+const rawArticleImage = String(sharedArticle?.image_url || "").trim();
+const metaImage = rawArticleImage || "/images/mosque-hero.webp";
 ---
-<BaseLayout title="Dakwah & Artikel" description="Kegiatan dakwah, khutbah Jumat, dan pengajian Masjid Sabilurrohman Kauman Wiradesa.">
+<BaseLayout title={metaTitle} description={metaDescription} image={metaImage}>
   <style>
     .portal-articles-section {
       margin-top: 2.25rem;
