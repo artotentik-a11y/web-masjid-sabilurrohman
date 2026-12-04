@@ -583,4 +583,38 @@ if (supabaseUrl && supabaseAnonKey) {
   </div>
 </section>
 
+
+<script>
+(function () {
+  const storageKey = "mtq_santri_gallery_items_v1";
+  const grid = document.querySelector("#galeri-kegiatan-santri div[style*='repeat(auto-fit']");
+  if (!grid) return;
+
+  function renderCards(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    grid.innerHTML = list.map(function (item) {
+      const tag = (item.tag || "Kegiatan Santri").replace(/</g, "&lt;");
+      const title = (item.title || "Dokumentasi Santri MTQ").replace(/</g, "&lt;");
+      const desc = (item.description || "").replace(/</g, "&lt;");
+      const img = (item.image_url || "/images/logo-mtq.png").replace(/"/g, "&quot;");
+      return `<article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,0.22);display:flex;flex-direction:column;">
+        <img src="${img}" alt="${title}" style="width:100%;height:190px;object-fit:cover;display:block;background:#e2e8f0;" />
+        <div style="padding:1rem 1.1rem;display:flex;flex-direction:column;gap:0.35rem;flex:1;">
+          <span style="display:inline-block;align-self:flex-start;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0b4a8b;background:#eff6ff;padding:0.22rem 0.6rem;border-radius:999px;">${tag}</span>
+          <h4 style="margin:0.15rem 0 0;font-size:1rem;font-weight:800;color:#0f172a;line-height:1.35;">${title}</h4>
+          <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#475569;">${desc}</p>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  try {
+    const cached = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (Array.isArray(cached) && cached.length) {
+      renderCards(cached);
+    }
+  } catch (_) {}
+})();
+</script>
+
 </BaseLayout>
