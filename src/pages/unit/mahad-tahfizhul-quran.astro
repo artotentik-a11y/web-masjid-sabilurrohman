@@ -116,7 +116,11 @@ if (supabaseUrl && supabaseAnonKey) {
     <section class="mahad-hero">
       <div class="mahad-container">
         <div class="mahad-breadcrumb">
-          <a href="/unit/mahad-tahfizhul-quran/donasi">Beranda</a>
+          <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+        <button type="button" id="btn-santri-prev" aria-label="Geser galeri ke kiri" style="width:36px;height:36px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-weight:800;font-size:1rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">&#8592;</button>
+        <button type="button" id="btn-santri-next" aria-label="Geser galeri ke kanan" style="width:36px;height:36px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-weight:800;font-size:1rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">&#8594;</button>
+        <a href="/unit/mahad-tahfizhul-quran/donasi">Beranda</a>
+      </div>
           <span>/</span>
           <a href="/unit">Unit</a>
           <span>/</span>
@@ -546,8 +550,8 @@ if (supabaseUrl && supabaseAnonKey) {
       </a>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;">
-      <article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,0.22);display:flex;flex-direction:column;">
+    <div id="santri-gallery-track" style="display:flex;gap:1rem;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding-bottom:0.5rem;scrollbar-width:thin;">
+      <article style="flex:0 0 270px;max-width:82vw;scroll-snap-align:start;background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,0.22);display:flex;flex-direction:column;">
         <img src="/images/ablution.webp" alt="Setoran & Bimbingan Hafalan Al-Qur&apos;an" style="width:100%;height:190px;object-fit:cover;display:block;background:#e2e8f0;" />
         <div style="padding:1rem 1.1rem;display:flex;flex-direction:column;gap:0.35rem;flex:1;">
           <span style="display:inline-block;align-self:flex-start;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0b4a8b;background:#eff6ff;padding:0.22rem 0.6rem;border-radius:999px;">Halaqah & Tahfidz</span>
@@ -555,7 +559,7 @@ if (supabaseUrl && supabaseAnonKey) {
           <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#475569;">Pendampingan setoran hafalan harian bersama asatidz dan musyrif di lingkungan Ma&apos;had.</p>
         </div>
       </article>
-      <article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,0.22);display:flex;flex-direction:column;">
+      <article style="flex:0 0 270px;max-width:82vw;scroll-snap-align:start;background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,0.22);display:flex;flex-direction:column;">
         <img src="/images/community-service.webp" alt="Penguatan Bacaan & Muraja&apos;ah Terstruktur" style="width:100%;height:190px;object-fit:cover;display:block;background:#e2e8f0;" />
         <div style="padding:1rem 1.1rem;display:flex;flex-direction:column;gap:0.35rem;flex:1;">
           <span style="display:inline-block;align-self:flex-start;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0b4a8b;background:#eff6ff;padding:0.22rem 0.6rem;border-radius:999px;">Tahsin & Muraja'ah</span>
@@ -563,7 +567,7 @@ if (supabaseUrl && supabaseAnonKey) {
           <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#475569;">Menjaga ketepatan makhraj, tajwid, dan kelancaran hafalan melalui muraja&apos;ah rutin.</p>
         </div>
       </article>
-      <article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,0.22);display:flex;flex-direction:column;">
+      <article style="flex:0 0 270px;max-width:82vw;scroll-snap-align:start;background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,0.22);display:flex;flex-direction:column;">
         <img src="/images/digital-info.webp" alt="Shalat Berjamaah & Pembinaan Karakter" style="width:100%;height:190px;object-fit:cover;display:block;background:#e2e8f0;" />
         <div style="padding:1rem 1.1rem;display:flex;flex-direction:column;gap:0.35rem;flex:1;">
           <span style="display:inline-block;align-self:flex-start;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0b4a8b;background:#eff6ff;padding:0.22rem 0.6rem;border-radius:999px;">Pembiasaan Adab</span>
@@ -571,7 +575,7 @@ if (supabaseUrl && supabaseAnonKey) {
           <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#475569;">Membiasakan disiplin ibadah, adab harian, dan kebersamaan santri di Masjid Sabilurrohman.</p>
         </div>
       </article>
-      <article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,0.22);display:flex;flex-direction:column;">
+      <article style="flex:0 0 270px;max-width:82vw;scroll-snap-align:start;background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,0.22);display:flex;flex-direction:column;">
         <img src="/images/garden.webp" alt="Belajar Malam & Kehidupan Santri" style="width:100%;height:190px;object-fit:cover;display:block;background:#e2e8f0;" />
         <div style="padding:1rem 1.1rem;display:flex;flex-direction:column;gap:0.35rem;flex:1;">
           <span style="display:inline-block;align-self:flex-start;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0b4a8b;background:#eff6ff;padding:0.22rem 0.6rem;border-radius:999px;">Kegiatan Asrama</span>
@@ -587,17 +591,35 @@ if (supabaseUrl && supabaseAnonKey) {
 <script>
 (function () {
   const storageKey = "mtq_santri_gallery_items_v1";
-  const grid = document.querySelector("#galeri-kegiatan-santri div[style*='repeat(auto-fit']");
-  if (!grid) return;
+  const track = document.getElementById("santri-gallery-track") || document.querySelector("#galeri-kegiatan-santri div[style*='overflow-x:auto']") || document.querySelector("#galeri-kegiatan-santri div[style*='repeat(auto-fit']");
+  const prevBtn = document.getElementById("btn-santri-prev");
+  const nextBtn = document.getElementById("btn-santri-next");
+  if (!track) return;
+
+  function applySliderStyles() {
+    track.style.display = "flex";
+    track.style.flexDirection = "row";
+    track.style.gap = "1rem";
+    track.style.overflowX = "auto";
+    track.style.scrollBehavior = "smooth";
+    track.style.scrollSnapType = "x mandatory";
+    track.style.paddingBottom = "0.5rem";
+
+    Array.from(track.children).forEach(function (card) {
+      card.style.flex = "0 0 270px";
+      card.style.maxWidth = "82vw";
+      card.style.scrollSnapAlign = "start";
+    });
+  }
 
   function renderCards(list) {
     if (!Array.isArray(list) || !list.length) return;
-    grid.innerHTML = list.map(function (item) {
+    track.innerHTML = list.map(function (item) {
       const tag = (item.tag || "Kegiatan Santri").replace(/</g, "&lt;");
       const title = (item.title || "Dokumentasi Santri MTQ").replace(/</g, "&lt;");
       const desc = (item.description || "").replace(/</g, "&lt;");
       const img = (item.image_url || "/images/logo-mtq.png").replace(/"/g, "&quot;");
-      return `<article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,0.22);display:flex;flex-direction:column;">
+      return `<article style="flex:0 0 270px;max-width:82vw;scroll-snap-align:start;background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,0.22);display:flex;flex-direction:column;">
         <img src="${img}" alt="${title}" style="width:100%;height:190px;object-fit:cover;display:block;background:#e2e8f0;" />
         <div style="padding:1rem 1.1rem;display:flex;flex-direction:column;gap:0.35rem;flex:1;">
           <span style="display:inline-block;align-self:flex-start;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0b4a8b;background:#eff6ff;padding:0.22rem 0.6rem;border-radius:999px;">${tag}</span>
@@ -606,14 +628,26 @@ if (supabaseUrl && supabaseAnonKey) {
         </div>
       </article>`;
     }).join("");
+    applySliderStyles();
   }
+
+  prevBtn?.addEventListener("click", function () {
+    track.scrollBy({ left: -300, behavior: "smooth" });
+  });
+
+  nextBtn?.addEventListener("click", function () {
+    track.scrollBy({ left: 300, behavior: "smooth" });
+  });
 
   try {
     const cached = JSON.parse(localStorage.getItem(storageKey) || "null");
     if (Array.isArray(cached) && cached.length) {
       renderCards(cached);
+      return;
     }
   } catch (_) {}
+
+  applySliderStyles();
 })();
 </script>
 
