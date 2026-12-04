@@ -1,16 +1,17 @@
----
+﻿---
 // src/layouts/BaseLayout.astro
 const {
   title = 'Masjid Sabilurrohman',
-  description = 'Website resmi Masjid Sabilurrohman Kauman Wiradesa. Pusat ibadah, dakwah, pendidikan Al-Qur’an, dan pemberdayaan umat.',
+  description = 'Website resmi Masjid Sabilurrohman Kauman Wiradesa. Pusat ibadah, dakwah, pendidikan Al-Qurâ€™an, dan pemberdayaan umat.',
   image = '/images/mosque-hero.webp'
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 const siteOrigin = 'https://masjidsabilurrohman.or.id';
-const fullTitle = `${title} — Masjid Sabilurrohman Kauman Wiradesa`;
+const fullTitle = `${title} â€” Masjid Sabilurrohman Kauman Wiradesa`;
 const ogImageUrl = image.startsWith('http') ? image : `${siteOrigin}${image.startsWith('/') ? '' : '/'}${image}`;
-const canonicalUrl = `${siteOrigin}${currentPath}`;
+const currentSearch = Astro.url.search || "";
+const canonicalUrl = `\\\`;
 
 const navItems = [
   { href: '/', label: 'Beranda' },
@@ -426,7 +427,7 @@ const navItems = [
         <img src="/images/logo-sabilurrohman.png" alt="Logo Masjid Sabilurrohman" class="brand-logo" />
         <div class="brand-text">
           <strong>Masjid Sabilurrohman</strong>
-          <span>Kauman · Wiradesa · Pekalongan</span>
+          <span>Kauman Â· Wiradesa Â· Pekalongan</span>
         </div>
       </a>
       <nav class="main-nav">
