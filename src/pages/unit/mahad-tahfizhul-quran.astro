@@ -1,39 +1,39 @@
----
+﻿---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { createClient } from '@supabase/supabase-js';
 
 export const prerender = false;
 
 const DEFAULT_PROFILE = {
-  badge: 'Unit Pendidikan Al-Qur’an • Kauman, Wiradesa',
-  title: 'Ma’had Tahfizhul Qur’an Sabilurrohman',
-  lead: 'Pusat pembinaan hafalan Al-Qur’an, tahsin bacaan, muraja’ah terstruktur, dan pembentukan adab Qur’ani di lingkungan Masjid Sabilurrohman Kauman–Wiradesa, Pekalongan.',
-  highlight_kicker: 'Ekosistem Ma’had',
+  badge: 'Unit Pendidikan Al-Qurâ€™an â€¢ Kauman, Wiradesa',
+  title: 'Maâ€™had Tahfizhul Qurâ€™an Sabilurrohman',
+  lead: 'Pusat pembinaan hafalan Al-Qurâ€™an, tahsin bacaan, murajaâ€™ah terstruktur, dan pembentukan adab Qurâ€™ani di lingkungan Masjid Sabilurrohman Kaumanâ€“Wiradesa, Pekalongan.',
+  highlight_kicker: 'Ekosistem Maâ€™had',
   highlight_title: 'Ruang Tumbuh Hafalan & Adab',
-  highlight_desc: 'Dirancang khusus untuk menghimpun seluruh informasi program, jadwal harian, profil pembinaan, serta layanan santri dan wali santri Ma’had Tahfizhul Qur’an Sabilurrohman dalam satu halaman terpadu.',
+  highlight_desc: 'Dirancang khusus untuk menghimpun seluruh informasi program, jadwal harian, profil pembinaan, serta layanan santri dan wali santri Maâ€™had Tahfizhul Qurâ€™an Sabilurrohman dalam satu halaman terpadu.',
   highlight_points: [
-    'Halaqah tahfidz & muraja’ah terarah',
+    'Halaqah tahfidz & murajaâ€™ah terarah',
     'Pembiasaan sholat berjamaah & adab harian',
     'Terhubung dengan agenda & layanan Masjid Sabilurrohman',
   ],
   pillars: [
     {
-      title: 'Profil & Visi Ma’had',
-      text: 'Menyelenggarakan pendidikan tahfizhul Qur’an yang terarah, ramah, dan berakar pada nilai-nilai keislaman di lingkungan Masjid Sabilurrohman Kauman, Wiradesa.',
+      title: 'Profil & Visi Maâ€™had',
+      text: 'Menyelenggarakan pendidikan tahfizhul Qurâ€™an yang terarah, ramah, dan berakar pada nilai-nilai keislaman di lingkungan Masjid Sabilurrohman Kauman, Wiradesa.',
     },
     {
       title: 'Pengasuh & Asatidz',
-      text: 'Dibina oleh jajaran pengasuh dan asatidz/musyrif yang mendampingi proses tahsin, ziyadah, muraja’ah, serta pembentukan karakter santri.',
+      text: 'Dibina oleh jajaran pengasuh dan asatidz/musyrif yang mendampingi proses tahsin, ziyadah, murajaâ€™ah, serta pembentukan karakter santri.',
     },
     {
       title: 'Fasilitas & Lingkungan Belajar',
       text: 'Lingkungan masjid yang kondusif, ruang halaqah yang nyaman, serta dukungan ekosistem kegiatan ibadah dan dakwah Masjid Sabilurrohman.',
     },
   ],
-  rhythm_subtitle: 'Gambaran alur pembinaan harian santri yang menyelaraskan waktu ibadah, setoran/muraja’ah Al-Qur’an, dan istirahat.',
+  rhythm_subtitle: 'Gambaran alur pembinaan harian santri yang menyelaraskan waktu ibadah, setoran/murajaâ€™ah Al-Qurâ€™an, dan istirahat.',
   cta_kicker: 'LAYANAN SANTRI & WALI SANTRI',
-  cta_title: 'Pendaftaran & Konsultasi Ma’had',
-  cta_desc: 'Ingin menanyakan alur pendaftaran santri baru, penempatan halaqah, atau kunjungan silaturahmi ke Ma’had Tahfizhul Qur’an Sabilurrohman? Silakan hubungi pengurus melalui halaman kontak resmi masjid.',
+  cta_title: 'Pendaftaran & Konsultasi Maâ€™had',
+  cta_desc: 'Ingin menanyakan alur pendaftaran santri baru, penempatan halaqah, atau kunjungan silaturahmi ke Maâ€™had Tahfizhul Qurâ€™an Sabilurrohman? Silakan hubungi pengurus melalui halaman kontak resmi masjid.',
 };
 
 const DEFAULT_PROGRAMS = [
@@ -41,34 +41,34 @@ const DEFAULT_PROGRAMS = [
     badge: 'Tahfidz Inti',
     title: 'Halaqah Setoran & Ziyadah',
     description: 'Setoran hafalan baru secara tartil dan terukur dengan pendampingan musyrif/ustadz sesuai target capaian masing-masing santri.',
-    meta: 'Target terukur • Bimbingan personal',
+    meta: 'Target terukur â€¢ Bimbingan personal',
   },
   {
     badge: 'Penguatan Hafalan',
-    title: 'Muraja’ah & Sima’an Berkala',
-    description: 'Pengulangan hafalan lama secara konsisten agar mutqin, disertai sesi sima’an dan evaluasi hafalan per juz.',
-    meta: 'Mutqin & terjaga • Evaluasi rutin',
+    title: 'Murajaâ€™ah & Simaâ€™an Berkala',
+    description: 'Pengulangan hafalan lama secara konsisten agar mutqin, disertai sesi simaâ€™an dan evaluasi hafalan per juz.',
+    meta: 'Mutqin & terjaga â€¢ Evaluasi rutin',
   },
   {
     badge: 'Tahsin & Adab',
     title: 'Tahsin Tilawah & Pembinaan Adab',
-    description: 'Pembenahan makharijul huruf, sifatul huruf, dan hukum tajwid yang dipadukan dengan penanaman adab penghafal Al-Qur’an.',
-    meta: 'Sanad & adab • Akhlak Qur’ani',
+    description: 'Pembenahan makharijul huruf, sifatul huruf, dan hukum tajwid yang dipadukan dengan penanaman adab penghafal Al-Qurâ€™an.',
+    meta: 'Sanad & adab â€¢ Akhlak Qurâ€™ani',
   },
   {
     badge: 'Kaderisasi',
     title: 'Kajian Keislaman & Bina Pribadi',
-    description: 'Pendampingan ibadah harian, fiqih praktis, dan pembiasaan karakter mandiri sebagai generasi Qur’ani di tengah masyarakat.',
-    meta: 'Pembiasaan harian • Berkarakter',
+    description: 'Pendampingan ibadah harian, fiqih praktis, dan pembiasaan karakter mandiri sebagai generasi Qurâ€™ani di tengah masyarakat.',
+    meta: 'Pembiasaan harian â€¢ Berkarakter',
   },
 ];
 
 const DEFAULT_RHYTHM = [
-  { time_range: '04:00 – 06:00 WIB', activity: 'Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh' },
-  { time_range: '07:30 – 11:30 WIB', activity: 'Setoran Ziyadah / Tahsin & Muraja’ah Terbimbing' },
-  { time_range: '11:30 – 13:00 WIB', activity: 'Sholat Dzuhur Berjamaah, Makan Siang & Istirahat' },
-  { time_range: '15:00 – 17:30 WIB', activity: 'Muraja’ah Mandiri / Kelompok & Persiapan Sore' },
-  { time_range: '17:45 – 20:30 WIB', activity: 'Sholat Maghrib, Muraja’ah / Tadarus, Sholat Isya & Kajian' },
+  { time_range: '04:00 â€“ 06:00 WIB', activity: 'Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh' },
+  { time_range: '07:30 â€“ 11:30 WIB', activity: 'Setoran Ziyadah / Tahsin & Murajaâ€™ah Terbimbing' },
+  { time_range: '11:30 â€“ 13:00 WIB', activity: 'Sholat Dzuhur Berjamaah, Makan Siang & Istirahat' },
+  { time_range: '15:00 â€“ 17:30 WIB', activity: 'Murajaâ€™ah Mandiri / Kelompok & Persiapan Sore' },
+  { time_range: '17:45 â€“ 20:30 WIB', activity: 'Sholat Maghrib, Murajaâ€™ah / Tadarus, Sholat Isya & Kajian' },
 ];
 
 let profile = { ...DEFAULT_PROFILE };
@@ -120,7 +120,7 @@ if (supabaseUrl && supabaseAnonKey) {
           <span>/</span>
           <a href="/unit">Unit</a>
           <span>/</span>
-          <span>Ma’had Tahfizhul Qur’an</span>
+          <span>Maâ€™had Tahfizhul Qurâ€™an</span>
         </div>
 
         <div class="mahad-hero-grid">
@@ -130,7 +130,7 @@ if (supabaseUrl && supabaseAnonKey) {
             <p class="mahad-lead">{profile.lead}</p>
             <div class="mahad-hero-actions">
               <a href="#pendaftaran" class="btn-orange">Informasi &amp; Pendaftaran Santri</a>
-              <a href="/infaq" class="btn-ghost">Dukung Infaq &amp; Operasional Ma’had</a>
+              <a href="/infaq" class="btn-ghost">Dukung Infaq &amp; Operasional Maâ€™had</a>
             </div>
           </div>
 
@@ -210,7 +210,7 @@ if (supabaseUrl && supabaseAnonKey) {
           <h2>{profile.cta_title}</h2>
           <p>{profile.cta_desc}</p>
           <div class="cta-actions">
-            <a href="/kontak" class="btn-orange">Hubungi Pengurus Ma’had</a>
+            <a href="/kontak" class="btn-orange">Hubungi Pengurus Maâ€™had</a>
             <a href="/agenda" class="btn-outline-blue">Lihat Agenda Masjid</a>
           </div>
         </aside>
@@ -530,4 +530,26 @@ if (supabaseUrl && supabaseAnonKey) {
       border: 1px solid #bfdbfe;
     }
   </style>
+
+  <section style="max-width: 1152px; margin: 2.5rem auto; padding: 0 1.25rem;">
+    <div style="background: linear-gradient(135deg, #0d3b6e 0%, #0f5c57 100%); color: #ffffff; border-radius: 20px; padding: 1.75rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; box-shadow: 0 14px 28px -14px rgba(13, 59, 110, 0.45); border: 1px solid rgba(255, 255, 255, 0.14);">
+      <div style="max-width: 720px;">
+        <span style="display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fde68a; background: rgba(255, 255, 255, 0.12); padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 0.65rem;">
+          Program Santri &amp; Ma&apos;had
+        </span>
+        <h2 style="margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.25; color: #ffffff;">
+          Donasi MTQ Sabilurrohman
+        </h2>
+        <p style="margin: 0.45rem 0 0; font-size: 0.92rem; line-height: 1.6; color: #e2e8f0;">
+          Dukung Jumat Berkah Santri, Token Listrik Asrama, dan Beras Santri dengan pendaftaran donatur dan galeri kegiatan.
+        </p>
+      </div>
+      <a
+        href="/donasi-mtq"
+        style="display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.35rem; border-radius: 12px; background: #ea6c1b; color: #ffffff; font-size: 0.9rem; font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 8px 16px -8px rgba(234, 108, 27, 0.65);"
+      >
+        Buka Halaman Donasi MTQ &rarr;
+      </a>
+    </div>
+  </section>
 </BaseLayout>
