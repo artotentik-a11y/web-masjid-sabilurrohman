@@ -774,14 +774,15 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
 </script>
 
       
-      <section class="adm-card" id="adm-santri-gallery-card" style="margin-top:1.5rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:1.35rem;">
+      
+      <section class="adm-card" id="adm-santri-gallery-card" style="max-width:1120px;margin:1.5rem auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:1.35rem;box-sizing:border-box;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:1rem;">
           <div>
             <span style="display:inline-block;font-size:0.7rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:#0b4a8b;background:#eff6ff;padding:0.22rem 0.65rem;border-radius:999px;">Khusus Halaman Ma&apos;had</span>
             <h2 style="margin:0.35rem 0 0;font-size:1.15rem;font-weight:800;color:#0f172a;">Edit Galeri Foto Kegiatan Santri MTQ</h2>
             <p style="margin:0.2rem 0 0;font-size:0.84rem;color:#475569;">Ubah foto, kategori, judul, dan keterangan kegiatan santri di sini (tidak mengubah galeri utama website masjid).</p>
           </div>
-          <button type="button" id="btn-add-santri-gallery" style="padding:0.5rem 0.9rem;border-radius:10px;border:none;background:#ea6c1b;color:#ffffff;font-weight:700;font-size:0.84rem;cursor:pointer;">
+          <button type="button" id="btn-add-santri-gallery" style="padding:0.5rem 0.95rem;border-radius:10px;border:none;background:#ea6c1b;color:#ffffff;font-weight:700;font-size:0.84rem;cursor:pointer;">
             + Tambah Foto Santri
           </button>
         </div>
@@ -790,21 +791,6 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
       </section>
 
 
-<style>
-  /* Jaga tinggi footer agar tidak membengkak di halaman admin Ma'had */
-  footer { min-height: auto !important; padding-top: 2rem !important; padding-bottom: 1.5rem !important; }
-  .sg-box { border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.95rem 1rem; background: #f8fafc; display: grid; gap: 0.65rem; }
-  .sg-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
-  .sg-thumb-wrap { display: flex; align-items: center; gap: 0.65rem; }
-  .sg-thumb { width: 54px; height: 40px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; }
-  .sg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.65rem; }
-  .sg-label { display: grid; gap: 0.25rem; font-size: 0.8rem; font-weight: 700; color: #334155; }
-  .sg-input { width: 100%; box-sizing: border-box; padding: 0.5rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; color: #0f172a; font-size: 0.88rem; font-weight: 400; }
-  .sg-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
-  .sg-btn-pick { padding: 0.42rem 0.75rem; border-radius: 8px; border: 1px solid #93c5fd; background: #eff6ff; color: #0b4a8b; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-  .sg-btn-save { padding: 0.45rem 0.85rem; border-radius: 8px; border: none; background: #15803d; color: #ffffff; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-  .sg-btn-del { padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px solid #fca5a5; background: #fef2f2; color: #b91c1c; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-</style>
 <script>
 (function () {
   const STORAGE_KEY = "mtq_santri_gallery_items_v1";
@@ -881,7 +867,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
     reader.onload = function (ev) {
       const img = new Image();
       img.onload = function () {
-        const maxW = 840;
+        const maxW = 800;
         let w = img.width || 800;
         let h = img.height || 600;
         if (w > maxW) {
@@ -897,7 +883,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
           return;
         }
         ctx.drawImage(img, 0, 0, w, h);
-        cb(canvas.toDataURL("image/jpeg", 0.76));
+        cb(canvas.toDataURL("image/jpeg", 0.75));
       };
       img.onerror = function () { cb(ev.target.result); };
       img.src = ev.target.result;
@@ -910,35 +896,47 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
     if (!listEl) return;
     listEl.innerHTML = "";
 
+    const boxStyle = "border:1px solid #cbd5e1;border-radius:12px;padding:1rem;background:#f8fafc;display:grid;gap:0.75rem;box-sizing:border-box;";
+    const headStyle = "display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;";
+    const thumbWrapStyle = "display:flex;align-items:center;gap:0.75rem;min-width:0;";
+    const thumbStyle = "width:64px;height:48px;min-width:64px;max-width:64px;min-height:48px;max-height:48px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;background:#ffffff;display:block;";
+    const gridStyle = "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;";
+    const labelStyle = "display:grid;gap:0.3rem;font-size:0.82rem;font-weight:700;color:#1e293b;";
+    const inputStyle = "width:100%;box-sizing:border-box;padding:0.55rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;color:#0f172a;font-size:0.88rem;font-weight:400;";
+    const actionsStyle = "display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:flex-end;";
+    const pickBtnStyle = "padding:0.45rem 0.8rem;border-radius:8px;border:1px solid #93c5fd;background:#eff6ff;color:#0b4a8b;font-weight:700;font-size:0.8rem;cursor:pointer;";
+    const saveBtnStyle = "padding:0.48rem 0.9rem;border-radius:8px;border:none;background:#15803d;color:#ffffff;font-weight:700;font-size:0.82rem;cursor:pointer;";
+    const delBtnStyle = "padding:0.48rem 0.9rem;border-radius:8px;border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;font-weight:700;font-size:0.82rem;cursor:pointer;";
+
     items.forEach(function (item, idx) {
       const box = document.createElement("div");
-      box.className = "sg-box";
+      box.setAttribute("style", boxStyle);
       const isData = String(item.image_url || "").startsWith("data:image/");
       const infoSrc = isData ? "Foto dari perangkat (tersimpan)" : (item.image_url || "/images/logo-mtq.png");
 
       box.innerHTML =
-        '<div class="sg-head">' +
-          '<div class="sg-thumb-wrap">' +
-            '<img class="sg-thumb" src="' + esc(item.image_url || "/images/logo-mtq.png") + '" alt="Foto Santri #' + (idx + 1) + '" />' +
-            '<div>' +
-              '<strong style="font-size:0.88rem;color:#0f172a;display:block;">Foto Santri #' + (idx + 1) + '</strong>' +
-              '<span style="font-size:0.75rem;color:#64748b;">' + esc(infoSrc) + '</span>' +
+        '<div style="' + headStyle + '">' +
+          '<div style="' + thumbWrapStyle + '">' +
+            '<img src="' + esc(item.image_url || "/images/logo-mtq.png") + '" alt="Foto Santri #' + (idx + 1) + '" style="' + thumbStyle + '" />' +
+            '<div style="min-width:0;">' +
+              '<strong style="font-size:0.9rem;color:#0f172a;display:block;">Foto Santri #' + (idx + 1) + '</strong>' +
+              '<span style="font-size:0.75rem;color:#64748b;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px;">' + esc(infoSrc) + '</span>' +
             '</div>' +
           '</div>' +
           '<div>' +
             '<input type="file" accept="image/*" class="sg-file" style="display:none;" />' +
-            '<button type="button" class="sg-btn-pick">Pilih Foto (Komputer / HP)</button>' +
+            '<button type="button" class="sg-btn-pick" style="' + pickBtnStyle + '">Pilih Foto (Komputer / HP)</button>' +
           '</div>' +
         '</div>' +
-        '<div class="sg-grid">' +
-          '<label class="sg-label">Kategori / Tag<input type="text" class="sg-input sg-tag" value="' + esc(item.tag) + '" /></label>' +
-          '<label class="sg-label">Judul Kegiatan<input type="text" class="sg-input sg-title" value="' + esc(item.title) + '" /></label>' +
-          '<label class="sg-label">Path / URL Foto<input type="text" class="sg-input sg-img" value="' + esc(item.image_url) + '" placeholder="/images/santri-1.jpg" /></label>' +
+        '<div style="' + gridStyle + '">' +
+          '<label style="' + labelStyle + '">Kategori / Tag<input type="text" class="sg-tag" value="' + esc(item.tag) + '" style="' + inputStyle + '" /></label>' +
+          '<label style="' + labelStyle + '">Judul Kegiatan<input type="text" class="sg-title" value="' + esc(item.title) + '" style="' + inputStyle + '" /></label>' +
+          '<label style="' + labelStyle + '">Path / URL Foto<input type="text" class="sg-img" value="' + esc(item.image_url) + '" placeholder="/images/santri-1.jpg" style="' + inputStyle + '" /></label>' +
         '</div>' +
-        '<label class="sg-label">Keterangan Singkat<input type="text" class="sg-input sg-desc" value="' + esc(item.description) + '" /></label>' +
-        '<div class="sg-actions">' +
-          '<button type="button" class="sg-btn-save">Simpan Perubahan</button>' +
-          '<button type="button" class="sg-btn-del">Hapus</button>' +
+        '<label style="' + labelStyle + '">Keterangan Singkat<input type="text" class="sg-desc" value="' + esc(item.description) + '" style="' + inputStyle + '" /></label>' +
+        '<div style="' + actionsStyle + '">' +
+          '<button type="button" class="sg-btn-save" style="' + saveBtnStyle + '">Simpan Perubahan</button>' +
+          '<button type="button" class="sg-btn-del" style="' + delBtnStyle + '">Hapus</button>' +
         '</div>';
 
       const fileEl = box.querySelector(".sg-file");
