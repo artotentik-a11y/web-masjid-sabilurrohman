@@ -1,5 +1,5 @@
 ﻿---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 <BaseLayout title="Dakwah & Artikel" description="Kegiatan dakwah, khutbah Jumat, dan pengajian Masjid Sabilurrohman Kauman Wiradesa.">
   <style>
@@ -19,7 +19,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     .portal-section-title {
       font-size: 1.35rem;
       font-weight: 800;
-      color: #0f172a;
+      color: #0d3b6e;
+      border-left: 4px solid #ea6c1b;
+      padding-left: 0.75rem;
       margin: 0;
     }
     .portal-section-sub {
@@ -131,7 +133,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       gap: 0.85rem;
       flex-wrap: wrap;
     }
-
     .salman-yt-heading-wrap {
       text-align: center;
       margin-bottom: 1.5rem;
@@ -139,7 +140,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     .salman-yt-main-title {
       font-size: 1.5rem;
       font-weight: 800;
-      color: #0f172a;
+      color: #0d3b6e;
       margin: 0 0 0.25rem;
     }
     .salman-yt-sub-desc {
@@ -252,16 +253,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       object-fit: cover;
       display: block;
     }
-    .salman-yt-thumb-fb {
-      width: 74px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
     .salman-yt-item-title {
       font-size: 0.78rem;
       font-weight: 600;
@@ -323,7 +314,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     .article-headline {
       font-size: clamp(1.5rem, 3vw, 2.2rem);
       line-height: 1.22;
-      color: #0f172a;
+      color: #0d3b6e;
       margin: 0 0 0.85rem;
       font-weight: 800;
     }
@@ -369,9 +360,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       justify-content: center;
       gap: 0.4rem;
       padding: 0.55rem 0.9rem;
-      border-radius: 6px;
+      border-radius: 0.55rem;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       color: #fff;
       text-decoration: none;
       border: none;
@@ -382,10 +373,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       opacity: 0.92;
       transform: translateY(-1px);
     }
-    .share-fb { background: #3b5998; }
-    .share-tw { background: #55acee; }
-    .share-wa { background: #25d366; }
-    .share-copy { background: #334155; }
+    .share-fb { background: #15549a; }
+    .share-tw { background: #1e6fc4; }
+    .share-wa { background: #ea6c1b; }
+    .share-copy { background: #0f253e; }
     .article-content-body {
       white-space: pre-line;
       line-height: 1.8;
@@ -408,12 +399,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="article-reader-top">
           <nav class="article-breadcrumb" aria-label="Breadcrumb">
             <a href="/">Beranda</a>
-            <span>›</span>
+            <span>&rsaquo;</span>
             <a href="/dakwah" id="breadcrumbDakwahLink">Dakwah &amp; Artikel</a>
-            <span id="readerBreadcrumbCategory">› Publikasi</span>
+            <span id="readerBreadcrumbCategory">&rsaquo; Publikasi</span>
           </nav>
           <button type="button" id="closeArticleReaderBtn" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; padding:0.35rem 0.75rem; border-radius:6px; font-size:0.82rem; font-weight:600; cursor:pointer;">
-            ← Tutup artikel
+            &larr; Tutup artikel
           </button>
         </div>
 
@@ -422,12 +413,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="article-meta-bar">
           <div class="article-meta-left">
             <span>oleh <strong id="readerAuthor">Takmir Masjid</strong></span>
-            <span>—</span>
+            <span>&mdash;</span>
             <span id="readerDate"></span>
             <span id="readerCategoryBadge" class="unit-tag" style="margin-left:0.25rem;">Dakwah</span>
           </div>
           <button type="button" id="openFullModalBtn" class="text-link" style="background:none; border:none; cursor:pointer; padding:0; font-weight:600;">
-            Mode baca pop-up ↗
+            Mode baca pop-up &#8599;
           </button>
         </div>
 
@@ -438,7 +429,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             f Share on Facebook
           </a>
           <a id="shareTwLink" href="#" target="_blank" rel="noopener noreferrer" class="share-btn share-tw">
-            𝕏 Share on X
+            X Share on X
           </a>
           <a id="shareWaLink" href="#" target="_blank" rel="noopener noreferrer" class="share-btn share-wa">
             Share on WhatsApp
@@ -460,7 +451,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <span class="unit-tag">Pengajian rutin</span>
           <h2>Belajar agama, menguatkan kehidupan berjamaah.</h2>
           <p>Profil masjid mencatat pengajian Kitab Bulughul Maram, Himpunan Putusan Tarjih Muhammadiyah, PATLIKURAN, pengajian ibu-ibu Majelis Taklim, dan pengajian mingguan IPM Kauman.</p>
-          <a class="text-link" href="/agenda">Lihat daftar kegiatan →</a>
+          <a class="text-link" href="/agenda">Lihat daftar kegiatan &rarr;</a>
         </div>
       </article>
 
@@ -471,14 +462,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           Baca artikel kajian, naskah khutbah Jumat, atau simak dokumentasi video dakwah Masjid Sabilurrohman.
         </p>
         <div style="display:flex; gap:0.85rem; flex-wrap:wrap; margin-top:0.75rem;">
-          <a class="text-link" href="#daftar-artikel-dakwah">Artikel Dakwah →</a>
-          <a class="text-link" href="#kolom-khutbah-jumat">Khutbah Jumat →</a>
-          <a class="text-link" href="#video-youtube-masjid">Video YouTube →</a>
+          <a class="text-link" href="#daftar-artikel-dakwah">Artikel Dakwah &rarr;</a>
+          <a class="text-link" href="#kolom-khutbah-jumat">Khutbah Jumat &rarr;</a>
+          <a class="text-link" href="#video-youtube-masjid">Video YouTube &rarr;</a>
         </div>
       </aside>
     </div>
 
-    <!-- 1. Grid 2 Kolom Artikel & Materi Dakwah -->
     <div class="container portal-articles-section" id="daftar-artikel-dakwah">
       <div class="portal-section-header">
         <h2 class="portal-section-title">Artikel dan Materi Dakwah</h2>
@@ -490,7 +480,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
 
-    <!-- 2. Kolom Khusus Khutbah Jumat -->
     <div class="container portal-articles-section" id="kolom-khutbah-jumat">
       <div class="portal-section-header">
         <h2 class="portal-section-title">Khutbah Jumat</h2>
@@ -502,7 +491,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
 
-    <!-- 3. Video YouTube Masjid Sabilurrohman -->
     <div class="container portal-articles-section" id="video-youtube-masjid">
       <div class="salman-yt-heading-wrap">
         <h2 class="salman-yt-main-title">Tontonan Terbaru Sabilurrohman TV</h2>
@@ -521,7 +509,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             ></iframe>
           </div>
           <div class="salman-yt-active-title-row">
-            <span class="salman-yt-play-mark">▶</span>
+            <span class="salman-yt-play-mark">&#9654;</span>
             <strong id="ytActiveTitle" class="salman-yt-active-title">Ground Breaking MAHAD TAHFIZHUL QURAN SABILURROHMAN Kauman Wiradesa Pekalongan</strong>
           </div>
           <span id="ytActiveCaption" style="display:none;"></span>
@@ -531,17 +519,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <h3 class="salman-yt-side-title">Video Lainnya</h3>
           <div id="ytPlaylistContainer" class="salman-yt-list"></div>
           <a id="ytWatchExternalLink" href="https://www.youtube.com/watch?v=NYmAVubWrIs" target="_blank" rel="noopener noreferrer" class="salman-yt-more-btn">
-            Lihat Selengkapnya →
+            Lihat Selengkapnya &rarr;
           </a>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- Modal Baca Artikel Lengkap -->
   <div id="articleModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.7); z-index:99; align-items:center; justify-content:center; padding:1rem;">
     <div style="background:#fff; max-width:760px; width:100%; max-height:88vh; overflow-y:auto; border-radius:12px; padding:2rem; position:relative; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);">
-      <button id="closeArticleModal" style="float:right; background:#fee2e2; color:#dc2626; border:none; padding:0.4rem 0.85rem; border-radius:6px; font-weight:700; cursor:pointer;">Tutup ✕</button>
+      <button id="closeArticleModal" style="float:right; background:#fee2e2; color:#dc2626; border:none; padding:0.4rem 0.85rem; border-radius:6px; font-weight:700; cursor:pointer;">Tutup &#10005;</button>
       <span class="unit-tag" id="modalAuthor">Pemateri</span>
       <h2 id="modalTitle" style="margin:0.75rem 0 1rem; font-size:1.55rem;"></h2>
       <img id="modalImage" src="" alt="Foto artikel" style="display:none; width:100%; max-height:360px; object-fit:cover; border-radius:10px; margin-bottom:1.25rem;" />
@@ -550,29 +537,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </div>
 
   <script>
-    import { supabase } from '../lib/supabase.js';
+    import { supabase } from "../lib/supabase.js";
 
     const fallbackVideos = [
       {
-        youtube_id: 'NYmAVubWrIs',
-        title: 'Ground Breaking MAHAD TAHFIZHUL QURAN SABILURROHMAN Kauman Wiradesa Pekalongan',
-        caption: 'Dokumentasi kegiatan & kajian Masjid Sabilurrohman.'
+        youtube_id: "NYmAVubWrIs",
+        title: "Ground Breaking MAHAD TAHFIZHUL QURAN SABILURROHMAN Kauman Wiradesa Pekalongan",
+        caption: "Dokumentasi kegiatan & kajian Masjid Sabilurrohman."
       }
     ];
 
-    let loadedArticles = [];
-    let activeArticle = null;
-    const modal = document.getElementById('articleModal');
-    const readerSectionWrapper = document.getElementById('readerSectionWrapper');
+    let loadedArticles: any[] = [];
+    let activeArticle: any = null;
+    const modal = document.getElementById("articleModal");
+    const readerSectionWrapper = document.getElementById("readerSectionWrapper");
 
-    function isPublishedRow(row) {
+    function isPublishedRow(row: any): boolean {
       if (row.published === true || row.is_published === true) return true;
-      const st = String(row.status || row.publish_status || '').toLowerCase().trim();
-      return ['published', 'publish', 'terbit', 'diterbitkan', 'active', 'aktif'].includes(st);
+      const st = String(row.status || row.publish_status || "").toLowerCase().trim();
+      return ["published", "publish", "terbit", "diterbitkan", "active", "aktif"].includes(st);
     }
 
-    function extractYoutubeId(input) {
-      if (!input) return '';
+    function extractYoutubeId(input: unknown): string {
+      if (!input) return "";
       const trimmed = String(input).trim();
       if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
       const patterns = [
@@ -583,55 +570,55 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         const m = trimmed.match(re);
         if (m && m[1]) return m[1];
       }
-      return '';
+      return "";
     }
 
-    function renderYoutubePlaylist(videos) {
-      const playlistEl = document.getElementById('ytPlaylistContainer');
-      const iframeEl = document.getElementById('ytPlayerFrame');
-      const titleEl = document.getElementById('ytActiveTitle');
-      const captionEl = document.getElementById('ytActiveCaption');
-      const extLinkEl = document.getElementById('ytWatchExternalLink');
+    function renderYoutubePlaylist(videos: any[]) {
+      const playlistEl = document.getElementById("ytPlaylistContainer");
+      const iframeEl = document.getElementById("ytPlayerFrame") as HTMLIFrameElement | null;
+      const titleEl = document.getElementById("ytActiveTitle");
+      const captionEl = document.getElementById("ytActiveCaption");
+      const extLinkEl = document.getElementById("ytWatchExternalLink") as HTMLAnchorElement | null;
 
       const list = Array.isArray(videos) && videos.length > 0 ? videos : fallbackVideos;
       if (!playlistEl || list.length === 0) return;
 
-      const selectVideo = (idx) => {
+      const selectVideo = (idx: number) => {
         const vid = list[idx];
         if (!vid) return;
         const cleanId = extractYoutubeId(vid.youtube_id || vid.video_id || vid.youtube_url || vid.url || vid.id);
-        const targetId = cleanId || 'NYmAVubWrIs';
-        if (iframeEl) iframeEl.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(targetId);
-        if (titleEl) titleEl.textContent = vid.title || 'Video Masjid Sabilurrohman';
-        if (captionEl) captionEl.textContent = vid.caption || '';
-        if (extLinkEl) extLinkEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(targetId);
+        const targetId = cleanId || "NYmAVubWrIs";
+        if (iframeEl) iframeEl.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(targetId);
+        if (titleEl) titleEl.textContent = vid.title || "Video Masjid Sabilurrohman";
+        if (captionEl) captionEl.textContent = vid.caption || "";
+        if (extLinkEl) extLinkEl.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(targetId);
 
-        playlistEl.querySelectorAll('.salman-yt-item').forEach((btn, bIdx) => {
-          btn.classList.toggle('active', bIdx === idx);
+        playlistEl.querySelectorAll(".salman-yt-item").forEach((btn, bIdx) => {
+          btn.classList.toggle("active", bIdx === idx);
         });
       };
 
       playlistEl.replaceChildren();
       list.forEach((vid, idx) => {
         const cleanId = extractYoutubeId(vid.youtube_id || vid.video_id || vid.youtube_url || vid.url || vid.id);
-        const row = document.createElement('div');
-        row.setAttribute('role', 'button');
+        const row = document.createElement("div");
+        row.setAttribute("role", "button");
         row.tabIndex = 0;
-        row.className = 'salman-yt-item' + (idx === 0 ? ' active' : '');
+        row.className = "salman-yt-item" + (idx === 0 ? " active" : "");
         row.dataset.ytIndex = String(idx);
-        row.style.cssText = 'display:flex; flex-direction:row; align-items:center; gap:10px; width:100%; box-sizing:border-box; padding:6px; border-radius:8px; cursor:pointer; text-align:left;';
+        row.style.cssText = "display:flex; flex-direction:row; align-items:center; gap:10px; width:100%; box-sizing:border-box; padding:6px; border-radius:8px; cursor:pointer; text-align:left;";
 
-        const thumbBox = document.createElement('div');
-        thumbBox.className = 'salman-yt-thumb';
-        thumbBox.style.cssText = 'flex:0 0 76px; width:76px; min-width:76px; max-width:76px; height:44px; min-height:44px; max-height:44px; border-radius:5px; overflow:hidden; background:#0f172a; position:relative; display:flex; align-items:center; justify-content:center;';
+        const thumbBox = document.createElement("div");
+        thumbBox.className = "salman-yt-thumb";
+        thumbBox.style.cssText = "flex:0 0 76px; width:76px; min-width:76px; max-width:76px; height:44px; min-height:44px; max-height:44px; border-radius:5px; overflow:hidden; background:#0f172a; position:relative; display:flex; align-items:center; justify-content:center;";
 
         if (cleanId) {
-          const thumbImg = document.createElement('img');
-          thumbImg.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(cleanId) + '/mqdefault.jpg';
-          thumbImg.alt = vid.title || 'Thumbnail Video YouTube';
-          thumbImg.loading = 'lazy';
-          thumbImg.style.cssText = 'width:76px; height:44px; min-width:76px; min-height:44px; max-width:76px; max-height:44px; object-fit:cover; display:block;';
-          thumbImg.addEventListener('error', () => {
+          const thumbImg = document.createElement("img");
+          thumbImg.src = "https://i.ytimg.com/vi/" + encodeURIComponent(cleanId) + "/mqdefault.jpg";
+          thumbImg.alt = vid.title || "Thumbnail Video YouTube";
+          thumbImg.loading = "lazy";
+          thumbImg.style.cssText = "width:76px; height:44px; min-width:76px; min-height:44px; max-width:76px; max-height:44px; object-fit:cover; display:block;";
+          thumbImg.addEventListener("error", () => {
             thumbBox.innerHTML = '<span style="font-size:10px;font-weight:700;color:#e2e8f0;line-height:1;">TV</span>';
           });
           thumbBox.appendChild(thumbImg);
@@ -639,15 +626,314 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           thumbBox.innerHTML = '<span style="font-size:10px;font-weight:700;color:#e2e8f0;line-height:1;">TV</span>';
         }
 
-        const heading = document.createElement('div');
-        heading.className = 'salman-yt-item-title';
-        heading.style.cssText = 'flex:1; min-width:0; font-size:12.5px; font-weight:600; color:#1e293b; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;';
-        heading.textContent = vid.title || '';
+        const heading = document.createElement("div");
+        heading.className = "salman-yt-item-title";
+        heading.style.cssText = "flex:1; min-width:0; font-size:12.5px; font-weight:600; color:#1e293b; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;";
+        heading.textContent = vid.title || "";
 
         row.appendChild(thumbBox);
         row.appendChild(heading);
 
         const handleSelect = () => selectVideo(Number(row.dataset.ytIndex));
-        row.addEventListener('click', handleSelect);
-        row.addEventListener('keydown', (ev) => {
-          if (ev
+        row.addEventListener("click", handleSelect);
+        row.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            handleSelect();
+          }
+        });
+
+        playlistEl.appendChild(row);
+      });
+      selectVideo(0);
+    }
+
+    async function loadYoutubeVideosFromDb() {
+      const { data, error } = await supabase
+        .from("youtube_videos")
+        .select("*")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (!error && Array.isArray(data) && data.length > 0) {
+        const activeRows = data.filter((row: any) => row.is_active !== false);
+        renderYoutubePlaylist(activeRows.length > 0 ? activeRows : fallbackVideos);
+      } else {
+        renderYoutubePlaylist(fallbackVideos);
+      }
+    }
+
+    function getArticleShareUrl(article: any): string {
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      return `${baseUrl}?artikel=${encodeURIComponent(article.id)}`;
+    }
+
+    function updateShareLinks(article: any) {
+      const shareUrl = getArticleShareUrl(article);
+      const shareText = `${article.title} — Masjid Sabilurrohman`;
+      const encodedUrl = encodeURIComponent(shareUrl);
+      const encodedText = encodeURIComponent(shareText);
+
+      const fbLink = document.getElementById("shareFbLink") as HTMLAnchorElement | null;
+      const twLink = document.getElementById("shareTwLink") as HTMLAnchorElement | null;
+      const waLink = document.getElementById("shareWaLink") as HTMLAnchorElement | null;
+
+      if (fbLink) fbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+      if (twLink) twLink.href = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedText}`;
+      if (waLink) waLink.href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
+    }
+
+    function renderArticleInReader(item: any, shouldScroll = false) {
+      if (!item) return;
+      activeArticle = item;
+
+      const categoryLabel = item.category || item.topic || "Artikel Dakwah";
+      const formattedDate = item.created_at
+        ? new Date(item.created_at).toLocaleDateString("id-ID", { dateStyle: "long" })
+        : "";
+
+      const bcCat = document.getElementById("readerBreadcrumbCategory");
+      const rTitle = document.getElementById("readerTitle");
+      const rAuthor = document.getElementById("readerAuthor");
+      const rDate = document.getElementById("readerDate");
+      const rBadge = document.getElementById("readerCategoryBadge");
+      const rBody = document.getElementById("readerBody");
+      const readerImg = document.getElementById("readerImage") as HTMLImageElement | null;
+
+      if (bcCat) bcCat.textContent = `\u203a ${categoryLabel}`;
+      if (rTitle) rTitle.textContent = item.title || "Judul Artikel";
+      if (rAuthor) rAuthor.textContent = item.author_name || "Takmir Masjid";
+      if (rDate) rDate.textContent = formattedDate;
+      if (rBadge) rBadge.textContent = categoryLabel;
+      if (rBody) rBody.textContent = item.content || "";
+
+      if (readerImg) {
+        if (item.image_url) {
+          readerImg.src = item.image_url;
+          readerImg.alt = item.title || "Foto artikel";
+          readerImg.style.display = "block";
+        } else {
+          readerImg.style.display = "none";
+        }
+      }
+
+      updateShareLinks(item);
+      if (readerSectionWrapper) {
+        readerSectionWrapper.style.display = "block";
+        if (shouldScroll) {
+          readerSectionWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      document.querySelectorAll<HTMLElement>(".portal-news-card").forEach((card) => {
+        card.classList.toggle("active", card.dataset.articleId === String(item.id));
+      });
+
+      const nextUrl = `${window.location.pathname}?artikel=${encodeURIComponent(item.id)}`;
+      window.history.replaceState({}, "", nextUrl);
+    }
+
+    function closeArticleReader(event?: Event) {
+      if (event) event.preventDefault();
+      activeArticle = null;
+      if (readerSectionWrapper) {
+        readerSectionWrapper.style.display = "none";
+      }
+      document.querySelectorAll(".portal-news-card").forEach((card) => {
+        card.classList.remove("active");
+      });
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+
+    document.getElementById("breadcrumbDakwahLink")?.addEventListener("click", closeArticleReader);
+    document.getElementById("closeArticleReaderBtn")?.addEventListener("click", () => closeArticleReader());
+
+    function selectArticle(id: string | undefined, shouldScroll = true) {
+      if (!id) return;
+      const item = loadedArticles.find((a) => String(a.id) === String(id));
+      if (!item) return;
+      renderArticleInReader(item, shouldScroll);
+    }
+
+    function readArticle(id: string | undefined) {
+      if (!id) return;
+      const item = loadedArticles.find((a) => String(a.id) === String(id));
+      if (!item) return;
+      renderArticleInReader(item, false);
+
+      const mTitle = document.getElementById("modalTitle");
+      const mAuthor = document.getElementById("modalAuthor");
+      const mBody = document.getElementById("modalBody");
+      const modalImg = document.getElementById("modalImage") as HTMLImageElement | null;
+
+      if (mTitle) mTitle.textContent = item.title || "Judul Artikel";
+      if (mAuthor) {
+        mAuthor.textContent = `${item.author_name || "Takmir Masjid"}${item.created_at ? " \u00b7 " + new Date(item.created_at).toLocaleDateString("id-ID", { dateStyle: "long" }) : ""}`;
+      }
+      if (modalImg) {
+        if (item.image_url) {
+          modalImg.src = item.image_url;
+          modalImg.alt = item.title || "Foto artikel";
+          modalImg.style.display = "block";
+        } else {
+          modalImg.style.display = "none";
+        }
+      }
+      if (mBody) mBody.textContent = item.content || "";
+      if (modal) modal.style.display = "flex";
+    }
+
+    document.getElementById("openFullModalBtn")?.addEventListener("click", () => {
+      if (activeArticle) {
+        readArticle(activeArticle.id);
+      }
+    });
+
+    document.getElementById("copyShareLinkBtn")?.addEventListener("click", async () => {
+      if (!activeArticle) return;
+      const url = getArticleShareUrl(activeArticle);
+      const feedback = document.getElementById("copyFeedback");
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const tempInput = document.createElement("input");
+        tempInput.value = url;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      }
+      if (feedback) {
+        feedback.textContent = "Tautan disalin!";
+        setTimeout(() => { feedback.textContent = ""; }, 2500);
+      }
+    });
+
+    document.getElementById("closeArticleModal")?.addEventListener("click", () => {
+      if (modal) modal.style.display = "none";
+    });
+
+    function buildCardHtml(item: any, isKhutbah = false): string {
+      const rawCat = item.category || item.topic || (isKhutbah ? "Khutbah Jumat" : "Artikel Dakwah");
+      const formattedDate = item.created_at
+        ? new Date(item.created_at).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+          })
+        : "";
+      const contentStr = String(item.content || "");
+      const thumbHtml = item.image_url
+        ? `<img src="${item.image_url}" alt="${item.title}" loading="lazy" />`
+        : `<span class="portal-thumb-fallback">${isKhutbah ? "Khutbah<br/>Jumat" : "Masjid<br/>Sabilurrohman"}</span>`;
+
+      return `
+        <article class="portal-news-card" data-article-id="${item.id}">
+          <div class="portal-thumb-box">
+            ${thumbHtml}
+          </div>
+          <div class="portal-news-body">
+            <div class="portal-news-meta">
+              <span class="portal-cat-badge ${isKhutbah ? "khutbah" : ""}">${rawCat}</span>
+              ${formattedDate ? `<span class="portal-date-text">${formattedDate}</span>` : ""}
+            </div>
+            <h3 class="portal-news-title">${item.title}</h3>
+            <p class="portal-news-excerpt">
+              ${contentStr.substring(0, 105)}${contentStr.length > 105 ? "..." : ""}
+            </p>
+            <div class="portal-news-actions">
+              <button type="button" class="js-baca-artikel" data-id="${item.id}" style="background:none; border:none; padding:0; color:var(--primary, #0f766e); font-weight:700; cursor:pointer; font-size:0.86rem;">
+                Baca artikel &rarr;
+              </button>
+              <button type="button" class="js-popup-artikel" data-id="${item.id}" style="background:none; border:none; padding:0; color:#475569; font-weight:600; cursor:pointer; font-size:0.82rem;">
+                Pop-up
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    async function fetchArticles() {
+      const container = document.getElementById("articlesContainer");
+      const khutbahEl = document.getElementById("khutbahContainer");
+      const params = new URLSearchParams(window.location.search);
+      const requestedId = params.get("artikel");
+
+      const { data: rawData, error } = await supabase
+        .from("articles")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        if (container) container.innerHTML = `<div class="notice" style="grid-column: 1 / -1;">Gagal memuat artikel: ${error.message}</div>`;
+        if (khutbahEl) khutbahEl.innerHTML = `<div class="notice" style="grid-column: 1 / -1;">Gagal memuat naskah Khutbah Jumat.</div>`;
+        return;
+      }
+
+      let rows = Array.isArray(rawData) ? rawData : [];
+      const hasAnyPublishField = rows.some(
+        (r: any) => "published" in r || "is_published" in r || "status" in r || "publish_status" in r
+      );
+      if (hasAnyPublishField) {
+        rows = rows.filter(isPublishedRow);
+      }
+
+      if (requestedId && !rows.some((a: any) => String(a.id) === String(requestedId))) {
+        const { data: singleRow } = await supabase
+          .from("articles")
+          .select("*")
+          .eq("id", requestedId)
+          .maybeSingle();
+        if (singleRow) {
+          rows = [singleRow, ...rows];
+        }
+      }
+
+      if (rows.length === 0) {
+        if (container) container.innerHTML = `<div class="notice" style="grid-column: 1 / -1;">Belum ada artikel yang dipublikasikan. Silakan tambahkan melalui Dashboard Admin.</div>`;
+        if (khutbahEl) khutbahEl.innerHTML = `<div class="notice" style="grid-column: 1 / -1;">Belum ada naskah Khutbah Jumat. Tambahkan artikel dengan kategori atau judul bertema Khutbah Jumat melalui Dashboard Admin.</div>`;
+        return;
+      }
+
+      loadedArticles = rows;
+
+      const isKhutbahItem = (item: any) => {
+        const hay = `${item.category || ""} ${item.topic || ""} ${item.title || ""}`.toLowerCase();
+        return hay.includes("khutbah") || hay.includes("jumat") || hay.includes("jum'at");
+      };
+
+      const khutbahItems = rows.filter(isKhutbahItem);
+      const generalArticles = rows.filter((item: any) => !isKhutbahItem(item));
+
+      if (container) {
+        container.innerHTML = generalArticles.length > 0
+          ? generalArticles.map((item: any) => buildCardHtml(item, false)).join("")
+          : rows.map((item: any) => buildCardHtml(item, false)).join("");
+      }
+
+      if (khutbahEl) {
+        khutbahEl.innerHTML = khutbahItems.length > 0
+          ? khutbahItems.map((item: any) => buildCardHtml(item, true)).join("")
+          : `<div class="notice" style="grid-column: 1 / -1;">Belum ada naskah Khutbah Jumat. Saat menambahkan artikel baru di Dashboard Admin, gunakan kata "Khutbah Jumat" pada judul/kategori agar otomatis tampil di kolom ini.</div>`;
+      }
+
+      document.querySelectorAll<HTMLButtonElement>(".js-baca-artikel").forEach((btn) => {
+        btn.addEventListener("click", () => selectArticle(btn.dataset.id, true));
+      });
+      document.querySelectorAll<HTMLButtonElement>(".js-popup-artikel").forEach((btn) => {
+        btn.addEventListener("click", () => readArticle(btn.dataset.id));
+      });
+
+      if (requestedId) {
+        const targetArticle = rows.find((a: any) => String(a.id) === String(requestedId));
+        if (targetArticle) {
+          renderArticleInReader(targetArticle, true);
+        }
+      }
+    }
+
+    loadYoutubeVideosFromDb();
+    fetchArticles();
+  </script>
+</BaseLayout>
