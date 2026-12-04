@@ -1,5 +1,48 @@
 ﻿---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { createClient } from "@supabase/supabase-js";
+
+export const prerender = false;
+
+const sbUrl =
+  import.meta.env.PUBLIC_SUPABASE_URL ||
+  import.meta.env.SUPABASE_URL ||
+  process.env.PUBLIC_SUPABASE_URL ||
+  process.env.SUPABASE_URL ||
+  "";
+
+const sbKey =
+  import.meta.env.PUBLIC_SUPABASE_ANON_KEY ||
+  import.meta.env.SUPABASE_ANON_KEY ||
+  process.env.PUBLIC_SUPABASE_ANON_KEY ||
+  process.env.SUPABASE_ANON_KEY ||
+  "";
+
+const requestedArtikelId = Astro.url.searchParams.get("artikel")?.trim() || "";
+
+let sharedArticle: any = null;
+if (requestedArtikelId && sbUrl && sbKey) {
+  const serverSupabase = createClient(sbUrl, sbKey);
+  const { data } = await serverSupabase
+    .from("articles")
+    .select("*")
+    .eq("id", requestedArtikelId)
+    .maybeSingle();
+  sharedArticle = data || null;
+}
+
+const metaTitle = sharedArticle?.title
+  ? `${sharedArticle.title} — Masjid Sabilurrohman`
+  : "Dakwah & Artikel";
+
+const metaDescription = sharedArticle?.content
+  ? String(sharedArticle.content).replace(/\s+/g, " ").trim().slice(0, 155)
+  : "Kegiatan dakwah, khutbah Jumat, dan pengajian Masjid Sabilurrohman Kauman Wiradesa.";
+
+const rawArticleImage = String(sharedArticle?.image_url || "").trim();
+const metaImage = rawArticleImage || "/images/mosque-hero.webp";
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
 import { supabase } from "../lib/supabase.js";
 
 export const prerender = false;
@@ -963,3 +1006,4 @@ const metaImage = rawArticleImage || "/images/mosque-hero.webp";
     fetchArticles();
   </script>
 </BaseLayout>
+
