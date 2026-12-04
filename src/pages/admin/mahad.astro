@@ -770,25 +770,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
 
             if (typeof sbUrl === "string" && sbUrl && typeof headersJson === "function") {
               try {
-                const payload = {
-                  title: "[" + updatedItem.tag + "] " + updatedItem.title,
-                  description: updatedItem.description,
-                  image_url: updatedItem.image_url
-                };
-                if (updatedItem.id) payload.id = updatedItem.id;
-                const res = await fetch(sbUrl + "/rest/v1/galleries", {
-                  method: "POST",
-                  headers: headersJson({ Prefer: "resolution=merge-duplicates,return=representation" }),
-                  body: JSON.stringify(payload)
-                });
-                if (res.ok) {
-                  const rows = await res.json();
-                  if (Array.isArray(rows) && rows[0]?.id) {
-                    currentSantriGallery[idx].id = rows[0].id;
-                    saveLocalSantriGallery(currentSantriGallery);
-                  }
-                }
-              } catch (_) {}
+                // Disimpan khusus untuk halaman Ma'had (tidak menyentuh galeri umum masjid)
             }
             if (typeof showBanner === "function") {
               showBanner("Foto & keterangan kegiatan santri berhasil disimpan!", true);
@@ -818,34 +800,8 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
         });
       }
 
-      async function initSantriGalleryAdmin() {
+      function initSantriGalleryAdmin() {
         currentSantriGallery = loadLocalSantriGallery();
-        if (typeof sbUrl === "string" && sbUrl && typeof headersJson === "function") {
-          try {
-            const res = await fetch(sbUrl + "/rest/v1/galleries?select=*&order=created_at.desc&limit=12", {
-              headers: headersJson({})
-            });
-            if (res.ok) {
-              const rows = await res.json();
-              const santriRows = Array.isArray(rows)
-                ? rows.filter((r) => /santri|halaqah|tahfidz|muraja|mtq/i.test((r.title || "") + " " + (r.description || "")))
-                : [];
-              if (santriRows.length) {
-                currentSantriGallery = santriRows.map((r) => {
-                  const m = (r.title || "").match(/^[([^]]+)]s*(.*)$/);
-                  return {
-                    id: r.id,
-                    tag: m ? m[1] : "Kegiatan Santri",
-                    title: m ? m[2] : (r.title || "Dokumentasi Santri MTQ"),
-                    description: r.description || "",
-                    image_url: r.image_url || r.media_url || "/images/logo-mtq.png"
-                  };
-                });
-                saveLocalSantriGallery(currentSantriGallery);
-              }
-            }
-          } catch (_) {}
-        }
         renderSantriGalleryList();
       }
 
