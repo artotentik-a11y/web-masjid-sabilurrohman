@@ -770,53 +770,158 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
 
             if (typeof sbUrl === "string" && sbUrl && typeof headersJson === "function") {
               try {
-                // Disimpan khusus untuk halaman Ma'had (tidak menyentuh galeri umum masjid)
-            }
-            if (typeof showBanner === "function") {
-              showBanner("Foto & keterangan kegiatan santri berhasil disimpan!", true);
-            }
-          });
+                </script>
+</BaseLayout>
 
-          row.querySelector(".sg-del")?.addEventListener("click", async function () {
-            const targetId = currentSantriGallery[idx]?.id;
-            currentSantriGallery.splice(idx, 1);
-            saveLocalSantriGallery(currentSantriGallery);
-            renderSantriGalleryList();
+      <section class="adm-card" id="adm-santri-gallery-card" style="margin-top:1.5rem;background:#ffffff;border:1px solid #cbd5e1;border-radius:18px;padding:1.4rem;box-shadow:0 6px 18px -12px rgba(15,23,42,0.16);">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:1rem;">
+          <div>
+            <span style="display:inline-block;font-size:0.7rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:#0b4a8b;background:#eff6ff;padding:0.22rem 0.65rem;border-radius:999px;">Khusus Halaman Ma&apos;had</span>
+            <h2 style="margin:0.4rem 0 0;font-size:1.15rem;font-weight:800;color:#0f172a;">Edit Galeri Foto Kegiatan Santri MTQ</h2>
+            <p style="margin:0.2rem 0 0;font-size:0.84rem;color:#475569;">Ubah foto, kategori, judul, dan keterangan kegiatan santri di sini (tidak mengubah galeri utama website masjid).</p>
+          </div>
+          <button type="button" id="btn-add-santri-gallery" style="padding:0.52rem 0.95rem;border-radius:10px;border:none;background:#ea6c1b;color:#ffffff;font-weight:700;font-size:0.84rem;cursor:pointer;">
+            + Tambah Foto Santri
+          </button>
+        </div>
+        <div id="santri-gallery-status" style="display:none;margin-bottom:0.85rem;padding:0.65rem 0.9rem;border-radius:10px;font-size:0.84rem;font-weight:700;"></div>
+        <div id="santri-gallery-list" style="display:grid;gap:0.85rem;"></div>
+      </section>
 
-            if (targetId && typeof sbUrl === "string" && sbUrl && typeof headersJson === "function") {
-              try {
-                await fetch(sbUrl + "/rest/v1/galleries?id=eq." + encodeURIComponent(targetId), {
-                  method: "DELETE",
-                  headers: headersJson({})
-                });
-              } catch (_) {}
-            }
-            if (typeof showBanner === "function") {
-              showBanner("Item galeri santri dihapus.", true);
-            }
-          });
 
-          wrap.appendChild(row);
-        });
+<script>
+(function () {
+  const STORAGE_KEY = "mtq_santri_gallery_items_v1";
+  const DEFAULT_ITEMS = [
+    {
+      tag: "Halaqah & Tahfidz",
+      title: "Setoran & Bimbingan Hafalan Al-Qur'an",
+      image_url: "/images/logo-mtq.png",
+      description: "Pendampingan setoran hafalan harian bersama asatidz dan musyrif di lingkungan Ma'had."
+    },
+    {
+      tag: "Tahsin & Muraja'ah",
+      title: "Penguatan Bacaan & Muraja'ah Terstruktur",
+      image_url: "/images/logo-mtq.png",
+      description: "Menjaga ketepatan makhraj, tajwid, dan kelancaran hafalan melalui muraja'ah rutin."
+    },
+    {
+      tag: "Pembiasaan Adab",
+      title: "Shalat Berjamaah & Pembinaan Karakter",
+      image_url: "/images/logo-mtq.png",
+      description: "Membiasakan disiplin ibadah, adab harian, dan kebersamaan santri di Masjid Sabilurrohman."
+    },
+    {
+      tag: "Kegiatan Asrama",
+      title: "Belajar Malam & Kehidupan Santri",
+      image_url: "/images/logo-mtq.png",
+      description: "Suasana belajar, kebersamaan santri, dan ikhtiar menyiapkan generasi penghafal Al-Qur'an."
+    }
+  ];
+
+  let items = [];
+
+  function setStatus(msg, ok) {
+    const el = document.getElementById("santri-gallery-status");
+    if (!el) return;
+    el.style.display = "block";
+    el.style.background = ok ? "#ecfdf5" : "#fef2f2";
+    el.style.color = ok ? "#166534" : "#991b1b";
+    el.style.border = ok ? "1px solid #86efac" : "1px solid #fca5a5";
+    el.textContent = msg;
+  }
+
+  function loadItems() {
+    try {
+      const rawSaved = localStorage.getItem(STORAGE_KEY);
+      if (rawSaved) {
+        const parsed = JSON.parse(rawSaved);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
       }
+    } catch (_) {}
+    return DEFAULT_ITEMS.map(function (x) { return Object.assign({}, x); });
+  }
 
-      function initSantriGalleryAdmin() {
-        currentSantriGallery = loadLocalSantriGallery();
-        renderSantriGalleryList();
-      }
+  function saveItems() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }
 
-      document.getElementById("btn-add-santri-gallery")?.addEventListener("click", function () {
-        currentSantriGallery.push({
-          id: null,
-          tag: "Kegiatan Santri",
-          title: "",
-          description: "",
-          image_url: "/images/logo-mtq.png"
-        });
-        renderSantriGalleryList();
+  function escAttr(v) {
+    return String(v || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function renderList() {
+    const listEl = document.getElementById("santri-gallery-list");
+    if (!listEl) return;
+    listEl.innerHTML = "";
+
+    items.forEach(function (item, idx) {
+      const card = document.createElement("div");
+      card.style.cssText = "border:1px solid #cbd5e1;border-radius:14px;padding:1rem;background:#f8fafc;display:grid;gap:0.65rem;";
+      card.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">' +
+          '<strong style="font-size:0.86rem;color:#0f172a;">Foto Santri #' + (idx + 1) + '</strong>' +
+          '<span style="font-size:0.75rem;color:#64748b;">Preview: ' + escAttr(item.image_url) + '</span>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.6rem;">' +
+          '<label style="display:grid;gap:0.25rem;font-size:0.78rem;font-weight:700;color:#334155;">Kategori / Tag' +
+            '<input type="text" class="sg-f-tag" value="' + escAttr(item.tag) + '" style="padding:0.45rem 0.65rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-weight:400;" />' +
+          '</label>' +
+          '<label style="display:grid;gap:0.25rem;font-size:0.78rem;font-weight:700;color:#334155;">Judul Kegiatan' +
+            '<input type="text" class="sg-f-title" value="' + escAttr(item.title) + '" style="padding:0.45rem 0.65rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-weight:400;" />' +
+          '</label>' +
+          '<label style="display:grid;gap:0.25rem;font-size:0.78rem;font-weight:700;color:#334155;">Path / URL Foto' +
+            '<input type="text" class="sg-f-img" value="' + escAttr(item.image_url) + '" placeholder="/images/santri-1.jpg" style="padding:0.45rem 0.65rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-weight:400;" />' +
+          '</label>' +
+        '</div>' +
+        '<label style="display:grid;gap:0.25rem;font-size:0.78rem;font-weight:700;color:#334155;">Keterangan Singkat' +
+          '<input type="text" class="sg-f-desc" value="' + escAttr(item.description) + '" style="padding:0.45rem 0.65rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-weight:400;" />' +
+        '</label>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:flex-end;">' +
+          '<button type="button" class="sg-btn-save" style="padding:0.42rem 0.85rem;border-radius:8px;border:none;background:#15803d;color:#fff;font-weight:700;font-size:0.8rem;cursor:pointer;">Simpan Perubahan</button>' +
+          '<button type="button" class="sg-btn-del" style="padding:0.42rem 0.85rem;border-radius:8px;border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;font-weight:700;font-size:0.8rem;cursor:pointer;">Hapus</button>' +
+        '</div>';
+
+      card.querySelector(".sg-btn-save").addEventListener("click", function () {
+        items[idx] = {
+          tag: card.querySelector(".sg-f-tag").value.trim() || "Kegiatan Santri",
+          title: card.querySelector(".sg-f-title").value.trim() || "Dokumentasi Santri MTQ",
+          image_url: card.querySelector(".sg-f-img").value.trim() || "/images/logo-mtq.png",
+          description: card.querySelector(".sg-f-desc").value.trim() || ""
+        };
+        saveItems();
+        renderList();
+        setStatus("Perubahan Foto Santri #" + (idx + 1) + " berhasil disimpan untuk halaman Ma'had!", true);
       });
 
-      initSantriGalleryAdmin();
+      card.querySelector(".sg-btn-del").addEventListener("click", function () {
+        items.splice(idx, 1);
+        saveItems();
+        renderList();
+        setStatus("Item foto santri dihapus.", true);
+      });
 
+      listEl.appendChild(card);
+    });
+  }
+
+  document.getElementById("btn-add-santri-gallery")?.addEventListener("click", function () {
+    items.push({
+      tag: "Kegiatan Santri",
+      title: "",
+      image_url: "/images/logo-mtq.png",
+      description: ""
+    });
+    saveItems();
+    renderList();
+    setStatus("Slot foto santri baru ditambahkan. Silakan isi data lalu klik Simpan Perubahan.", true);
+  });
+
+  items = loadItems();
+  renderList();
+})();
 </script>
-</BaseLayout>
