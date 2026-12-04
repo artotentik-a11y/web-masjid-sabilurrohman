@@ -880,7 +880,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
       const sbKey = (wrapEl && wrapEl.getAttribute("data-sb-key")) || "";
       if (!sbUrl || !sbKey) return;
 
-      let bearer = sbKey;
+      let token = sbKey;
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i) || "";
@@ -888,23 +888,33 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
             const parsed = JSON.parse(localStorage.getItem(k) || "null");
             const sess = parsed && (parsed.currentSession || parsed);
             if (sess && sess.access_token) {
-              bearer = sess.access_token;
+              token = sess.access_token;
               break;
             }
           }
         }
       } catch (_) {}
 
-      await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?on_conflict=id", {
+      const headers = {
+        "apikey": sbKey,
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json",
+        "Prefer": "resolution=merge-duplicates,return=minimal"
+      };
+
+      let res = await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?on_conflict=id", {
         method: "POST",
-        headers: {
-          "apikey": sbKey,
-          "Authorization": "Bearer " + bearer,
-          "Content-Type": "application/json",
-          "Prefer": "resolution=merge-duplicates,return=minimal"
-        },
+        headers: headers,
         body: JSON.stringify([{ id: "default", items: list, updated_at: new Date().toISOString() }])
       });
+
+      if (!res.ok && token !== sbKey) {
+        await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?on_conflict=id", {
+          method: "POST",
+          headers: Object.assign({}, headers, { "Authorization": "Bearer " + sbKey }),
+          body: JSON.stringify([{ id: "default", items: list, updated_at: new Date().toISOString() }])
+        });
+      }
     } catch (_) {}
   }
 
