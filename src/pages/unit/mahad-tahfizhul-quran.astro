@@ -5,12 +5,12 @@ import { createClient } from '@supabase/supabase-js';
 export const prerender = false;
 
 const DEFAULT_PROFILE = {
-  badge: `Unit Pendidikan Al-Qur'an â€¢ Kauman, Wiradesa`,
-  title: `Ma'had Tahfizhul Qur'an Sabilurrohman`,
-  lead: `Pusat pembinaan hafalan Al-Qur'an, tahsin bacaan, muraja'ah terstruktur, dan pembentukan adab Qur'ani di lingkungan Masjid Sabilurrohman Kauman–Wiradesa, Pekalongan.`,
-  highlight_kicker: `Ekosistem Ma'had`,
+  badge: "Unit Pendidikan Al-Qur'an â€¢ Kauman, Wiradesa",
+  title: "Ma'had Tahfizhul Qur'an Sabilurrohman",
+  lead: "Pusat pembinaan hafalan Al-Qur'an, tahsin bacaan, muraja'ah terstruktur, dan pembentukan adab Qur'ani di lingkungan Masjid Sabilurrohman Kauman–Wiradesa, Pekalongan.",
+  highlight_kicker: "Ekosistem Ma'had",
   highlight_title: 'Ruang Tumbuh Hafalan & Adab',
-  highlight_desc: `Dirancang khusus untuk menghimpun seluruh informasi program, jadwal harian, profil pembinaan, serta layanan santri dan wali santri Ma'had Tahfizhul Qur'an Sabilurrohman dalam satu halaman terpadu.`,
+  highlight_desc: "Dirancang khusus untuk menghimpun seluruh informasi program, jadwal harian, profil pembinaan, serta layanan santri dan wali santri Ma'had Tahfizhul Qur'an Sabilurrohman dalam satu halaman terpadu.",
   highlight_points: [
     `Halaqah tahfidz & muraja'ah terarah`,
     'Pembiasaan sholat berjamaah & adab harian',
@@ -18,22 +18,22 @@ const DEFAULT_PROFILE = {
   ],
   pillars: [
     {
-      title: `Profil & Visi Ma'had`,
-      text: `Menyelenggarakan pendidikan tahfizhul Qur'an yang terarah, ramah, dan berakar pada nilai-nilai keislaman di lingkungan Masjid Sabilurrohman Kauman, Wiradesa.`,
+      title: "Profil & Visi Ma'had",
+      text: "Menyelenggarakan pendidikan tahfizhul Qur'an yang terarah, ramah, dan berakar pada nilai-nilai keislaman di lingkungan Masjid Sabilurrohman Kauman, Wiradesa.",
     },
     {
       title: 'Pengasuh & Asatidz',
-      text: `Dibina oleh jajaran pengasuh dan asatidz/musyrif yang mendampingi proses tahsin, ziyadah, muraja'ah, serta pembentukan karakter santri.`,
+      text: "Dibina oleh jajaran pengasuh dan asatidz/musyrif yang mendampingi proses tahsin, ziyadah, muraja'ah, serta pembentukan karakter santri.",
     },
     {
       title: 'Fasilitas & Lingkungan Belajar',
       text: 'Lingkungan masjid yang kondusif, ruang halaqah yang nyaman, serta dukungan ekosistem kegiatan ibadah dan dakwah Masjid Sabilurrohman.',
     },
   ],
-  rhythm_subtitle: `Gambaran alur pembinaan harian santri yang menyelaraskan waktu ibadah, setoran/muraja'ah Al-Qur'an, dan istirahat.`,
+  rhythm_subtitle: "Gambaran alur pembinaan harian santri yang menyelaraskan waktu ibadah, setoran/muraja'ah Al-Qur'an, dan istirahat.",
   cta_kicker: 'LAYANAN SANTRI & WALI SANTRI',
-  cta_title: `Pendaftaran & Konsultasi Ma'had`,
-  cta_desc: `Ingin menanyakan alur pendaftaran santri baru, penempatan halaqah, atau kunjungan silaturahmi ke Ma'had Tahfizhul Qur'an Sabilurrohman? Silakan hubungi pengurus melalui halaman kontak resmi masjid.`,
+  cta_title: "Pendaftaran & Konsultasi Ma'had",
+  cta_desc: "Ingin menanyakan alur pendaftaran santri baru, penempatan halaqah, atau kunjungan silaturahmi ke Ma'had Tahfizhul Qur'an Sabilurrohman? Silakan hubungi pengurus melalui halaman kontak resmi masjid.",
 };
 
 const DEFAULT_PROGRAMS = [
@@ -45,30 +45,30 @@ const DEFAULT_PROGRAMS = [
   },
   {
     badge: 'Penguatan Hafalan',
-    title: `Muraja'ah & Sima'an Berkala`,
-    description: `Pengulangan hafalan lama secara konsisten agar mutqin, disertai sesi sima'an dan evaluasi hafalan per juz.`,
+    title: "Muraja'ah & Sima'an Berkala",
+    description: "Pengulangan hafalan lama secara konsisten agar mutqin, disertai sesi sima'an dan evaluasi hafalan per juz.",
     meta: 'Mutqin & terjaga â€¢ Evaluasi rutin',
   },
   {
     badge: 'Tahsin & Adab',
     title: 'Tahsin Tilawah & Pembinaan Adab',
-    description: `Pembenahan makharijul huruf, sifatul huruf, dan hukum tajwid yang dipadukan dengan penanaman adab penghafal Al-Qur'an.`,
-    meta: `Sanad & adab â€¢ Akhlak Qur'ani`,
+    description: "Pembenahan makharijul huruf, sifatul huruf, dan hukum tajwid yang dipadukan dengan penanaman adab penghafal Al-Qur'an.",
+    meta: "Sanad & adab â€¢ Akhlak Qur'ani",
   },
   {
     badge: 'Kaderisasi',
     title: 'Kajian Keislaman & Bina Pribadi',
-    description: `Pendampingan ibadah harian, fiqih praktis, dan pembiasaan karakter mandiri sebagai generasi Qur'ani di tengah masyarakat.`,
+    description: "Pendampingan ibadah harian, fiqih praktis, dan pembiasaan karakter mandiri sebagai generasi Qur'ani di tengah masyarakat.",
     meta: 'Pembiasaan harian â€¢ Berkarakter',
   },
 ];
 
 const DEFAULT_RHYTHM = [
-  { time_range: `04:00 – 06:00 WIB', activity: 'Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh` },
-  { time_range: `07:30 – 11:30 WIB', activity: 'Setoran Ziyadah / Tahsin & Muraja'ah Terbimbing` },
-  { time_range: `11:30 – 13:00 WIB', activity: 'Sholat Dzuhur Berjamaah, Makan Siang & Istirahat` },
-  { time_range: `15:00 – 17:30 WIB', activity: 'Muraja'ah Mandiri / Kelompok & Persiapan Sore` },
-  { time_range: `17:45 – 20:30 WIB', activity: 'Sholat Maghrib, Muraja'ah / Tadarus, Sholat Isya & Kajian` },
+  { time_range: "04:00 – 06:00 WIB', activity: 'Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh" },
+  { time_range: "07:30 – 11:30 WIB', activity: 'Setoran Ziyadah / Tahsin & Muraja'ah Terbimbing" },
+  { time_range: "11:30 – 13:00 WIB', activity: 'Sholat Dzuhur Berjamaah, Makan Siang & Istirahat" },
+  { time_range: "15:00 – 17:30 WIB', activity: 'Muraja'ah Mandiri / Kelompok & Persiapan Sore" },
+  { time_range: "17:45 – 20:30 WIB', activity: 'Sholat Maghrib, Muraja'ah / Tadarus, Sholat Isya & Kajian" },
 ];
 
 let profile = { ...DEFAULT_PROFILE };
@@ -82,9 +82,9 @@ if (supabaseUrl && supabaseAnonKey) {
   try {
     const sb = createClient(supabaseUrl, supabaseAnonKey);
     const [{ data: profRow }, { data: progRows }, { data: rhythmRows }] = await Promise.all([
-      sb.from('mahad_profile').select('*').eq('id', 1).maybeSingle(),
-      sb.from('mahad_programs').select('*').order('sort_order', { ascending: true }),
-      sb.from('mahad_daily_rhythm').select('*').order('sort_order', { ascending: true }),
+      sb.from(`mahad_profile').select('*').eq('id`, 1).maybeSingle(),
+      sb.from(`mahad_programs').select('*').order('sort_order`, { ascending: true }),
+      sb.from(`mahad_daily_rhythm').select('*').order('sort_order`, { ascending: true }),
     ]);
 
     if (profRow) {
