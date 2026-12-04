@@ -9,6 +9,34 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
 
 <BaseLayout title="Kelola Ma'had Tahfizhul Qur'an - Admin Masjid Sabilurrohman">
   <div class="adm-mahad-wrap" data-sb-url={supabaseUrl} data-sb-key={supabaseAnonKey}>
+
+  <div id="mahad-auth-gate" style="max-width:520px;margin:3rem auto;padding:1.75rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 12px 28px -18px rgba(15,23,42,0.22);box-sizing:border-box;">
+    <span style="display:inline-block;font-size:0.7rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#0b4a8b;background:#eff6ff;padding:0.25rem 0.7rem;border-radius:999px;">Akses Terbatas • Admin Ma&apos;had</span>
+    <h2 style="margin:0.65rem 0 0.35rem;font-size:1.3rem;font-weight:800;color:#0f172a;">Masuk ke Panel Admin Ma&apos;had</h2>
+    <p style="margin:0 0 1.15rem;font-size:0.88rem;line-height:1.55;color:#475569;">Silakan masuk menggunakan akun pengelola Ma&apos;had Tahfizhul Qur&apos;an untuk mengelola profil, program, dan galeri kegiatan santri.</p>
+
+    <div id="mahad-auth-msg" style="display:none;margin-bottom:0.9rem;padding:0.65rem 0.85rem;border-radius:10px;font-size:0.84rem;font-weight:700;"></div>
+
+    <form id="mahad-login-form" style="display:grid;gap:0.8rem;">
+      <label style="display:grid;gap:0.3rem;font-size:0.82rem;font-weight:700;color:#1e293b;">
+        Email Admin Ma&apos;had
+        <input type="email" id="mahad-login-email" required placeholder="admin.mahad@masjidsabilurrohman.or.id" style="width:100%;box-sizing:border-box;padding:0.58rem 0.78rem;border:1px solid #cbd5e1;border-radius:10px;font-size:0.9rem;" />
+      </label>
+      <label style="display:grid;gap:0.3rem;font-size:0.82rem;font-weight:700;color:#1e293b;">
+        Kata Sandi
+        <input type="password" id="mahad-login-password" required placeholder="••••••••" style="width:100%;box-sizing:border-box;padding:0.58rem 0.78rem;border:1px solid #cbd5e1;border-radius:10px;font-size:0.9rem;" />
+      </label>
+      <button type="submit" id="mahad-login-submit" style="margin-top:0.25rem;width:100%;padding:0.68rem 1rem;border:none;border-radius:10px;background:#0b4a8b;color:#ffffff;font-weight:800;font-size:0.9rem;cursor:pointer;">
+        Masuk Admin Ma&apos;had
+      </button>
+    </form>
+
+    <div style="margin-top:1rem;padding-top:0.9rem;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;font-size:0.82rem;">
+      <a href="/admin/login" style="color:#0b4a8b;font-weight:700;text-decoration:none;">Halaman Login Utama &rarr;</a>
+      <a href="/unit/mahad-tahfizhul-quran" style="color:#64748b;text-decoration:none;">Kembali ke Halaman Ma&apos;had</a>
+    </div>
+  </div>
+
     <div class="adm-container">
       <div class="adm-top-bar">
         <div>
@@ -1003,6 +1031,183 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
     document.addEventListener("DOMContentLoaded", mountGallery);
   } else {
     mountGallery();
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  const wrap = document.querySelector(".adm-mahad-wrap");
+  if (!wrap) return;
+
+  const sbUrl = (wrap.getAttribute("data-sb-url") || "").replace(//+$/, "");
+  const sbKey = wrap.getAttribute("data-sb-key") || "";
+  const container = wrap.querySelector(".adm-container");
+  const gate = document.getElementById("mahad-auth-gate");
+  const form = document.getElementById("mahad-login-form");
+  const msgEl = document.getElementById("mahad-auth-msg");
+
+  // Daftar email khusus admin Ma'had (opsional; kosongkan [] jika semua akun admin terautentikasi Supabase diizinkan)
+  const ALLOWED_MAHAD_EMAILS = ["mahad@masjidsabilurrohman.or.id"];
+
+  function showAuthMsg(text, ok) {
+    if (!msgEl) return;
+    msgEl.style.display = "block";
+    msgEl.style.background = ok ? "#ecfdf5" : "#fef2f2";
+    msgEl.style.color = ok ? "#166534" : "#991b1b";
+    msgEl.style.border = ok ? "1px solid #86efac" : "1px solid #fca5a5";
+    msgEl.textContent = text;
+  }
+
+  function getStoredSession() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || "";
+        if (k.startsWith("sb-") && k.endsWith("-auth-token")) {
+          const parsed = JSON.parse(localStorage.getItem(k) || "null");
+          const session = parsed?.currentSession || parsed;
+          if (session?.access_token && session?.user) {
+            return { key: k, session: session };
+          }
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function clearStoredSession() {
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || "";
+        if (k.startsWith("sb-") && k.endsWith("-auth-token")) keys.push(k);
+      }
+      keys.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (_) {}
+  }
+
+  function isEmailAllowed(email) {
+    if (!Array.isArray(ALLOWED_MAHAD_EMAILS) || ALLOWED_MAHAD_EMAILS.length === 0) return true;
+    return ALLOWED_MAHAD_EMAILS.map(function (e) { return String(e).toLowerCase().trim(); }).includes(String(email || "").toLowerCase().trim());
+  }
+
+  function mountLogoutBar(userEmail) {
+    const topBar = wrap.querySelector(".adm-top-bar");
+    if (!topBar || document.getElementById("mahad-session-bar")) return;
+    const bar = document.createElement("div");
+    bar.id = "mahad-session-bar";
+    bar.style.cssText = "margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;font-size:0.82rem;color:#334155;";
+    bar.innerHTML =
+      '<span>Login sebagai: <strong>' + String(userEmail || "Admin Ma'had").replace(/</g, "&lt;") + '</strong></span>' +
+      '<button type="button" id="mahad-btn-logout" style="padding:0.38rem 0.75rem;border-radius:8px;border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;font-weight:700;font-size:0.78rem;cursor:pointer;">Keluar Akun</button>';
+    topBar.appendChild(bar);
+
+    document.getElementById("mahad-btn-logout")?.addEventListener("click", function () {
+      clearStoredSession();
+      window.location.reload();
+    });
+  }
+
+  function unlockPanel(userEmail) {
+    if (gate) gate.style.display = "none";
+    if (container) container.style.display = "";
+    mountLogoutBar(userEmail);
+  }
+
+  function lockPanel(reasonText) {
+    if (container) container.style.display = "none";
+    if (gate) gate.style.display = "block";
+    if (reasonText) showAuthMsg(reasonText, false);
+  }
+
+  async function verifyExistingSession() {
+    if (container) container.style.display = "none";
+    if (gate) gate.style.display = "block";
+
+    const stored = getStoredSession();
+    if (!stored || !sbUrl || !sbKey) {
+      return;
+    }
+
+    try {
+      const res = await fetch(sbUrl + "/auth/v1/user", {
+        headers: {
+          "apikey": sbKey,
+          "Authorization": "Bearer " + stored.session.access_token
+        }
+      });
+      if (!res.ok) {
+        clearStoredSession();
+        return;
+      }
+      const userData = await res.json();
+      const email = userData?.email || stored.session.user?.email || "";
+      if (!isEmailAllowed(email)) {
+        clearStoredSession();
+        lockPanel("Akun " + email + " tidak terdaftar sebagai admin Ma'had.");
+        return;
+      }
+      unlockPanel(email);
+    } catch (_) {
+      const fallbackEmail = stored.session.user?.email || "";
+      if (isEmailAllowed(fallbackEmail)) {
+        unlockPanel(fallbackEmail);
+      }
+    }
+  }
+
+  form?.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const email = (document.getElementById("mahad-login-email")?.value || "").trim();
+    const password = document.getElementById("mahad-login-password")?.value || "";
+    const submitBtn = document.getElementById("mahad-login-submit");
+
+    if (!sbUrl || !sbKey) {
+      showAuthMsg("Konfigurasi Supabase belum tersedia di halaman ini.", false);
+      return;
+    }
+    if (!isEmailAllowed(email)) {
+      showAuthMsg("Akun ini bukan admin Ma'had Tahfizhul Qur'an.", false);
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Memeriksa akun...";
+    }
+
+    try {
+      const res = await fetch(sbUrl + "/auth/v1/token?grant_type=password", {
+        method: "POST",
+        headers: {
+          "apikey": sbKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email: email, password: password })
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.access_token) {
+        throw new Error(data?.error_description || data?.msg || "Email atau kata sandi tidak valid.");
+      }
+
+      const projectRef = (sbUrl.match(/https?://([a-z0-9-]+)./i) || [])[1] || "supabase";
+      localStorage.setItem("sb-" + projectRef + "-auth-token", JSON.stringify(data));
+      unlockPanel(data.user?.email || email);
+    } catch (err) {
+      showAuthMsg(err.message || "Gagal masuk.", false);
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Masuk Admin Ma'had";
+      }
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", verifyExistingSession);
+  } else {
+    verifyExistingSession();
   }
 })();
 </script>
