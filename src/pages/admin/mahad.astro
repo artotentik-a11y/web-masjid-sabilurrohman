@@ -876,18 +876,34 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
   async function syncGalleryToSupabase(list) {
     try {
       const wrapEl = document.querySelector(".adm-mahad-wrap");
-      const sbUrl = (wrapEl && wrapEl.getAttribute("data-sb-url") || "").replace(/\/+$/, "");
-      const sbKey = (wrapEl && wrapEl.getAttribute("data-sb-key") || "");
+      const sbUrl = ((wrapEl && wrapEl.getAttribute("data-sb-url")) || "").replace(/\/+$/, "");
+      const sbKey = (wrapEl && wrapEl.getAttribute("data-sb-key")) || "";
       if (!sbUrl || !sbKey) return;
-      await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default", {
-        method: "PATCH",
+
+      let bearer = sbKey;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i) || "";
+          if (k.startsWith("sb-") && k.endsWith("-auth-token")) {
+            const parsed = JSON.parse(localStorage.getItem(k) || "null");
+            const sess = parsed && (parsed.currentSession || parsed);
+            if (sess && sess.access_token) {
+              bearer = sess.access_token;
+              break;
+            }
+          }
+        }
+      } catch (_) {}
+
+      await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?on_conflict=id", {
+        method: "POST",
         headers: {
           "apikey": sbKey,
-          "Authorization": "Bearer " + sbKey,
+          "Authorization": "Bearer " + bearer,
           "Content-Type": "application/json",
-          "Prefer": "return=minimal"
+          "Prefer": "resolution=merge-duplicates,return=minimal"
         },
-        body: JSON.stringify({ items: list, updated_at: new Date().toISOString() })
+        body: JSON.stringify([{ id: "default", items: list, updated_at: new Date().toISOString() }])
       });
     } catch (_) {}
   }
