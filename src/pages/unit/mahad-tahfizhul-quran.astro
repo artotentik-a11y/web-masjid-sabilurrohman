@@ -593,6 +593,7 @@ if (supabaseUrl && supabaseAnonKey) {
 </script>
 </script>
 </script>
+</script>
 <script is:inline define:vars={{ supabaseUrl, supabaseAnonKey }}>
   (async function loadFromSupabase() {
     try {
@@ -613,22 +614,8 @@ if (supabaseUrl && supabaseAnonKey) {
       if (!res.ok) return;
 
       const rows = await res.json();
-      const rawItems = rows && rows[0] && rows[0].items;
-      if (!Array.isArray(rawItems) || rawItems.length === 0) return;
-
-      // Filter item valid: judul bukan base64 gambar & memiliki sumber gambar valid
-      const validItems = rawItems
-        .filter((item) => {
-          if (!item || typeof item !== "object") return false;
-          const t = String(item.title || item.judul || item.name || "").trim();
-          const img = String(item.image_url || item.image || item.photo_url || item.photo || item.url || item.src || "").trim();
-          const titleIsImage = !t || t.startsWith("data:image/") || t.length > 140;
-          const hasValidImg = img.startsWith("http://") || img.startsWith("https://") || img.startsWith("data:image/") || img.startsWith("/");
-          return !titleIsImage && hasValidImg;
-        })
-        .slice(0, 8);
-
-      if (validItems.length === 0) return;
+      const sbItems = rows && rows[0] && rows[0].items;
+      if (!Array.isArray(sbItems) || sbItems.length === 0) return;
 
       try {
         Object.keys(localStorage).forEach((k) => {
@@ -643,18 +630,26 @@ if (supabaseUrl && supabaseAnonKey) {
       );
       if (!heading) return;
 
-      const sectionEl = heading.closest("section") || heading.parentElement?.parentElement || document.body;
-      const gridCandidates = Array.from(sectionEl.querySelectorAll("div")).filter((d) => {
-        if (d.contains(heading)) return false;
-        const st = getComputedStyle(d);
-        const cls = d.className || "";
-        return st.display === "grid" || /grid-cols/.test(cls);
-      });
+      let container = heading.parentElement;
+      let gridEl = null;
+      for (let i = 0; i < 6 && container; i++) {
+        const candidates = Array.from(container.querySelectorAll("div")).filter((d) => {
+          if (d.contains(heading)) return false;
+          const hasImgOrCard = d.querySelector("img") || d.children.length >= 2;
+          return d.children.length >= 2 && hasImgOrCard;
+        });
+        if (candidates.length > 0) {
+          candidates.sort((a, b) => b.children.length - a.children.length);
+          gridEl = candidates[0];
+          break;
+        }
+        container = container.parentElement;
+      }
 
-      const gridEl = gridCandidates[0] || null;
       if (!gridEl) return;
 
       const bodyFont = getComputedStyle(document.body).fontFamily || "inherit";
+
       gridEl.style.cssText = [
         "display:grid",
         "grid-template-columns:repeat(auto-fill,minmax(240px,1fr))",
@@ -671,13 +666,22 @@ if (supabaseUrl && supabaseAnonKey) {
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
 
-      gridEl.innerHTML = validItems.map((item) => {
-        const title = String(item.title || item.judul || item.name || "Kegiatan Santri").trim();
-        const category = String(item.category || item.kategori || item.tag || "KEGIATAN SANTRI").trim();
-        const desc = String(item.description || item.deskripsi || item.caption || item.desc || "").trim();
+      gridEl.innerHTML = sbItems.map((item, idx) => {
+        const rawTitle = String(item?.title || item?.judul || item?.name || "").trim();
+        const title = (!rawTitle || rawTitle.startsWith("data:image/"))
+          ? ("Dokumentasi Santri #" + (idx + 1))
+          : rawTitle;
+        const category = String(item?.category || item?.kategori || item?.tag || "KEGIATAN SANTRI").trim();
+        const desc = String(item?.description || item?.deskripsi || item?.caption || item?.desc || "").trim();
         const imgSrc = String(
-          item.image_url || item.image || item.photo_url || item.photo || item.url || item.src || ""
+          item?.image_url || item?.image || item?.photo_url || item?.photo || item?.url || item?.src || ""
         ).trim();
+
+        const mediaHtml = imgSrc
+          ? '<div style="width:100%;height:190px;overflow:hidden;background:#f1f5f9;flex-shrink:0;">' +
+              '<img src="' + esc(imgSrc) + '" alt="' + esc(title) + '" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />' +
+            '</div>'
+          : '<div style="width:100%;height:190px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:12px;color:#64748b;font-family:' + esc(bodyFont) + ';">Tanpa Foto</div>';
 
         const descHtml = desc
           ? '<p style="margin:8px 0 0 0;font-size:13px;line-height:1.55;color:#475569;font-family:' + esc(bodyFont) + ';">' + esc(desc) + '</p>'
@@ -685,9 +689,7 @@ if (supabaseUrl && supabaseAnonKey) {
 
         return (
           '<article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,0.06);display:flex;flex-direction:column;font-family:' + esc(bodyFont) + ';">' +
-            '<div style="width:100%;height:190px;overflow:hidden;background:#f1f5f9;flex-shrink:0;">' +
-              '<img src="' + esc(imgSrc) + '" alt="' + esc(title) + '" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" onerror="this.closest('article').style.display='none';" />' +
-            '</div>' +
+            mediaHtml +
             '<div style="padding:16px;display:flex;flex-direction:column;flex:1;justify-content:flex-start;font-family:' + esc(bodyFont) + ';">' +
               '<div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#047857;font-family:' + esc(bodyFont) + ';">' + esc(category) + '</div>' +
               '<h3 style="margin:6px 0 0 0;font-size:16px;font-weight:700;line-height:1.35;color:#0f172a;font-family:' + esc(bodyFont) + ';">' + esc(title) + '</h3>' +
@@ -698,6 +700,7 @@ if (supabaseUrl && supabaseAnonKey) {
       }).join("");
     } catch (_) {}
   })();
+</script>
 </script>
 </script>
 </script>
