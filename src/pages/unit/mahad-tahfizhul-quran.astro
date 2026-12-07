@@ -690,7 +690,7 @@ if (supabaseUrl && supabaseAnonKey) {
 
         const mediaHtml = imgSrc
           ? '<div style="width:100%;height:190px;overflow:hidden;background:#f1f5f9;flex-shrink:0;">' +
-              '<img src="' + esc(imgSrc) + '" alt="' + esc(title) + '" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" onerror="this.parentElement.style.display='none';" />' +
+              '<img src="' + esc(imgSrc) + '" alt="' + esc(title) + '" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" onerror="this.parentElement.style.display=\"none\";" />' +
             '</div>'
           : '<div style="width:100%;height:190px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:12px;color:#64748b;font-family:' + esc(bodyFont) + ';">Tanpa Foto</div>';
 
@@ -722,3 +722,139 @@ if (supabaseUrl && supabaseAnonKey) {
 </script>
 
 </BaseLayout>
+
+<script is:inline define:vars={{ supabaseUrl, supabaseAnonKey }}>
+(function mahadGalleryFinalSync() {
+  function esc(v) {
+    return String(v || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getGalleryGrid() {
+    var headings = Array.from(document.querySelectorAll("h1,h2,h3,h4"));
+    var h = headings.find(function (el) {
+      return (el.textContent || "").indexOf("Galeri Foto Kegiatan Santri") !== -1;
+    });
+    if (!h) return null;
+    var sec = h.closest("section") || h.parentElement;
+    if (!sec) return null;
+    var divs = Array.from(sec.querySelectorAll("div")).filter(function (d) {
+      return !d.contains(h) && d.children.length >= 2;
+    });
+    if (!divs.length) return null;
+    divs.sort(function (a, b) { return b.children.length - a.children.length; });
+    return divs[0];
+  }
+
+  function renderGallery(rawItems) {
+    if (!Array.isArray(rawItems) || !rawItems.length) return;
+    var grid = getGalleryGrid();
+    if (!grid) return;
+
+    var valid = rawItems
+      .filter(function (it) {
+        if (!it || typeof it !== "object") return false;
+        var t = String(it.title || it.judul || it.name || "").trim();
+        var img = String(it.image_url || it.image || it.photo_url || it.photo || it.url || it.src || "").trim();
+        var badTitle = !t || t.indexOf("data:image/") === 0 || t.length > 140;
+        return !badTitle && img.length > 0;
+      })
+      .slice(0, 8);
+
+    var items = valid.length ? valid : rawItems.slice(0, 8);
+    if (!items.length) return;
+
+    var bodyFont = getComputedStyle(document.body).fontFamily || "inherit";
+    grid.style.cssText = [
+      "display:grid",
+      "grid-template-columns:repeat(auto-fill,minmax(235px,1fr))",
+      "gap:20px",
+      "margin-top:24px",
+      "align-items:stretch",
+      "overflow:visible",
+      "font-family:" + bodyFont
+    ].join(";");
+
+    grid.innerHTML = items.map(function (item, idx) {
+      var rawTitle = String((item && (item.title || item.judul || item.name)) || "").trim();
+      var title = (!rawTitle || rawTitle.indexOf("data:image/") === 0 || rawTitle.length > 140)
+        ? ("Dokumentasi Santri #" + (idx + 1))
+        : rawTitle;
+      var category = String((item && (item.category || item.kategori || item.tag)) || "KEGIATAN SANTRI").trim();
+      var desc = String((item && (item.description || item.deskripsi || item.caption || item.desc)) || "").trim();
+      var imgSrc = String((item && (item.image_url || item.image || item.photo_url || item.photo || item.url || item.src)) || "").trim();
+
+      var descHtml = desc
+        ? "<p style=\"margin:8px 0 0 0;font-size:13px;line-height:1.55;color:#475569;font-family:" + esc(bodyFont) + ";\">" + esc(desc) + "</p>"
+        : "";
+
+      return (
+        "<article data-mahad-sb=\"1\" style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,0.06);display:flex;flex-direction:column;font-family:" + esc(bodyFont) + ";\">" +
+          "<div style=\"width:100%;height:185px;overflow:hidden;background:#f1f5f9;flex-shrink:0;\">" +
+            "<img src=\"" + esc(imgSrc) + "\" alt=\"" + esc(title) + "\" style=\"width:100%;height:100%;object-fit:cover;display:block;\" loading=\"lazy\" />" +
+          "</div>" +
+          "<div style=\"padding:16px;display:flex;flex-direction:column;flex:1;justify-content:flex-start;font-family:" + esc(bodyFont) + ";\">" +
+            "<div style=\"font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#047857;font-family:" + esc(bodyFont) + ";\">" + esc(category) + "</div>" +
+            "<h3 style=\"margin:6px 0 0 0;font-size:16px;font-weight:700;line-height:1.35;color:#0f172a;font-family:" + esc(bodyFont) + ";\">" + esc(title) + "</h3>" +
+            descHtml +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+
+    grid.querySelectorAll("img").forEach(function (img) {
+      img.addEventListener("error", function () {
+        var art = img.closest("article");
+        if (art) art.style.display = "none";
+      }, { once: true });
+    });
+  }
+
+  async function run() {
+    try {
+      var attrUrl = document.querySelector("[data-sb-url]") ? document.querySelector("[data-sb-url]").getAttribute("data-sb-url") : "";
+      var attrKey = document.querySelector("[data-sb-key]") ? document.querySelector("[data-sb-key]").getAttribute("data-sb-key") : "";
+      var sbUrl = String(supabaseUrl || attrUrl || "").trim().replace(//+$/, "");
+      var sbKey = String(supabaseAnonKey || attrKey || "").trim();
+      if (!sbUrl || !sbKey || sbUrl.indexOf("{supabaseUrl}") !== -1) return;
+
+      var r = await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default&select=items", {
+        headers: { "apikey": sbKey, "Authorization": "Bearer " + sbKey },
+        cache: "no-store"
+      });
+      if (!r.ok) return;
+      var rows = await r.json();
+      var items = rows && rows[0] && rows[0].items;
+      if (!Array.isArray(items) || !items.length) return;
+
+      try {
+        Object.keys(localStorage).forEach(function (k) {
+          if (/mahad|gallery|santri/i.test(k)) localStorage.removeItem(k);
+        });
+      } catch (_) {}
+
+      window.__MAHAD_ITEMS__ = items;
+      renderGallery(items);
+
+      var grid = getGalleryGrid();
+      if (grid && !grid.dataset.mahadObs) {
+        grid.dataset.mahadObs = "1";
+        new MutationObserver(function () {
+          if (!grid.querySelector("[data-mahad-sb='1']") && Array.isArray(window.__MAHAD_ITEMS__)) {
+            renderGallery(window.__MAHAD_ITEMS__);
+          }
+        }).observe(grid, { childList: true });
+      }
+    } catch (_) {}
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run, { once: true });
+  } else {
+    run();
+  }
+})();
+</script>
