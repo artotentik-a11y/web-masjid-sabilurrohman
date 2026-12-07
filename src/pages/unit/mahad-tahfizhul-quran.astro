@@ -589,12 +589,15 @@ if (supabaseUrl && supabaseAnonKey) {
 
 
 </script>
+</script>
 <script is:inline define:vars={{ supabaseUrl, supabaseAnonKey }}>
   (async function loadFromSupabase() {
     try {
-      const sbUrl = String(supabaseUrl || "").trim().replace(/\/+$/, "");
-      const sbKey = String(supabaseAnonKey || "").trim();
-      if (!sbUrl || !sbKey) return;
+      const attrUrl = document.querySelector("[data-sb-url]")?.getAttribute("data-sb-url") || "";
+      const attrKey = document.querySelector("[data-sb-key]")?.getAttribute("data-sb-key") || "";
+      const sbUrl = String(supabaseUrl || attrUrl || "").trim().replace(/\/+$/, "");
+      const sbKey = String(supabaseAnonKey || attrKey || "").trim();
+      if (!sbUrl || !sbKey || sbUrl.includes("{supabaseUrl}")) return;
 
       const endpoint = sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default&select=items";
       const res = await fetch(endpoint, {
@@ -608,16 +611,63 @@ if (supabaseUrl && supabaseAnonKey) {
 
       const rows = await res.json();
       const sbItems = rows && rows[0] && rows[0].items;
-      if (Array.isArray(sbItems) && sbItems.length > 0) {
-        if (typeof storageKey !== "undefined" && storageKey) {
-          try { localStorage.setItem(storageKey, JSON.stringify(sbItems)); } catch (_) {}
-        }
-        if (typeof renderCards === "function") {
-          renderCards(sbItems);
-        }
-      }
+      if (!Array.isArray(sbItems) || sbItems.length === 0) return;
+
+      try {
+        Object.keys(localStorage).forEach((k) => {
+          if (k.toLowerCase().includes("mahad") || k.toLowerCase().includes("gallery") || k.toLowerCase().includes("santri")) {
+            localStorage.removeItem(k);
+          }
+        });
+      } catch (_) {}
+
+      const heading = Array.from(document.querySelectorAll("h1,h2,h3,h4")).find((el) =>
+        (el.textContent || "").includes("Galeri Foto Kegiatan Santri")
+      );
+      const sectionEl = heading ? heading.closest("section, article, div") : null;
+      const gridEl =
+        document.querySelector("[data-santri-gallery-grid], [data-gallery-grid], #santri-gallery-grid, #mahad-gallery-grid") ||
+        (sectionEl ? Array.from(sectionEl.querySelectorAll("div")).find((d) => d.children.length >= 2 && getComputedStyle(d).display.includes("grid")) || sectionEl.querySelector(".grid") : null);
+
+      if (!gridEl) return;
+
+      const sampleCard = gridEl.firstElementChild;
+      const cardClass = sampleCard ? sampleCard.className : "rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm flex flex-col";
+
+      gridEl.innerHTML = sbItems.map((item, idx) => {
+        const rawTitle = String(item?.title || item?.judul || item?.name || "").trim();
+        const isBase64Title = rawTitle.startsWith("data:image/");
+        const title = (!rawTitle || isBase64Title) ? ("Kegiatan Santri #" + (idx + 1)) : rawTitle;
+        const category = String(item?.category || item?.kategori || item?.tag || "KEGIATAN MA'HAD").trim();
+        const desc = String(item?.description || item?.deskripsi || item?.caption || item?.desc || "").trim();
+        const imgSrc = String(
+          item?.image || item?.image_url || item?.photo || item?.photo_url || item?.url || item?.src || (isBase64Title ? rawTitle : "")
+        ).trim();
+
+        const mediaHtml = imgSrc
+          ? '<div class="aspect-[4/3] w-full overflow-hidden bg-slate-100"><img src="' + imgSrc.replace(/"/g, "&quot;") + '" alt="' + title.replace(/"/g, "&quot;") + '" class="w-full h-full object-cover" loading="lazy" /></div>'
+          : '<div class="aspect-[4/3] w-full bg-slate-100 flex items-center justify-center text-xs text-slate-400">Tanpa Foto</div>';
+
+        const descHtml = desc
+          ? '<p class="mt-2 text-xs sm:text-sm text-slate-600 line-clamp-3">' + desc.replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</p>'
+          : "";
+
+        return (
+          '<article class="' + cardClass + '">' +
+            mediaHtml +
+            '<div class="p-4 flex-1 flex flex-col justify-between">' +
+              '<div>' +
+                '<div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">' + category.replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</div>' +
+                '<h3 class="mt-1 text-base font-bold text-slate-900">' + title.replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</h3>' +
+                descHtml +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
     } catch (_) {}
   })();
+</script>
 </script>
 })();
 </script>
