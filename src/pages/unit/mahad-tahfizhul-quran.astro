@@ -649,8 +649,6 @@ if (supabaseUrl && supabaseAnonKey) {
   } catch (_) {}
 
   applySliderStyles();
-    window.__PUBLIC_SUPABASE_URL__ = window.__PUBLIC_SUPABASE_URL__ || `${supabaseUrl}`;
-  window.__PUBLIC_SUPABASE_ANON_KEY__ = window.__PUBLIC_SUPABASE_ANON_KEY__ || `${supabaseAnonKey}`;
 (async function loadFromSupabase() {
     try {
       const sbUrl = (document.querySelector("[data-sb-url]")?.getAttribute("data-sb-url") || window.__PUBLIC_SUPABASE_URL__ || "").replace(/\/+$/, "");
