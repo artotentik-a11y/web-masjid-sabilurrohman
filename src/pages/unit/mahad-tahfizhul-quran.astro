@@ -594,6 +594,7 @@ if (supabaseUrl && supabaseAnonKey) {
 </script>
 </script>
 </script>
+</script>
 <script is:inline define:vars={{ supabaseUrl, supabaseAnonKey }}>
   (async function loadFromSupabase() {
     try {
@@ -614,8 +615,20 @@ if (supabaseUrl && supabaseAnonKey) {
       if (!res.ok) return;
 
       const rows = await res.json();
-      const sbItems = rows && rows[0] && rows[0].items;
-      if (!Array.isArray(sbItems) || sbItems.length === 0) return;
+      const rawItems = rows && rows[0] && rows[0].items;
+      if (!Array.isArray(rawItems) || rawItems.length === 0) return;
+
+      // Ambil item yang memiliki judul teks wajar (bukan string base64 gambar), maksimal 8 item
+      const cleanItems = rawItems
+        .filter((item) => {
+          if (!item || typeof item !== "object") return false;
+          const t = String(item.title || item.judul || item.name || "").trim();
+          return !t.startsWith("data:image/") && t.length <= 140;
+        })
+        .slice(0, 8);
+
+      const finalItems = cleanItems.length > 0 ? cleanItems : rawItems.slice(0, 8);
+      if (finalItems.length === 0) return;
 
       try {
         Object.keys(localStorage).forEach((k) => {
@@ -630,32 +643,30 @@ if (supabaseUrl && supabaseAnonKey) {
       );
       if (!heading) return;
 
-      let container = heading.parentElement;
-      let gridEl = null;
-      for (let i = 0; i < 6 && container; i++) {
-        const candidates = Array.from(container.querySelectorAll("div")).filter((d) => {
-          if (d.contains(heading)) return false;
-          const hasImgOrCard = d.querySelector("img") || d.children.length >= 2;
-          return d.children.length >= 2 && hasImgOrCard;
-        });
-        if (candidates.length > 0) {
-          candidates.sort((a, b) => b.children.length - a.children.length);
-          gridEl = candidates[0];
-          break;
-        }
-        container = container.parentElement;
-      }
+      const sectionEl = heading.closest("section") || heading.parentElement?.parentElement || document.body;
 
+      // Cari container yang menampung deretan kartu (memiliki >= 3 anak elemen serupa atau scroll/grid/flex)
+      const divs = Array.from(sectionEl.querySelectorAll("div")).filter((d) => !d.contains(heading));
+      let gridEl = divs.find((d) => {
+        const st = getComputedStyle(d);
+        const cls = d.className || "";
+        return (st.display === "grid" || st.display === "flex" || /grid|flex|overflow-x/.test(cls)) && d.children.length >= 3;
+      });
+
+      if (!gridEl) {
+        divs.sort((a, b) => b.children.length - a.children.length);
+        gridEl = divs[0] || null;
+      }
       if (!gridEl) return;
 
       const bodyFont = getComputedStyle(document.body).fontFamily || "inherit";
-
       gridEl.style.cssText = [
         "display:grid",
         "grid-template-columns:repeat(auto-fill,minmax(240px,1fr))",
         "gap:20px",
         "margin-top:24px",
         "align-items:stretch",
+        "overflow:visible",
         "font-family:" + bodyFont
       ].join(";");
 
@@ -666,9 +677,9 @@ if (supabaseUrl && supabaseAnonKey) {
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
 
-      gridEl.innerHTML = sbItems.map((item, idx) => {
+      gridEl.innerHTML = finalItems.map((item, idx) => {
         const rawTitle = String(item?.title || item?.judul || item?.name || "").trim();
-        const title = (!rawTitle || rawTitle.startsWith("data:image/"))
+        const title = (!rawTitle || rawTitle.startsWith("data:image/") || rawTitle.length > 140)
           ? ("Dokumentasi Santri #" + (idx + 1))
           : rawTitle;
         const category = String(item?.category || item?.kategori || item?.tag || "KEGIATAN SANTRI").trim();
@@ -679,7 +690,7 @@ if (supabaseUrl && supabaseAnonKey) {
 
         const mediaHtml = imgSrc
           ? '<div style="width:100%;height:190px;overflow:hidden;background:#f1f5f9;flex-shrink:0;">' +
-              '<img src="' + esc(imgSrc) + '" alt="' + esc(title) + '" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />' +
+              '<img src="' + esc(imgSrc) + '" alt="' + esc(title) + '" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" onerror="this.parentElement.style.display='none';" />' +
             '</div>'
           : '<div style="width:100%;height:190px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:12px;color:#64748b;font-family:' + esc(bodyFont) + ';">Tanpa Foto</div>';
 
@@ -700,6 +711,7 @@ if (supabaseUrl && supabaseAnonKey) {
       }).join("");
     } catch (_) {}
   })();
+</script>
 </script>
 </script>
 </script>
