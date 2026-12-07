@@ -590,6 +590,7 @@ if (supabaseUrl && supabaseAnonKey) {
 
 </script>
 </script>
+</script>
 <script is:inline define:vars={{ supabaseUrl, supabaseAnonKey }}>
   (async function loadFromSupabase() {
     try {
@@ -615,7 +616,7 @@ if (supabaseUrl && supabaseAnonKey) {
 
       try {
         Object.keys(localStorage).forEach((k) => {
-          if (k.toLowerCase().includes("mahad") || k.toLowerCase().includes("gallery") || k.toLowerCase().includes("santri")) {
+          if (/mahad|gallery|santri/i.test(k)) {
             localStorage.removeItem(k);
           }
         });
@@ -624,41 +625,62 @@ if (supabaseUrl && supabaseAnonKey) {
       const heading = Array.from(document.querySelectorAll("h1,h2,h3,h4")).find((el) =>
         (el.textContent || "").includes("Galeri Foto Kegiatan Santri")
       );
-      const sectionEl = heading ? heading.closest("section, article, div") : null;
-      const gridEl =
-        document.querySelector("[data-santri-gallery-grid], [data-gallery-grid], #santri-gallery-grid, #mahad-gallery-grid") ||
-        (sectionEl ? Array.from(sectionEl.querySelectorAll("div")).find((d) => d.children.length >= 2 && getComputedStyle(d).display.includes("grid")) || sectionEl.querySelector(".grid") : null);
+      if (!heading) return;
+
+      // Cari container terdekat yang membungkus heading dan daftar kartu galeri
+      let container = heading.parentElement;
+      let gridEl = null;
+      for (let i = 0; i < 6 && container; i++) {
+        const candidates = Array.from(container.querySelectorAll("div")).filter((d) => {
+          if (d.contains(heading)) return false;
+          const hasImgOrCard = d.querySelector("img") || d.children.length >= 2;
+          return d.children.length >= 2 && hasImgOrCard;
+        });
+        if (candidates.length > 0) {
+          // Pilih kandidat yang paling banyak anak elemennya (grid kartu)
+          candidates.sort((a, b) => b.children.length - a.children.length);
+          gridEl = candidates[0];
+          break;
+        }
+        container = container.parentElement;
+      }
 
       if (!gridEl) return;
 
-      const sampleCard = gridEl.firstElementChild;
-      const cardClass = sampleCard ? sampleCard.className : "rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm flex flex-col";
+      const esc = (s) =>
+        String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
 
+      gridEl.className = "mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5";
       gridEl.innerHTML = sbItems.map((item, idx) => {
         const rawTitle = String(item?.title || item?.judul || item?.name || "").trim();
-        const isBase64Title = rawTitle.startsWith("data:image/");
-        const title = (!rawTitle || isBase64Title) ? ("Kegiatan Santri #" + (idx + 1)) : rawTitle;
-        const category = String(item?.category || item?.kategori || item?.tag || "KEGIATAN MA'HAD").trim();
+        const title = (!rawTitle || rawTitle.startsWith("data:image/"))
+          ? ("Dokumentasi Santri #" + (idx + 1))
+          : rawTitle;
+        const category = String(item?.category || item?.kategori || item?.tag || "KEGIATAN SANTRI").trim();
         const desc = String(item?.description || item?.deskripsi || item?.caption || item?.desc || "").trim();
         const imgSrc = String(
-          item?.image || item?.image_url || item?.photo || item?.photo_url || item?.url || item?.src || (isBase64Title ? rawTitle : "")
+          item?.image_url || item?.image || item?.photo_url || item?.photo || item?.url || item?.src || ""
         ).trim();
 
         const mediaHtml = imgSrc
-          ? '<div class="aspect-[4/3] w-full overflow-hidden bg-slate-100"><img src="' + imgSrc.replace(/"/g, "&quot;") + '" alt="' + title.replace(/"/g, "&quot;") + '" class="w-full h-full object-cover" loading="lazy" /></div>'
+          ? '<div class="aspect-[4/3] w-full overflow-hidden bg-slate-100"><img src="' + esc(imgSrc) + '" alt="' + esc(title) + '" class="w-full h-full object-cover" loading="lazy" /></div>'
           : '<div class="aspect-[4/3] w-full bg-slate-100 flex items-center justify-center text-xs text-slate-400">Tanpa Foto</div>';
 
         const descHtml = desc
-          ? '<p class="mt-2 text-xs sm:text-sm text-slate-600 line-clamp-3">' + desc.replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</p>'
+          ? '<p class="mt-2 text-xs sm:text-sm text-slate-600 line-clamp-3">' + esc(desc) + '</p>'
           : "";
 
         return (
-          '<article class="' + cardClass + '">' +
+          '<article class="rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm flex flex-col">' +
             mediaHtml +
             '<div class="p-4 flex-1 flex flex-col justify-between">' +
               '<div>' +
-                '<div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">' + category.replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</div>' +
-                '<h3 class="mt-1 text-base font-bold text-slate-900">' + title.replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</h3>' +
+                '<div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">' + esc(category) + '</div>' +
+                '<h3 class="mt-1 text-base font-bold text-slate-900">' + esc(title) + '</h3>' +
                 descHtml +
               '</div>' +
             '</div>' +
@@ -667,6 +689,7 @@ if (supabaseUrl && supabaseAnonKey) {
       }).join("");
     } catch (_) {}
   })();
+</script>
 </script>
 </script>
 })();
