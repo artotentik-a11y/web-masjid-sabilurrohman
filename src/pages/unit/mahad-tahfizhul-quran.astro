@@ -656,7 +656,8 @@ if (supabaseUrl && supabaseAnonKey) {
       const sbKey = (document.querySelector("[data-sb-key]")?.getAttribute("data-sb-key") || window.__PUBLIC_SUPABASE_ANON_KEY__ || "");
       if (!sbUrl || !sbKey) return;
       const res = await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default&select=items", {
-        headers: { "apikey": sbKey, "Authorization": "Bearer " + sbKey }
+        headers: { "apikey": sbKey, "Authorization": "Bearer " + sbKey },
+        cache: "no-store"
       });
       if (!res.ok) return;
       const rows = await res.json();
