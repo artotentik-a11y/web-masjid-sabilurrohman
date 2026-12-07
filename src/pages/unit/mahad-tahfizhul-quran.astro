@@ -1,13 +1,13 @@
----
+﻿---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { createClient } from '@supabase/supabase-js';
 
 export const prerender = false;
 
 const DEFAULT_PROFILE = {
-  badge: "Unit Pendidikan Al-Qur'an â€¢ Kauman, Wiradesa",
+  badge: "Unit Pendidikan Al-Qur'an Ã¢â‚¬Â¢ Kauman, Wiradesa",
   title: "Ma'had Tahfizhul Qur'an Sabilurrohman",
-  lead: "Pusat pembinaan hafalan Al-Qur'an, tahsin bacaan, muraja'ah terstruktur, dan pembentukan adab Qur'ani di lingkungan Masjid Sabilurrohman Kauman–Wiradesa, Pekalongan.",
+  lead: "Pusat pembinaan hafalan Al-Qur'an, tahsin bacaan, muraja'ah terstruktur, dan pembentukan adab Qur'ani di lingkungan Masjid Sabilurrohman Kaumanâ€“Wiradesa, Pekalongan.",
   highlight_kicker: "Ekosistem Ma'had",
   highlight_title: 'Ruang Tumbuh Hafalan & Adab',
   highlight_desc: "Dirancang khusus untuk menghimpun seluruh informasi program, jadwal harian, profil pembinaan, serta layanan santri dan wali santri Ma'had Tahfizhul Qur'an Sabilurrohman dalam satu halaman terpadu.",
@@ -41,34 +41,34 @@ const DEFAULT_PROGRAMS = [
     badge: 'Tahfidz Inti',
     title: 'Halaqah Setoran & Ziyadah',
     description: 'Setoran hafalan baru secara tartil dan terukur dengan pendampingan musyrif/ustadz sesuai target capaian masing-masing santri.',
-    meta: 'Target terukur â€¢ Bimbingan personal',
+    meta: 'Target terukur Ã¢â‚¬Â¢ Bimbingan personal',
   },
   {
     badge: 'Penguatan Hafalan',
     title: "Muraja'ah & Sima'an Berkala",
     description: "Pengulangan hafalan lama secara konsisten agar mutqin, disertai sesi sima'an dan evaluasi hafalan per juz.",
-    meta: 'Mutqin & terjaga â€¢ Evaluasi rutin',
+    meta: 'Mutqin & terjaga Ã¢â‚¬Â¢ Evaluasi rutin',
   },
   {
     badge: 'Tahsin & Adab',
     title: 'Tahsin Tilawah & Pembinaan Adab',
     description: "Pembenahan makharijul huruf, sifatul huruf, dan hukum tajwid yang dipadukan dengan penanaman adab penghafal Al-Qur'an.",
-    meta: "Sanad & adab â€¢ Akhlak Qur'ani",
+    meta: "Sanad & adab Ã¢â‚¬Â¢ Akhlak Qur'ani",
   },
   {
     badge: 'Kaderisasi',
     title: 'Kajian Keislaman & Bina Pribadi',
     description: "Pendampingan ibadah harian, fiqih praktis, dan pembiasaan karakter mandiri sebagai generasi Qur'ani di tengah masyarakat.",
-    meta: 'Pembiasaan harian â€¢ Berkarakter',
+    meta: 'Pembiasaan harian Ã¢â‚¬Â¢ Berkarakter',
   },
 ];
 
 const DEFAULT_RHYTHM = [
-  { time_range: "04:00 – 06:00 WIB', activity: 'Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh" },
-  { time_range: "07:30 – 11:30 WIB', activity: 'Setoran Ziyadah / Tahsin & Muraja'ah Terbimbing" },
-  { time_range: "11:30 – 13:00 WIB', activity: 'Sholat Dzuhur Berjamaah, Makan Siang & Istirahat" },
-  { time_range: "15:00 – 17:30 WIB', activity: 'Muraja'ah Mandiri / Kelompok & Persiapan Sore" },
-  { time_range: "17:45 – 20:30 WIB', activity: 'Sholat Maghrib, Muraja'ah / Tadarus, Sholat Isya & Kajian" },
+  { time_range: "04:00 â€“ 06:00 WIB', activity: 'Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh" },
+  { time_range: "07:30 â€“ 11:30 WIB', activity: 'Setoran Ziyadah / Tahsin & Muraja'ah Terbimbing" },
+  { time_range: "11:30 â€“ 13:00 WIB', activity: 'Sholat Dzuhur Berjamaah, Makan Siang & Istirahat" },
+  { time_range: "15:00 â€“ 17:30 WIB', activity: 'Muraja'ah Mandiri / Kelompok & Persiapan Sore" },
+  { time_range: "17:45 â€“ 20:30 WIB', activity: 'Sholat Maghrib, Muraja'ah / Tadarus, Sholat Isya & Kajian" },
 ];
 
 let profile = { ...DEFAULT_PROFILE };
@@ -111,7 +111,6 @@ if (supabaseUrl && supabaseAnonKey) {
 }
 ---
 
-<BaseLayout title={`${profile.title} - Masjid Sabilurrohman Kauman Wiradesa`} data-sb-url={supabaseUrl} data-sb-key={supabaseAnonKey}>
   <div class="mahad-page">
     <section class="mahad-hero">
       <div class="mahad-container">
@@ -649,9 +648,13 @@ if (supabaseUrl && supabaseAnonKey) {
   } catch (_) {}
 
   applySliderStyles();
-(async function loadFromSupabase() {
+</script>
+<script is:inline define:vars={{ supabaseUrl, supabaseAnonKey }}>
+  window.__PUBLIC_SUPABASE_URL__ = supabaseUrl || "";
+  window.__PUBLIC_SUPABASE_ANON_KEY__ = supabaseAnonKey || "";
+  (async function loadFromSupabase() {
     try {
-      const sbUrl = (document.querySelector("[data-sb-url]")?.getAttribute("data-sb-url") || window.__PUBLIC_SUPABASE_URL__ || "").replace(/\/+$/, "");
+      const sbUrl = (document.querySelector("[data-sb-url]")?.getAttribute("data-sb-url") || window.__PUBLIC_SUPABASE_URL__ || "").trim().replace(/\/+$/, "");
       const sbKey = (document.querySelector("[data-sb-key]")?.getAttribute("data-sb-key") || window.__PUBLIC_SUPABASE_ANON_KEY__ || "");
       if (!sbUrl || !sbKey) return;
       const res = await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default&select=items", {
