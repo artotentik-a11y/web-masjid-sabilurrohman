@@ -596,7 +596,7 @@ if (supabaseUrl && supabaseAnonKey) {
       const sbKey = String(supabaseAnonKey || "").trim();
       if (!sbUrl || !sbKey) return;
 
-      const endpoint = sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default&select=items&_t=" + Date.now();
+      const endpoint = sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default&select=items";
       const res = await fetch(endpoint, {
         headers: {
           "apikey": sbKey,
