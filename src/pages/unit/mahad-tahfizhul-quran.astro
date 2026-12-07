@@ -1,13 +1,13 @@
-﻿---
+---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { createClient } from '@supabase/supabase-js';
 
 export const prerender = false;
 
 const DEFAULT_PROFILE = {
-  badge: "Unit Pendidikan Al-Qur'an Ã¢â‚¬Â¢ Kauman, Wiradesa",
+  badge: "Unit Pendidikan Al-Qur'an â€¢ Kauman, Wiradesa",
   title: "Ma'had Tahfizhul Qur'an Sabilurrohman",
-  lead: "Pusat pembinaan hafalan Al-Qur'an, tahsin bacaan, muraja'ah terstruktur, dan pembentukan adab Qur'ani di lingkungan Masjid Sabilurrohman Kaumanâ€“Wiradesa, Pekalongan.",
+  lead: "Pusat pembinaan hafalan Al-Qur'an, tahsin bacaan, muraja'ah terstruktur, dan pembentukan adab Qur'ani di lingkungan Masjid Sabilurrohman Kauman–Wiradesa, Pekalongan.",
   highlight_kicker: "Ekosistem Ma'had",
   highlight_title: 'Ruang Tumbuh Hafalan & Adab',
   highlight_desc: "Dirancang khusus untuk menghimpun seluruh informasi program, jadwal harian, profil pembinaan, serta layanan santri dan wali santri Ma'had Tahfizhul Qur'an Sabilurrohman dalam satu halaman terpadu.",
@@ -41,34 +41,34 @@ const DEFAULT_PROGRAMS = [
     badge: 'Tahfidz Inti',
     title: 'Halaqah Setoran & Ziyadah',
     description: 'Setoran hafalan baru secara tartil dan terukur dengan pendampingan musyrif/ustadz sesuai target capaian masing-masing santri.',
-    meta: 'Target terukur Ã¢â‚¬Â¢ Bimbingan personal',
+    meta: 'Target terukur â€¢ Bimbingan personal',
   },
   {
     badge: 'Penguatan Hafalan',
     title: "Muraja'ah & Sima'an Berkala",
     description: "Pengulangan hafalan lama secara konsisten agar mutqin, disertai sesi sima'an dan evaluasi hafalan per juz.",
-    meta: 'Mutqin & terjaga Ã¢â‚¬Â¢ Evaluasi rutin',
+    meta: 'Mutqin & terjaga â€¢ Evaluasi rutin',
   },
   {
     badge: 'Tahsin & Adab',
     title: 'Tahsin Tilawah & Pembinaan Adab',
     description: "Pembenahan makharijul huruf, sifatul huruf, dan hukum tajwid yang dipadukan dengan penanaman adab penghafal Al-Qur'an.",
-    meta: "Sanad & adab Ã¢â‚¬Â¢ Akhlak Qur'ani",
+    meta: "Sanad & adab â€¢ Akhlak Qur'ani",
   },
   {
     badge: 'Kaderisasi',
     title: 'Kajian Keislaman & Bina Pribadi',
     description: "Pendampingan ibadah harian, fiqih praktis, dan pembiasaan karakter mandiri sebagai generasi Qur'ani di tengah masyarakat.",
-    meta: 'Pembiasaan harian Ã¢â‚¬Â¢ Berkarakter',
+    meta: 'Pembiasaan harian â€¢ Berkarakter',
   },
 ];
 
 const DEFAULT_RHYTHM = [
-  { time_range: "04:00 â€“ 06:00 WIB', activity: 'Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh" },
-  { time_range: "07:30 â€“ 11:30 WIB', activity: 'Setoran Ziyadah / Tahsin & Muraja'ah Terbimbing" },
-  { time_range: "11:30 â€“ 13:00 WIB', activity: 'Sholat Dzuhur Berjamaah, Makan Siang & Istirahat" },
-  { time_range: "15:00 â€“ 17:30 WIB', activity: 'Muraja'ah Mandiri / Kelompok & Persiapan Sore" },
-  { time_range: "17:45 â€“ 20:30 WIB', activity: 'Sholat Maghrib, Muraja'ah / Tadarus, Sholat Isya & Kajian" },
+  { time_range: "04:00 – 06:00 WIB', activity: 'Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh" },
+  { time_range: "07:30 – 11:30 WIB', activity: 'Setoran Ziyadah / Tahsin & Muraja'ah Terbimbing" },
+  { time_range: "11:30 – 13:00 WIB', activity: 'Sholat Dzuhur Berjamaah, Makan Siang & Istirahat" },
+  { time_range: "15:00 – 17:30 WIB', activity: 'Muraja'ah Mandiri / Kelompok & Persiapan Sore" },
+  { time_range: "17:45 – 20:30 WIB', activity: 'Sholat Maghrib, Muraja'ah / Tadarus, Sholat Isya & Kajian" },
 ];
 
 let profile = { ...DEFAULT_PROFILE };
@@ -588,66 +588,6 @@ if (supabaseUrl && supabaseAnonKey) {
 </section>
 
 
-<script>
-(function () {
-  const storageKey = "mtq_santri_gallery_items_v1";
-  const track = document.getElementById("santri-gallery-track") || document.querySelector("#galeri-kegiatan-santri div[style*='overflow-x:auto']") || document.querySelector("#galeri-kegiatan-santri div[style*='repeat(auto-fit']");
-  const prevBtn = document.getElementById("btn-santri-prev");
-  const nextBtn = document.getElementById("btn-santri-next");
-  if (!track) return;
-
-  function applySliderStyles() {
-    track.style.display = "flex";
-    track.style.flexDirection = "row";
-    track.style.gap = "1rem";
-    track.style.overflowX = "auto";
-    track.style.scrollBehavior = "smooth";
-    track.style.scrollSnapType = "x mandatory";
-    track.style.paddingBottom = "0.5rem";
-
-    Array.from(track.children).forEach(function (card) {
-      card.style.flex = "0 0 270px";
-      card.style.maxWidth = "82vw";
-      card.style.scrollSnapAlign = "start";
-    });
-  }
-
-  function renderCards(list) {
-    if (!Array.isArray(list) || !list.length) return;
-    track.innerHTML = list.map(function (item) {
-      const tag = (item.tag || "Kegiatan Santri").replace(/</g, "&lt;");
-      const title = (item.title || "Dokumentasi Santri MTQ").replace(/</g, "&lt;");
-      const desc = (item.description || "").replace(/</g, "&lt;");
-      const img = (item.image_url || "/images/logo-mtq.png").replace(/"/g, "&quot;");
-      return `<article style="flex:0 0 270px;max-width:82vw;scroll-snap-align:start;background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,23,42,0.22);display:flex;flex-direction:column;">
-        <img src="${img}" alt="${title}" style="width:100%;height:190px;object-fit:cover;display:block;background:#e2e8f0;" />
-        <div style="padding:1rem 1.1rem;display:flex;flex-direction:column;gap:0.35rem;flex:1;">
-          <span style="display:inline-block;align-self:flex-start;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0b4a8b;background:#eff6ff;padding:0.22rem 0.6rem;border-radius:999px;">${tag}</span>
-          <h4 style="margin:0.15rem 0 0;font-size:1rem;font-weight:800;color:#0f172a;line-height:1.35;">${title}</h4>
-          <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#475569;">${desc}</p>
-        </div>
-      </article>`;
-    }).join("");
-    applySliderStyles();
-  }
-
-  prevBtn?.addEventListener("click", function () {
-    track.scrollBy({ left: -300, behavior: "smooth" });
-  });
-
-  nextBtn?.addEventListener("click", function () {
-    track.scrollBy({ left: 300, behavior: "smooth" });
-  });
-
-  try {
-    const cached = JSON.parse(localStorage.getItem(storageKey) || "null");
-    if (Array.isArray(cached) && cached.length) {
-      renderCards(cached);
-      return;
-    }
-  } catch (_) {}
-
-  applySliderStyles();
 </script>
 <script is:inline define:vars={{ supabaseUrl, supabaseAnonKey }}>
   (async function loadFromSupabase() {
