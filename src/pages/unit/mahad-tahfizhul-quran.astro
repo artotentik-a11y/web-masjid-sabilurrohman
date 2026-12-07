@@ -650,26 +650,35 @@ if (supabaseUrl && supabaseAnonKey) {
   applySliderStyles();
 </script>
 <script is:inline define:vars={{ supabaseUrl, supabaseAnonKey }}>
-  window.__PUBLIC_SUPABASE_URL__ = supabaseUrl || "";
-  window.__PUBLIC_SUPABASE_ANON_KEY__ = supabaseAnonKey || "";
   (async function loadFromSupabase() {
     try {
-      const sbUrl = (document.querySelector("[data-sb-url]")?.getAttribute("data-sb-url") || window.__PUBLIC_SUPABASE_URL__ || "").trim().replace(/\/+$/, "");
-      const sbKey = (document.querySelector("[data-sb-key]")?.getAttribute("data-sb-key") || window.__PUBLIC_SUPABASE_ANON_KEY__ || "");
+      const sbUrl = String(supabaseUrl || "").trim().replace(/\/+$/, "");
+      const sbKey = String(supabaseAnonKey || "").trim();
       if (!sbUrl || !sbKey) return;
-      const res = await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default&select=items", {
-        headers: { "apikey": sbKey, "Authorization": "Bearer " + sbKey },
+
+      const endpoint = sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default&select=items&_t=" + Date.now();
+      const res = await fetch(endpoint, {
+        headers: {
+          "apikey": sbKey,
+          "Authorization": "Bearer " + sbKey
+        },
         cache: "no-store"
       });
       if (!res.ok) return;
+
       const rows = await res.json();
       const sbItems = rows && rows[0] && rows[0].items;
-      if (Array.isArray(sbItems) && sbItems.length) {
-        try { localStorage.setItem(storageKey, JSON.stringify(sbItems)); } catch (_) {}
-        renderCards(sbItems);
+      if (Array.isArray(sbItems) && sbItems.length > 0) {
+        if (typeof storageKey !== "undefined" && storageKey) {
+          try { localStorage.setItem(storageKey, JSON.stringify(sbItems)); } catch (_) {}
+        }
+        if (typeof renderCards === "function") {
+          renderCards(sbItems);
+        }
       }
     } catch (_) {}
   })();
+</script>
 })();
 </script>
 
