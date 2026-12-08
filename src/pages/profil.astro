@@ -17,9 +17,24 @@ const missions = [
 'Meningkatkan kesejahteraan umat/jamaah dengan mengoptimalkan zakat, infak, dan sedekah.'
 ];
 ---
+---
 <BaseLayout title="Profil Masjid" description="Sejarah, visi, misi, dan identitas Masjid Sabilurrohman Kauman Wiradesa.">
-  <section class="page-hero">
+<section class="page-hero">
 </div>
+
+</section>
+<section class="section" style="padding-top:32px;padding-bottom:48px;">
+  <div class="container">
+    <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#ea580c;font-family:'Montserrat',sans-serif;">DATA MASJID</div>
+    <h2 style="margin:6px 0 18px 0;font-size:28px;font-weight:800;color:#0f172a;font-family:'Montserrat',sans-serif;">Identitas dalam angka</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+      {facts.map(([label, val]) => (
+        <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+          <div style="font-size:12px;font-weight:500;color:#64748b;font-family:'Montserrat',sans-serif;">{label}</div>
+          <div style="margin-top:8px;font-size:20px;font-weight:800;color:#1d4ed8;font-family:'Montserrat',sans-serif;">{val}</div>
+        </div>
+      ))}
+    </div>
 <!-- sabilurrohman-profil-maps-start -->
 <style id="profil-maps-style" is:global>
   [data-profil-map-card="1"], [data-profil-map-card="1"] * {
@@ -64,5 +79,6 @@ const missions = [
   </div>
 </div>
 <!-- sabilurrohman-profil-maps-end -->
+  </div>
 </section>
 </BaseLayout>
