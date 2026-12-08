@@ -5,7 +5,7 @@ import { createClient } from '@supabase/supabase-js';
 export const prerender = false;
 
 const DEFAULT_PROFILE = {
-  badge: "Unit Pendidikan Al-Qur'an â€¢ Kauman, Wiradesa",
+  badge: "Unit Pendidikan Al-Qur'an • Kauman, Wiradesa",
   title: "Ma'had Tahfizhul Qur'an Sabilurrohman",
   lead: "Pusat pembinaan hafalan Al-Qur'an, tahsin bacaan, muraja'ah terstruktur, dan pembentukan adab Qur'ani di lingkungan Masjid Sabilurrohman Kauman–Wiradesa, Pekalongan.",
   highlight_kicker: "Ekosistem Ma'had",
@@ -41,34 +41,34 @@ const DEFAULT_PROGRAMS = [
     badge: 'Tahfidz Inti',
     title: 'Halaqah Setoran & Ziyadah',
     description: 'Setoran hafalan baru secara tartil dan terukur dengan pendampingan musyrif/ustadz sesuai target capaian masing-masing santri.',
-    meta: 'Target terukur â€¢ Bimbingan personal',
+    meta: 'Target terukur • Bimbingan personal',
   },
   {
     badge: 'Penguatan Hafalan',
     title: "Muraja'ah & Sima'an Berkala",
     description: "Pengulangan hafalan lama secara konsisten agar mutqin, disertai sesi sima'an dan evaluasi hafalan per juz.",
-    meta: 'Mutqin & terjaga â€¢ Evaluasi rutin',
+    meta: 'Mutqin & terjaga • Evaluasi rutin',
   },
   {
     badge: 'Tahsin & Adab',
     title: 'Tahsin Tilawah & Pembinaan Adab',
     description: "Pembenahan makharijul huruf, sifatul huruf, dan hukum tajwid yang dipadukan dengan penanaman adab penghafal Al-Qur'an.",
-    meta: "Sanad & adab â€¢ Akhlak Qur'ani",
+    meta: "Sanad & adab • Akhlak Qur'ani",
   },
   {
     badge: 'Kaderisasi',
     title: 'Kajian Keislaman & Bina Pribadi',
     description: "Pendampingan ibadah harian, fiqih praktis, dan pembiasaan karakter mandiri sebagai generasi Qur'ani di tengah masyarakat.",
-    meta: 'Pembiasaan harian â€¢ Berkarakter',
+    meta: 'Pembiasaan harian • Berkarakter',
   },
 ];
 
 const DEFAULT_RHYTHM = [
-  { time_range: "04:00 – 06:00 WIB', activity: 'Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh" },
-  { time_range: "07:30 – 11:30 WIB', activity: 'Setoran Ziyadah / Tahsin & Muraja'ah Terbimbing" },
-  { time_range: "11:30 – 13:00 WIB', activity: 'Sholat Dzuhur Berjamaah, Makan Siang & Istirahat" },
-  { time_range: "15:00 – 17:30 WIB', activity: 'Muraja'ah Mandiri / Kelompok & Persiapan Sore" },
-  { time_range: "17:45 – 20:30 WIB', activity: 'Sholat Maghrib, Muraja'ah / Tadarus, Sholat Isya & Kajian" },
+  { time_range: "04:00 – 06:00 WIB — Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh },
+  { time_range: "07:30 – 11:30 WIB — Setoran Ziyadah / Tahsin & Murajaah Terbimbing" },
+  { time_range: "11:30 – 13:00 WIB — Sholat Dzuhur Berjamaah, Makan Siang & Istirahat },
+  { time_range: "15:00 – 17:30 WIB — Murajaah Mandiri / Kelompok & Persiapan Sore" },
+  { time_range: "17:45 – 20:30 WIB — Sholat Maghrib, Murajaah / Tadarus, Sholat Isya & Kajian" },
 ];
 
 let profile = { ...DEFAULT_PROFILE };
