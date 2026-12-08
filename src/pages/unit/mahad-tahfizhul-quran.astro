@@ -894,3 +894,37 @@ if (supabaseUrl && supabaseAnonKey) {
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initGallery, { once: true }); } else { initGallery(); }
 })();
 </script>
+
+<script id="mahad-text-sanitizer" is:inline>
+(function () {
+  function cleanString(str) {
+    var s = String(str || "");
+    s = s.replace(/Ã¢â‚¬â€¢|â€¢|Â·|Ã‚·/g, " • ");
+    s = s.replace(/Ã¢â‚¬â€œ|â€“|Ã¢â‚¬â€|â€”/g, " – ");
+    s = s.replace(/Ã[^s<>{}"']{1,6}/g, " • ");
+    s = s.replace(/â[^s<>{}"']{1,6}/g, " – ");
+    s = s.replace(/(d{2}:d{2}s*[–-]s*d{2}:d{2}s*WIB)['"]?s*,?s*activity:s*['"]([^'"]+)['"]/gi, "$1 — $2");
+    s = s.replace(/s{2,}/g, " ");
+    return s.trim();
+  }
+
+  function sanitizeDom() {
+    var targets = document.querySelectorAll("p, span, div, h1, h2, h3, h4, li");
+    targets.forEach(function (el) {
+      if (el.children.length > 0) return;
+      var orig = el.textContent || "";
+      if (!orig) return;
+      var next = cleanString(orig);
+      if (next !== orig) {
+        el.textContent = next;
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", sanitizeDom, { once: true });
+  } else {
+    sanitizeDom();
+  }
+})();
+</script>
