@@ -64,9 +64,9 @@ const DEFAULT_PROGRAMS = [
 ];
 
 const DEFAULT_RHYTHM = [
-  { time_range: "04:00 – 06:00 WIB — Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh },
+  { time_range: "04:00 – 06:00 WIB — Sholat Subuh Berjamaah, Dzikir Pagi & Halaqah Subuh" },
   { time_range: "07:30 – 11:30 WIB — Setoran Ziyadah / Tahsin & Murajaah Terbimbing" },
-  { time_range: "11:30 – 13:00 WIB — Sholat Dzuhur Berjamaah, Makan Siang & Istirahat },
+  { time_range: "11:30 – 13:00 WIB — Sholat Dzuhur Berjamaah, Makan Siang & Istirahat" },
   { time_range: "15:00 – 17:30 WIB — Murajaah Mandiri / Kelompok & Persiapan Sore" },
   { time_range: "17:45 – 20:30 WIB — Sholat Maghrib, Murajaah / Tadarus, Sholat Isya & Kajian" },
 ];
@@ -592,9 +592,9 @@ if (supabaseUrl && supabaseAnonKey) {
 </script>
 </script>
 </script>
-</script>
-</script>
-</script>
+
+
+
 <script is:inline define:vars={{ supabaseUrl, supabaseAnonKey }}>
   (async function loadFromSupabase() {
     try {
@@ -711,15 +711,15 @@ if (supabaseUrl && supabaseAnonKey) {
       }).join("");
     } catch (_) {}
   })();
-</script>
-</script>
-</script>
-</script>
-</script>
-</script>
-</script>
+
+
+
+
+
+
+
 })();
-</script>
+
 
 </BaseLayout>
 
@@ -893,14 +893,14 @@ if (supabaseUrl && supabaseAnonKey) {
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initGallery, { once: true }); } else { initGallery(); }
 })();
-</script>
+
 
 <script id="mahad-text-sanitizer" is:inline>
 (function () {
   function cleanString(str) {
     var s = String(str || "");
-    s = s.replace(/Ã¢â‚¬â€¢|â€¢|Â·|Ã‚·/g, " • ");
-    s = s.replace(/Ã¢â‚¬â€œ|â€“|Ã¢â‚¬â€|â€”/g, " – ");
+    s = s.replace(/ • | • | · | · /g, " • ");
+    s = s.replace(/ – | – | — | — /g, " – ");
     s = s.replace(/Ã[^s<>{}"']{1,6}/g, " • ");
     s = s.replace(/â[^s<>{}"']{1,6}/g, " – ");
     s = s.replace(/(d{2}:d{2}s*[–-]s*d{2}:d{2}s*WIB)['"]?s*,?s*activity:s*['"]([^'"]+)['"]/gi, "$1 — $2");
@@ -927,4 +927,31 @@ if (supabaseUrl && supabaseAnonKey) {
     sanitizeDom();
   }
 })();
-</script>
+
+
+<script id="mahad-clean-dom" is:inline>
+(function () {
+  function fixText(val) {
+    var s = String(val || "");
+    s = s.replace(/(\d{2}:\d{2}\s*[\u2013-]\s*\d{2}:\d{2}\s*WIB)['"]?,?\s*activity:\s*['"]([^'"]+)['"]/gi, "$1 — $2");
+    s = s.replace(/\s{2,}/g, " ");
+    return s.trim();
+  }
+  function runFix() {
+    var nodes = document.querySelectorAll("p, span, div, h1, h2, h3, h4, li");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.children.length > 0) continue;
+      var prev = el.textContent || "";
+      if (!prev) continue;
+      var next = fixText(prev);
+      if (next !== prev) el.textContent = next;
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", runFix, { once: true });
+  } else {
+    runFix();
+  }
+})();
+
