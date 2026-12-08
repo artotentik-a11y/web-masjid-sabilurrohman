@@ -421,6 +421,14 @@ const navItems = [
     }
   
   .brand-logo ~ strong, .brand-logo ~ span { display: none !important; }
+
+  /* hide-brand-side-only */
+  .brand-logo ~ strong,
+  .brand-logo ~ span,
+  .brand-logo + div,
+  .brand-logo + span {
+    display: none !important;
+  }
 </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -432,8 +440,8 @@ const navItems = [
       <a href="/" class="brand">
         <img src="/images/logo-sabilurrohman.png" alt="Logo Masjid Sabilurrohman" class="brand-logo" />
         <div class="brand-text">
-          <strong>Masjid Sabilurrohman</strong>
-          <span>Kauman &middot; Wiradesa &middot; Pekalongan</span>
+          
+          
         </div>
       </a>
       <nav class="main-nav">
