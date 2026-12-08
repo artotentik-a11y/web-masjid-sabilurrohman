@@ -734,244 +734,163 @@ if (supabaseUrl && supabaseAnonKey) {
 
 
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-<style id="mahad-montserrat-style" is:global>
-  [data-mahad-gallery-section="1"],
-  [data-mahad-gallery-section="1"] * {
-    font-family: "Montserrat", sans-serif !important;
-  }
-
-  [data-mahad-gallery-track="1"] {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    gap: 18px !important;
-    margin-top: 20px !important;
-    padding-bottom: 12px !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    scroll-snap-type: x mandatory !important;
-    scroll-behavior: smooth !important;
-    align-items: stretch !important;
-    scrollbar-width: thin;
-    scrollbar-color: #cbd5e1 transparent;
-  }
-
-  [data-mahad-gallery-track="1"] > article[data-mahad-card="1"] {
-    flex: 0 0 272px !important;
-    width: 272px !important;
-    min-width: 272px !important;
-    max-width: 272px !important;
-    scroll-snap-align: start !important;
-    background: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 16px !important;
-    overflow: hidden !important;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
-    display: flex !important;
-    flex-direction: column !important;
-  }
-
-  [data-mahad-gallery-nav="1"] {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 8px !important;
-    margin-top: 10px !important;
-  }
-
-  [data-mahad-gallery-nav="1"] button {
-    width: 36px !important;
-    height: 36px !important;
-    border-radius: 9999px !important;
-    border: 1px solid #cbd5e1 !important;
-    background: #ffffff !important;
-    color: #0f172a !important;
-    font-size: 16px !important;
-    font-weight: 700 !important;
-    line-height: 1 !important;
-    cursor: pointer !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
-  }
-
-  [data-mahad-gallery-nav="1"] button:hover {
-    background: #f8fafc !important;
-    border-color: #047857 !important;
-    color: #047857 !important;
-  }
+<style id="mahad-montserrat-gallery-css" is:global>
+[data-mahad-sec="1"], [data-mahad-sec="1"] * { font-family: "Montserrat", sans-serif !important; }
+[data-mahad-track="1"] { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 18px !important; margin-top: 20px !important; padding-bottom: 12px !important; overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x mandatory !important; scroll-behavior: smooth !important; align-items: stretch !important; }
+[data-mahad-track="1"] > article[data-mahad-card="1"] { flex: 0 0 272px !important; width: 272px !important; min-width: 272px !important; max-width: 272px !important; scroll-snap-align: start !important; background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 16px !important; overflow: hidden !important; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important; display: flex !important; flex-direction: column !important; }
+[data-mahad-nav="1"] { display: flex !important; align-items: center !important; justify-content: flex-end !important; gap: 8px !important; margin-top: 10px !important; }
+[data-mahad-nav="1"] button { width: 36px !important; height: 36px !important; border-radius: 9999px !important; border: 1px solid #cbd5e1 !important; background: #ffffff !important; color: #0f172a !important; font-size: 16px !important; font-weight: 700 !important; cursor: pointer !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
 </style>
-
 <script is:inline define:vars={{ supabaseUrl, supabaseAnonKey }}>
-(function mahadGalleryFinalHorizontal() {
-  function esc(v) {
-    return String(v || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+(function () {
+  function validSrc(val) {
+    var s = String(val || "").trim();
+    if (!s || s.length > 2500000) return false;
+    if (/\s/.test(s) && s.indexOf("data:image/") !== 0) return false;
+    return s.indexOf("https://") === 0 || s.indexOf("http://") === 0 || s.indexOf("data:image/") === 0 || s.indexOf("/") === 0;
   }
-
-  function findGallerySectionAndTrack() {
+  function locateGallery() {
     var headings = Array.from(document.querySelectorAll("h1,h2,h3,h4"));
-    var heading = headings.find(function (el) {
-      return (el.textContent || "").indexOf("Galeri Foto Kegiatan Santri") !== -1;
-    });
-    if (!heading) return null;
-
-    var sec = heading.closest("section") || heading.parentElement;
+    var h = headings.find(function (el) { return (el.textContent || "").indexOf("Galeri Foto Kegiatan Santri") !== -1; });
+    if (!h) return null;
+    var sec = h.closest("section") || h.parentElement;
     if (!sec) return null;
-    sec.setAttribute("data-mahad-gallery-section", "1");
-
-    var divs = Array.from(sec.querySelectorAll("div")).filter(function (d) {
-      return !d.contains(heading) && d.children.length >= 2;
-    });
+    sec.setAttribute("data-mahad-sec", "1");
+    var divs = Array.from(sec.querySelectorAll("div")).filter(function (d) { return !d.contains(h) && d.children.length >= 2; });
     if (!divs.length) return null;
-
-    divs.sort(function (a, b) {
-      return b.children.length - a.children.length;
-    });
-
+    divs.sort(function (a, b) { return b.children.length - a.children.length; });
     var track = divs[0];
-    track.setAttribute("data-mahad-gallery-track", "1");
+    track.setAttribute("data-mahad-track", "1");
     return { sec: sec, track: track };
   }
-
-  function ensureControls(track) {
+  function renderNav(track) {
     if (!track || !track.parentElement) return;
-    var parent = track.parentElement;
-    var existing = parent.querySelector("[data-mahad-gallery-nav='1']");
-    if (existing) existing.remove();
-
+    var old = track.parentElement.querySelector("[data-mahad-nav='1']");
+    if (old) old.remove();
     var nav = document.createElement("div");
-    nav.setAttribute("data-mahad-gallery-nav", "1");
-
-    var prev = document.createElement("button");
-    prev.type = "button";
-    prev.setAttribute("aria-label", "Geser galeri ke kiri");
-    prev.innerHTML = "&#8592;";
-
-    var next = document.createElement("button");
-    next.type = "button";
-    next.setAttribute("aria-label", "Geser galeri ke kanan");
-    next.innerHTML = "&#8594;";
-
-    prev.addEventListener("click", function () {
-      track.scrollBy({ left: -300, behavior: "smooth" });
-    });
-    next.addEventListener("click", function () {
-      track.scrollBy({ left: 300, behavior: "smooth" });
-    });
-
-    nav.appendChild(prev);
-    nav.appendChild(next);
+    nav.setAttribute("data-mahad-nav", "1");
+    var prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.setAttribute("aria-label", "Geser kiri");
+    prevBtn.textContent = "\u2190";
+    var nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.setAttribute("aria-label", "Geser kanan");
+    nextBtn.textContent = "\u2192";
+    prevBtn.addEventListener("click", function () { track.scrollBy({ left: -300, behavior: "smooth" }); });
+    nextBtn.addEventListener("click", function () { track.scrollBy({ left: 300, behavior: "smooth" }); });
+    nav.appendChild(prevBtn);
+    nav.appendChild(nextBtn);
     track.insertAdjacentElement("afterend", nav);
   }
-
-  function renderCards(rawItems) {
-    if (!Array.isArray(rawItems) || !rawItems.length) return;
-    var found = findGallerySectionAndTrack();
-    if (!found || !found.track) return;
-    var track = found.track;
-
-    var valid = rawItems
-      .filter(function (it) {
-        if (!it || typeof it !== "object") return false;
-        var t = String(it.title || it.judul || it.name || "").trim();
-        var img = String(it.image_url || it.image || it.photo_url || it.photo || it.url || it.src || "").trim();
-        var badTitle = !t || t.indexOf("data:image/") === 0 || t.length > 140;
-        return !badTitle && img.length > 0;
-      })
-      .slice(0, 8);
-
-    var items = valid.length ? valid : rawItems.slice(0, 8);
-    if (!items.length) return;
-
-    track.innerHTML = items.map(function (item, idx) {
-      var rawTitle = String((item && (item.title || item.judul || item.name)) || "").trim();
-      var title = (!rawTitle || rawTitle.indexOf("data:image/") === 0 || rawTitle.length > 140)
-        ? ("Dokumentasi Santri #" + (idx + 1))
-        : rawTitle;
-      var category = String((item && (item.category || item.kategori || item.tag)) || "KEGIATAN SANTRI").trim();
-      var desc = String((item && (item.description || item.deskripsi || item.caption || item.desc)) || "").trim();
-      var imgSrc = String((item && (item.image_url || item.image || item.photo_url || item.photo || item.url || item.src)) || "").trim();
-
-      var descHtml = desc
-        ? "<p style=\"margin:8px 0 0 0;font-size:13px;font-weight:400;line-height:1.55;color:#475569;\">" + esc(desc) + "</p>"
-        : "";
-
-      return (
-        "<article data-mahad-card=\"1\">" +
-          "<div style=\"width:100%;height:185px;overflow:hidden;background:#f1f5f9;flex-shrink:0;\">" +
-            "<img src=\"" + esc(imgSrc) + "\" alt=\"" + esc(title) + "\" style=\"width:100%;height:100%;object-fit:cover;display:block;\" loading=\"lazy\" />" +
-          "</div>" +
-          "<div style=\"padding:16px;display:flex;flex-direction:column;flex:1;justify-content:flex-start;\">" +
-            "<div style=\"font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#047857;\">" + esc(category) + "</div>" +
-            "<h3 style=\"margin:6px 0 0 0;font-size:16px;font-weight:700;line-height:1.35;color:#0f172a;\">" + esc(title) + "</h3>" +
-            descHtml +
-          "</div>" +
-        "</article>"
-      );
-    }).join("");
-
-    track.querySelectorAll("img").forEach(function (img) {
-      img.addEventListener("error", function () {
-        var art = img.closest("article");
-        if (art) art.remove();
-      }, { once: true });
-    });
-
-    ensureControls(track);
+  function buildCardNode(item) {
+    var title = String((item && (item.title || item.judul || item.name)) || "Kegiatan Santri").trim();
+    var category = String((item && (item.category || item.kategori || item.tag)) || "KEGIATAN SANTRI").trim();
+    var desc = String((item && (item.description || item.deskripsi || item.caption || item.desc)) || "").trim();
+    var imgUrl = String((item && (item.image_url || item.image || item.photo_url || item.photo || item.url || item.src)) || "").trim();
+    var art = document.createElement("article");
+    art.setAttribute("data-mahad-card", "1");
+    var imgWrap = document.createElement("div");
+    imgWrap.style.width = "100%";
+    imgWrap.style.height = "185px";
+    imgWrap.style.overflow = "hidden";
+    imgWrap.style.background = "#f1f5f9";
+    imgWrap.style.flexShrink = "0";
+    var img = document.createElement("img");
+    img.src = imgUrl;
+    img.alt = title;
+    img.loading = "lazy";
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.objectFit = "cover";
+    img.style.display = "block";
+    img.addEventListener("error", function () { if (art && art.parentElement) art.remove(); }, { once: true });
+    imgWrap.appendChild(img);
+    art.appendChild(imgWrap);
+    var body = document.createElement("div");
+    body.style.padding = "16px";
+    body.style.display = "flex";
+    body.style.flexDirection = "column";
+    body.style.flex = "1";
+    var catEl = document.createElement("div");
+    catEl.style.fontSize = "11px";
+    catEl.style.fontWeight = "700";
+    catEl.style.letterSpacing = "0.06em";
+    catEl.style.textTransform = "uppercase";
+    catEl.style.color = "#047857";
+    catEl.textContent = category;
+    var titleEl = document.createElement("h3");
+    titleEl.style.margin = "6px 0 0 0";
+    titleEl.style.fontSize = "16px";
+    titleEl.style.fontWeight = "700";
+    titleEl.style.lineHeight = "1.35";
+    titleEl.style.color = "#0f172a";
+    titleEl.textContent = title;
+    body.appendChild(catEl);
+    body.appendChild(titleEl);
+    if (desc && !validSrc(desc)) {
+      var descEl = document.createElement("p");
+      descEl.style.margin = "8px 0 0 0";
+      descEl.style.fontSize = "13px";
+      descEl.style.fontWeight = "400";
+      descEl.style.lineHeight = "1.55";
+      descEl.style.color = "#475569";
+      descEl.textContent = desc;
+      body.appendChild(descEl);
+    }
+    art.appendChild(body);
+    return art;
   }
-
-  async function run() {
+  function renderGallery(rawItems) {
+    if (!Array.isArray(rawItems) || !rawItems.length) return;
+    var loc = locateGallery();
+    if (!loc || !loc.track) return;
+    var track = loc.track;
+    var filtered = rawItems.filter(function (it) {
+      if (!it || typeof it !== "object") return false;
+      var t = String(it.title || it.judul || it.name || "").trim();
+      var img = String(it.image_url || it.image || it.photo_url || it.photo || it.url || it.src || "").trim();
+      var titleOk = t.length > 0 && t.indexOf("data:image/") !== 0 && t.length <= 140;
+      return titleOk && validSrc(img);
+    }).slice(0, 8);
+    if (!filtered.length) return;
+    while (track.firstChild) { track.removeChild(track.firstChild); }
+    filtered.forEach(function (item) { track.appendChild(buildCardNode(item)); });
+    renderNav(track);
+  }
+  async function initGallery() {
     try {
       var attrUrl = document.querySelector("[data-sb-url]") ? document.querySelector("[data-sb-url]").getAttribute("data-sb-url") : "";
       var attrKey = document.querySelector("[data-sb-key]") ? document.querySelector("[data-sb-key]").getAttribute("data-sb-key") : "";
-      var sbUrl = String(supabaseUrl || attrUrl || "").trim().replace(//+$/, "");
+      var sbUrl = String(supabaseUrl || attrUrl || "").trim().replace(/\/+$/, "");
       var sbKey = String(supabaseAnonKey || attrKey || "").trim();
       if (!sbUrl || !sbKey || sbUrl.indexOf("{supabaseUrl}") !== -1) return;
-
-      var r = await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default&select=items", {
+      var res = await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?id=eq.default&select=items", {
         headers: { "apikey": sbKey, "Authorization": "Bearer " + sbKey },
         cache: "no-store"
       });
-      if (!r.ok) return;
-      var rows = await r.json();
+      if (!res.ok) return;
+      var rows = await res.json();
       var items = rows && rows[0] && rows[0].items;
       if (!Array.isArray(items) || !items.length) return;
-
-      try {
-        Object.keys(localStorage).forEach(function (k) {
-          if (/mahad|gallery|santri/i.test(k)) localStorage.removeItem(k);
-        });
-      } catch (_) {}
-
-      window.__MAHAD_ITEMS__ = items;
-      renderCards(items);
-
-      var found = findGallerySectionAndTrack();
-      if (found && found.track && !found.track.dataset.mahadObs) {
-        found.track.dataset.mahadObs = "1";
+      try { Object.keys(localStorage).forEach(function (k) { if (/mahad|gallery|santri/i.test(k)) localStorage.removeItem(k); }); } catch (_) {}
+      window.__MAHAD_GALLERY_CACHE__ = items;
+      renderGallery(items);
+      var loc = locateGallery();
+      if (loc && loc.track && !loc.track.dataset.mahadObserver) {
+        loc.track.dataset.mahadObserver = "1";
         new MutationObserver(function () {
-          if (!found.track.querySelector("[data-mahad-card='1']") && Array.isArray(window.__MAHAD_ITEMS__)) {
-            renderCards(window.__MAHAD_ITEMS__);
+          if (!loc.track.querySelector("[data-mahad-card='1']") && Array.isArray(window.__MAHAD_GALLERY_CACHE__)) {
+            renderGallery(window.__MAHAD_GALLERY_CACHE__);
           }
-        }).observe(found.track, { childList: true });
+        }).observe(loc.track, { childList: true });
       }
     } catch (_) {}
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", run, { once: true });
-  } else {
-    run();
-  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initGallery, { once: true }); } else { initGallery(); }
 })();
 </script>
-
