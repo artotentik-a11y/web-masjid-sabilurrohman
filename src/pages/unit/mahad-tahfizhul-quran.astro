@@ -1028,3 +1028,40 @@ const createGalleryCard = (item, index) => {
   }
 })();
 </script>
+
+<style id="hide-header-brand-text" is:global>
+  header a img + div,
+  header a img + span,
+  header img + div,
+  header img + span,
+  [data-brand-text="1"] {
+    display: none !important;
+  }
+</style>
+<script id="mark-header-brand-text" is:inline>
+(function () {
+  function hideBrandSideText() {
+    var imgs = document.querySelectorAll("header img, nav img");
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      var parent = img.parentElement;
+      if (!parent) continue;
+      var kids = parent.children;
+      for (var j = 0; j < kids.length; j++) {
+        var el = kids[j];
+        if (el === img) continue;
+        var txt = (el.textContent || "").trim();
+        if (/masjid sabilurrohman|kauman|wiradesa|pekalongan/i.test(txt)) {
+          el.setAttribute("data-brand-text", "1");
+          el.style.display = "none";
+        }
+      }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hideBrandSideText, { once: true });
+  } else {
+    hideBrandSideText();
+  }
+})();
+</script>
