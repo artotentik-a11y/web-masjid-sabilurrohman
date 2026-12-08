@@ -1,86 +1,155 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const facts = [ ['Luas tanah','± 1.480 m²'], ['Luas bangunan','± 400 m²'], ['Daya tampung','± 500 jamaah'], ['Status tanah','Wakaf Persyarikatan'] ];
+
+const facts = [
+  ['Luas tanah', '± 1.480 m²'],
+  ['Luas bangunan', '± 400 m²'],
+  ['Daya tampung', '± 500 jamaah'],
+  ['Status tanah', 'Wakaf Persyarikatan']
+];
+
 const milestones = [
-  ['1930-an','Mushola Sabilurrohman didirikan oleh Mbah Diro dan istrinya, Mbah Siru, di Kauman, Wiradesa.'],
-  ['Perkembangan','Mushola dilanjutkan oleh Mbah Kamsar, kemudian berkembang menjadi masjid.'],
-  ['1974','Mulai digunakan untuk pelaksanaan salat Jumat.'],
-  ['2013','Rencana relokasi: tanah wakaf sekitar 1.480 m² dibeli pada 17 Maret 2013 seharga Rp640 juta, sebagaimana tercantum dalam profil.'],
-  ['2014','Masjid resmi pindah ke lokasi baru yang lebih luas dan representatif.'],
-  ['6 Juni 2015','Peresmian Masjid Sabilurrohman Kauman oleh Prof. Dr. H. Yunahar Ilyas, Lc.']
+  ['1930-an', 'Mushola Sabilurrohman didirikan oleh Mbah Diro dan istrinya, Mbah Siru, di Kauman, Wiradesa.'],
+  ['Perkembangan', 'Mushola dilanjutkan oleh Mbah Kamsar, kemudian berkembang menjadi masjid.'],
+  ['1974', 'Mulai digunakan untuk pelaksanaan salat Jumat.'],
+  ['2013', 'Rencana relokasi: tanah wakaf sekitar 1.480 m² dibeli pada 17 Maret 2013 seharga Rp640 juta, sebagaimana tercantum dalam profil.'],
+  ['2014', 'Masjid resmi pindah ke lokasi baru yang lebih luas dan representatif.'],
+  ['6 Juni 2015', 'Peresmian Masjid Sabilurrohman Kauman oleh Prof. Dr. H. Yunahar Ilyas, Lc.']
 ];
+
 const missions = [
-'Mengelola masjid sebagai pusat ibadah yang kondusif dan nyaman.',
-'Menyelenggarakan kegiatan dakwah untuk pembinaan umat.',
-'Menumbuhkembangkan kesadaran umat dalam memakmurkan dan menyejahterakan masjid.',
-'Membina remaja Muslim sebagai sarana kaderisasi dan kelangsungan syariat Islam.',
-'Meningkatkan kesejahteraan umat/jamaah dengan mengoptimalkan zakat, infak, dan sedekah.'
+  'Mengelola masjid sebagai pusat ibadah yang kondusif dan nyaman.',
+  'Menyelenggarakan kegiatan dakwah untuk pembinaan umat.',
+  'Menumbuhkembangkan kesadaran umat dalam memakmurkan dan menyejahterakan masjid.',
+  'Membina remaja Muslim sebagai sarana kaderisasi dan kelangsungan syariat Islam.',
+  'Meningkatkan kesejahteraan umat/jamaah dengan mengoptimalkan zakat, infak, dan sedekah.'
 ];
 ---
----
+
 <BaseLayout title="Profil Masjid" description="Sejarah, visi, misi, dan identitas Masjid Sabilurrohman Kauman Wiradesa.">
-<section class="page-hero">
-</div>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Mengenal rumah ibadah kita</span>
+      <h1>Berakar dalam sejarah,<br /><em>bertumbuh dalam pelayanan.</em></h1>
+      <p>Masjid Sabilurrohman Kauman, Wiradesa — pusat pemberdayaan umat menuju rida Allah.</p>
+    </div>
+  </section>
 
-</section>
-<section class="section" style="padding-top:32px;padding-bottom:48px;">
-  <div class="container">
-    <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#ea580c;font-family:'Montserrat',sans-serif;">DATA MASJID</div>
-    <h2 style="margin:6px 0 18px 0;font-size:28px;font-weight:800;color:#0f172a;font-family:'Montserrat',sans-serif;">Identitas dalam angka</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
-      {facts.map(([label, val]) => (
-        <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
-          <div style="font-size:12px;font-weight:500;color:#64748b;font-family:'Montserrat',sans-serif;">{label}</div>
-          <div style="margin-top:8px;font-size:20px;font-weight:800;color:#1d4ed8;font-family:'Montserrat',sans-serif;">{val}</div>
+  <section class="content-section">
+    <div class="container profile-intro">
+      <div>
+        <img class="profile-main-image" src="/images/mosque-hero.webp" alt="Masjid Sabilurrohman Kauman Wiradesa" />
+        <p class="image-caption">Masjid Sabilurrohman · Kauman, Wiradesa</p>
+      </div>
+      <div class="profile-copy">
+        <span class="eyebrow">Identitas masjid</span>
+        <h2>Rumah ibadah dan ruang pengabdian masyarakat.</h2>
+        <p>Masjid Sabilurrohman berada di Desa Kauman RT 05/RW 03, Kecamatan Wiradesa, Kabupaten Pekalongan. Berdasarkan profil masjid, perjalanan tempat ibadah ini bermula dari mushola yang didirikan pada era 1930-an dan terus berkembang hingga menempati lokasi sekarang.</p>
+        <p>Relokasi ke tempat yang lebih luas menjadi bagian dari ikhtiar menghadirkan ruang ibadah dan pelayanan yang lebih representatif bagi jamaah.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-warm">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Jejak perjalanan</span>
+          <h2>Sejarah Masjid Sabilurrohman</h2>
         </div>
-      ))}
+        <p>Disusun berdasarkan linimasa yang tercantum dalam dokumen profil masjid.</p>
+      </div>
+      <div class="timeline">
+        {milestones.map(([year, desc]) => (
+          <article class="timeline-item">
+            <strong>{year}</strong>
+            <p>{desc}</p>
+          </article>
+        ))}
+      </div>
     </div>
+  </section>
 
-  </div>
-
-<!-- sabilurrohman-profil-maps-start -->
-<style id="profil-maps-style" is:global>
-  [data-profil-map-card="1"], [data-profil-map-card="1"] * {
-    font-family: "Montserrat", sans-serif !important;
-    box-sizing: border-box !important;
-  }
-  [data-profil-map-card="1"] {
-    margin-top: 22px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 18px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-  }
-  [data-profil-map-frame="1"] {
-    margin-top: 14px;
-    width: 100%;
-    height: 330px;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid #cbd5e1;
-    background: #f1f5f9;
-  }
-  [data-profil-map-frame="1"] iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-  }
-</style>
-<div data-profil-map-card="1" data-maps-share="https://maps.app.goo.gl/wLgrWA6WBv4QGgn97">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-    <div>
-      <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#047857;">PETA LOKASI MASJID</div>
-      <h3 style="margin:4px 0 0 0;font-size:17px;font-weight:700;color:#0f172a;">Lokasi Masjid Sabilurrohman</h3>
-      <p style="margin:4px 0 0 0;font-size:13px;font-weight:400;color:#475569;">Kauman, Wiradesa, Kabupaten Pekalongan, Jawa Tengah.</p>
+  <section class="section">
+    <div class="container vision-grid">
+      <div class="vision-panel">
+        <span class="eyebrow">Visi</span>
+        <h2>Menjadikan Masjid Sabilurrohman sebagai Pusat Pemberdayaan Umat menuju Ridho Allah Subhanahu Wata’ala.</h2>
+      </div>
+      <div class="mission-panel">
+        <span class="eyebrow">Misi</span>
+        <h2>Ikhtiar pelayanan</h2>
+        <ol>
+          {missions.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ol>
+      </div>
     </div>
-    <a href="https://maps.app.goo.gl/wLgrWA6WBv4QGgn97" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;background:#0f172a;color:#ffffff;font-size:12px;font-weight:600;text-decoration:none;">Buka di Google Maps</a>
-  </div>
-  <div data-profil-map-frame="1">
-    <iframe id="profilGoogleMapsIframe" title="Peta Lokasi Masjid Sabilurrohman" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Masjid%20Sabilurrohman%20Kauman%20Wiradesa%20Pekalongan&t=&z=17&ie=UTF8&iwloc=&output=embed"></iframe>
-  </div>
-</div>
-<!-- sabilurrohman-profil-maps-end -->
-</section>
+  </section>
+
+  <section class="section section-warm" style="padding-top:32px;padding-bottom:48px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" style="color:#ea580c;font-family:'Montserrat',sans-serif;">DATA MASJID</span>
+          <h2 style="font-family:'Montserrat',sans-serif;">Identitas dalam angka</h2>
+        </div>
+      </div>
+
+      <div class="fact-grid">
+        {facts.map(([label, val]) => (
+          <div class="fact-card" style="font-family:'Montserrat',sans-serif;">
+            <span>{label}</span>
+            <strong style="color:#1d4ed8;">{val}</strong>
+          </div>
+        ))}
+      </div>
+
+      <!-- sabilurrohman-profil-maps-start -->
+      <style id="profil-maps-style" is:global>
+        [data-profil-map-card="1"], [data-profil-map-card="1"] * {
+          font-family: "Montserrat", sans-serif !important;
+          box-sizing: border-box !important;
+        }
+        [data-profil-map-card="1"] {
+          margin-top: 22px;
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 16px;
+          padding: 18px;
+          box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        }
+        [data-profil-map-frame="1"] {
+          margin-top: 14px;
+          width: 100%;
+          height: 330px;
+          border-radius: 12px;
+          overflow: hidden;
+          border: 1px solid #cbd5e1;
+          background: #f1f5f9;
+        }
+        [data-profil-map-frame="1"] iframe {
+          width: 100%;
+          height: 100%;
+          border: 0;
+          display: block;
+        }
+      </style>
+      <div data-profil-map-card="1" data-maps-share="https://maps.app.goo.gl/wLgrWA6WBv4QGgn97">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#047857;">PETA LOKASI MASJID</div>
+            <h3 style="margin:4px 0 0 0;font-size:17px;font-weight:700;color:#0f172a;">Lokasi Masjid Sabilurrohman</h3>
+            <p style="margin:4px 0 0 0;font-size:13px;font-weight:400;color:#475569;">Kauman, Wiradesa, Kabupaten Pekalongan, Jawa Tengah.</p>
+          </div>
+          <a href="https://maps.app.goo.gl/wLgrWA6WBv4QGgn97" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;background:#0f172a;color:#ffffff;font-size:12px;font-weight:600;text-decoration:none;">Buka di Google Maps</a>
+        </div>
+        <div data-profil-map-frame="1">
+          <iframe id="profilGoogleMapsIframe" title="Peta Lokasi Masjid Sabilurrohman" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Masjid%20Sabilurrohman%20Kauman%20Wiradesa%20Pekalongan&t=&z=17&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+      </div>
+      <!-- sabilurrohman-profil-maps-end -->
+    </div>
+  </section>
 </BaseLayout>
