@@ -731,20 +731,84 @@ if (supabaseUrl && supabaseAnonKey) {
 
 
 
-<script is:inline define:vars={{ supabaseUrl, supabaseAnonKey }}>
-(function mahadGalleryCarouselMontserrat() {
-  function ensureMontserrat() {
-    var fontId = "mahad-montserrat-font";
-    if (!document.getElementById(fontId)) {
-      var link = document.createElement("link");
-      link.id = fontId;
-      link.rel = "stylesheet";
-      link.href = "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap";
-      document.head.appendChild(link);
-    }
-    return "'Montserrat', sans-serif";
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style id="mahad-montserrat-style" is:global>
+  [data-mahad-gallery-section="1"],
+  [data-mahad-gallery-section="1"] * {
+    font-family: "Montserrat", sans-serif !important;
   }
 
+  [data-mahad-gallery-track="1"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 18px !important;
+    margin-top: 20px !important;
+    padding-bottom: 12px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth !important;
+    align-items: stretch !important;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+
+  [data-mahad-gallery-track="1"] > article[data-mahad-card="1"] {
+    flex: 0 0 272px !important;
+    width: 272px !important;
+    min-width: 272px !important;
+    max-width: 272px !important;
+    scroll-snap-align: start !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  [data-mahad-gallery-nav="1"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    margin-top: 10px !important;
+  }
+
+  [data-mahad-gallery-nav="1"] button {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 9999px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  [data-mahad-gallery-nav="1"] button:hover {
+    background: #f8fafc !important;
+    border-color: #047857 !important;
+    color: #047857 !important;
+  }
+</style>
+
+<script is:inline define:vars={{ supabaseUrl, supabaseAnonKey }}>
+(function mahadGalleryFinalHorizontal() {
   function esc(v) {
     return String(v || "")
       .replace(/&/g, "&amp;")
@@ -753,86 +817,67 @@ if (supabaseUrl && supabaseAnonKey) {
       .replace(/"/g, "&quot;");
   }
 
-  function getGalleryGrid() {
+  function findGallerySectionAndTrack() {
     var headings = Array.from(document.querySelectorAll("h1,h2,h3,h4"));
-    var h = headings.find(function (el) {
+    var heading = headings.find(function (el) {
       return (el.textContent || "").indexOf("Galeri Foto Kegiatan Santri") !== -1;
     });
-    if (!h) return null;
-    var sec = h.closest("section") || h.parentElement;
+    if (!heading) return null;
+
+    var sec = heading.closest("section") || heading.parentElement;
     if (!sec) return null;
+    sec.setAttribute("data-mahad-gallery-section", "1");
+
     var divs = Array.from(sec.querySelectorAll("div")).filter(function (d) {
-      return !d.contains(h) && d.children.length >= 2;
+      return !d.contains(heading) && d.children.length >= 2;
     });
     if (!divs.length) return null;
-    divs.sort(function (a, b) { return b.children.length - a.children.length; });
-    return divs[0];
+
+    divs.sort(function (a, b) {
+      return b.children.length - a.children.length;
+    });
+
+    var track = divs[0];
+    track.setAttribute("data-mahad-gallery-track", "1");
+    return { sec: sec, track: track };
   }
 
-  function setupNavButtons(trackEl, fontFamily) {
-    if (!trackEl || !trackEl.parentElement) return;
-    var wrap = trackEl.parentElement;
-    var oldNav = wrap.querySelector("[data-mahad-carousel-nav='1']");
-    if (oldNav) oldNav.remove();
+  function ensureControls(track) {
+    if (!track || !track.parentElement) return;
+    var parent = track.parentElement;
+    var existing = parent.querySelector("[data-mahad-gallery-nav='1']");
+    if (existing) existing.remove();
 
     var nav = document.createElement("div");
-    nav.setAttribute("data-mahad-carousel-nav", "1");
-    nav.style.cssText = [
-      "display:flex",
-      "align-items:center",
-      "justify-content:flex-end",
-      "gap:8px",
-      "margin-top:12px",
-      "font-family:" + fontFamily
-    ].join(";");
+    nav.setAttribute("data-mahad-gallery-nav", "1");
 
-    var btnStyle = [
-      "width:36px",
-      "height:36px",
-      "border-radius:9999px",
-      "border:1px solid #cbd5e1",
-      "background:#ffffff",
-      "color:#0f172a",
-      "font-size:16px",
-      "font-weight:700",
-      "cursor:pointer",
-      "display:inline-flex",
-      "align-items:center",
-      "justify-content:center",
-      "box-shadow:0 1px 2px rgba(15,23,42,0.06)",
-      "font-family:" + fontFamily
-    ].join(";");
+    var prev = document.createElement("button");
+    prev.type = "button";
+    prev.setAttribute("aria-label", "Geser galeri ke kiri");
+    prev.innerHTML = "&#8592;";
 
-    var prevBtn = document.createElement("button");
-    prevBtn.type = "button";
-    prevBtn.setAttribute("aria-label", "Geser ke kiri");
-    prevBtn.innerHTML = "&#8592;";
-    prevBtn.style.cssText = btnStyle;
+    var next = document.createElement("button");
+    next.type = "button";
+    next.setAttribute("aria-label", "Geser galeri ke kanan");
+    next.innerHTML = "&#8594;";
 
-    var nextBtn = document.createElement("button");
-    nextBtn.type = "button";
-    nextBtn.setAttribute("aria-label", "Geser ke kanan");
-    nextBtn.innerHTML = "&#8594;";
-    nextBtn.style.cssText = btnStyle;
-
-    prevBtn.addEventListener("click", function () {
-      trackEl.scrollBy({ left: -320, behavior: "smooth" });
+    prev.addEventListener("click", function () {
+      track.scrollBy({ left: -300, behavior: "smooth" });
     });
-    nextBtn.addEventListener("click", function () {
-      trackEl.scrollBy({ left: 320, behavior: "smooth" });
+    next.addEventListener("click", function () {
+      track.scrollBy({ left: 300, behavior: "smooth" });
     });
 
-    nav.appendChild(prevBtn);
-    nav.appendChild(nextBtn);
-    trackEl.insertAdjacentElement("afterend", nav);
+    nav.appendChild(prev);
+    nav.appendChild(next);
+    track.insertAdjacentElement("afterend", nav);
   }
 
-  function renderCarousel(rawItems) {
+  function renderCards(rawItems) {
     if (!Array.isArray(rawItems) || !rawItems.length) return;
-    var track = getGalleryGrid();
-    if (!track) return;
-
-    var montserrat = ensureMontserrat();
+    var found = findGallerySectionAndTrack();
+    if (!found || !found.track) return;
+    var track = found.track;
 
     var valid = rawItems
       .filter(function (it) {
@@ -847,21 +892,6 @@ if (supabaseUrl && supabaseAnonKey) {
     var items = valid.length ? valid : rawItems.slice(0, 8);
     if (!items.length) return;
 
-    track.style.cssText = [
-      "display:flex",
-      "flex-direction:row",
-      "flex-wrap:nowrap",
-      "gap:18px",
-      "margin-top:20px",
-      "overflow-x:auto",
-      "overflow-y:hidden",
-      "scroll-snap-type:x mandatory",
-      "scroll-behavior:smooth",
-      "padding-bottom:10px",
-      "align-items:stretch",
-      "font-family:" + montserrat
-    ].join(";");
-
     track.innerHTML = items.map(function (item, idx) {
       var rawTitle = String((item && (item.title || item.judul || item.name)) || "").trim();
       var title = (!rawTitle || rawTitle.indexOf("data:image/") === 0 || rawTitle.length > 140)
@@ -872,17 +902,17 @@ if (supabaseUrl && supabaseAnonKey) {
       var imgSrc = String((item && (item.image_url || item.image || item.photo_url || item.photo || item.url || item.src)) || "").trim();
 
       var descHtml = desc
-        ? "<p style=\"margin:8px 0 0 0;font-size:13px;font-weight:400;line-height:1.55;color:#475569;font-family:" + montserrat + ";\">" + esc(desc) + "</p>"
+        ? "<p style=\"margin:8px 0 0 0;font-size:13px;font-weight:400;line-height:1.55;color:#475569;\">" + esc(desc) + "</p>"
         : "";
 
       return (
-        "<article data-mahad-sb=\"1\" style=\"flex:0 0 270px;width:270px;scroll-snap-align:start;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,0.06);display:flex;flex-direction:column;font-family:" + montserrat + ";\">" +
+        "<article data-mahad-card=\"1\">" +
           "<div style=\"width:100%;height:185px;overflow:hidden;background:#f1f5f9;flex-shrink:0;\">" +
             "<img src=\"" + esc(imgSrc) + "\" alt=\"" + esc(title) + "\" style=\"width:100%;height:100%;object-fit:cover;display:block;\" loading=\"lazy\" />" +
           "</div>" +
-          "<div style=\"padding:16px;display:flex;flex-direction:column;flex:1;justify-content:flex-start;font-family:" + montserrat + ";\">" +
-            "<div style=\"font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#047857;font-family:" + montserrat + ";\">" + esc(category) + "</div>" +
-            "<h3 style=\"margin:6px 0 0 0;font-size:16px;font-weight:700;line-height:1.35;color:#0f172a;font-family:" + montserrat + ";\">" + esc(title) + "</h3>" +
+          "<div style=\"padding:16px;display:flex;flex-direction:column;flex:1;justify-content:flex-start;\">" +
+            "<div style=\"font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#047857;\">" + esc(category) + "</div>" +
+            "<h3 style=\"margin:6px 0 0 0;font-size:16px;font-weight:700;line-height:1.35;color:#0f172a;\">" + esc(title) + "</h3>" +
             descHtml +
           "</div>" +
         "</article>"
@@ -896,12 +926,11 @@ if (supabaseUrl && supabaseAnonKey) {
       }, { once: true });
     });
 
-    setupNavButtons(track, montserrat);
+    ensureControls(track);
   }
 
   async function run() {
     try {
-      ensureMontserrat();
       var attrUrl = document.querySelector("[data-sb-url]") ? document.querySelector("[data-sb-url]").getAttribute("data-sb-url") : "";
       var attrKey = document.querySelector("[data-sb-key]") ? document.querySelector("[data-sb-key]").getAttribute("data-sb-key") : "";
       var sbUrl = String(supabaseUrl || attrUrl || "").trim().replace(//+$/, "");
@@ -924,16 +953,16 @@ if (supabaseUrl && supabaseAnonKey) {
       } catch (_) {}
 
       window.__MAHAD_ITEMS__ = items;
-      renderCarousel(items);
+      renderCards(items);
 
-      var track = getGalleryGrid();
-      if (track && !track.dataset.mahadObs) {
-        track.dataset.mahadObs = "1";
+      var found = findGallerySectionAndTrack();
+      if (found && found.track && !found.track.dataset.mahadObs) {
+        found.track.dataset.mahadObs = "1";
         new MutationObserver(function () {
-          if (!track.querySelector("[data-mahad-sb='1']") && Array.isArray(window.__MAHAD_ITEMS__)) {
-            renderCarousel(window.__MAHAD_ITEMS__);
+          if (!found.track.querySelector("[data-mahad-card='1']") && Array.isArray(window.__MAHAD_ITEMS__)) {
+            renderCards(window.__MAHAD_ITEMS__);
           }
-        }).observe(track, { childList: true });
+        }).observe(found.track, { childList: true });
       }
     } catch (_) {}
   }
@@ -945,3 +974,4 @@ if (supabaseUrl && supabaseAnonKey) {
   }
 })();
 </script>
+
