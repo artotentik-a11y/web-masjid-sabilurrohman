@@ -2,15 +2,19 @@
 // src/layouts/BaseLayout.astro
 const {
   title = 'Masjid Sabilurrohman',
-  description = 'Website resmi Masjid Sabilurrohman Kauman Wiradesa. Pusat ibadah, dakwah, pendidikan Al-Qurâ€™an, dan pemberdayaan umat.',
-  image = '/images/mosque-hero.webp'
+  description = 'Website resmi Masjid Sabilurrohman Kauman Wiradesa. Pusat ibadah, dakwah, pendidikan Al-Qur’an, dan pemberdayaan umat.'
 } = Astro.props;
+
+const image = Astro.props.image ?? '/images/mosque-hero.webp';
 
 const currentPath = Astro.url.pathname;
 const siteOrigin = 'https://masjidsabilurrohman.or.id';
-const fullTitle = `${title} â€” Masjid Sabilurrohman Kauman Wiradesa`;
-const ogImageUrl = image.startsWith('http') ? image : `${siteOrigin}${image.startsWith('/') ? '' : '/'}${image}`;
-const currentSearch = Astro.url.search || "";
+const fullTitle = `${title} — Masjid Sabilurrohman Kauman Wiradesa`;
+const ogImageUrl = image.startsWith('http')
+  ? image
+  : `${siteOrigin}${image.startsWith('/') ? '' : '/'}${image}`;
+
+const currentSearch = Astro.url.search || '';
 const canonicalUrl = `${siteOrigin}${currentPath}${currentSearch}`;
 
 const navItems = [
@@ -415,7 +419,9 @@ const navItems = [
         grid-template-columns: 1fr;
       }
     }
-  </style>
+  
+  .brand-logo ~ strong, .brand-logo ~ span { display: none !important; }
+</style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -427,7 +433,7 @@ const navItems = [
         <img src="/images/logo-sabilurrohman.png" alt="Logo Masjid Sabilurrohman" class="brand-logo" />
         <div class="brand-text">
           <strong>Masjid Sabilurrohman</strong>
-          <span>Kauman Â· Wiradesa Â· Pekalongan</span>
+          <span>Kauman &middot; Wiradesa &middot; Pekalongan</span>
         </div>
       </a>
       <nav class="main-nav">
