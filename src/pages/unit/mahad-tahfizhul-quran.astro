@@ -145,6 +145,7 @@ if (supabaseUrl && supabaseAnonKey) {
             <p class="mahad-lead">{profile.lead}</p>
             <div class="mahad-hero-actions">
               <a href="#pendaftaran" class="btn-orange">Informasi &amp; Pendaftaran Santri</a>
+              <a href="#jadwal-mahad" class="btn-ghost">Lihat Jadwal 2026/2027</a>
               <a href="/unit/mahad-tahfizhul-quran/donasi" class="btn-ghost">Dukung Infaq &amp; Operasional Ma'had</a>
             </div>
           </div>
@@ -224,6 +225,69 @@ if (supabaseUrl && supabaseAnonKey) {
             <a href="/agenda" class="btn-outline-blue">Lihat Agenda Masjid</a>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section id="jadwal-mahad" class="mahad-section alt-bg schedule-doc-section">
+      <div class="mahad-container">
+        <div class="section-head">
+          <small>INFORMASI AKADEMIK</small>
+          <h2>Jadwal Kegiatan Ma'had 2026/2027</h2>
+          <p class="section-sub">
+            Jadwal dirosah dan ekstrakurikuler serta kegiatan harian santri.
+            Dokumen ditampilkan sesuai berkas resmi Ma'had.
+          </p>
+        </div>
+
+        <div class="schedule-doc-grid">
+          <article class="schedule-doc-card">
+            <div class="schedule-doc-head">
+              <div class="schedule-doc-copy">
+                <span class="schedule-doc-tag">Dirosah &amp; Ekstrakurikuler</span>
+                <h3>Jadwal Dirosah dan Ekstrakurikuler</h3>
+                <p>Tahun Ajaran 2026/2027</p>
+              </div>
+              <a
+                class="btn-orange schedule-doc-button"
+                href="/dokumen/jadwal-dirosah-ekstrakurikuler-2026-2027.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Buka / Unduh PDF</a>
+            </div>
+            <iframe
+              class="schedule-pdf"
+              src="/dokumen/jadwal-dirosah-ekstrakurikuler-2026-2027.pdf#view=FitH"
+              title="Jadwal Dirosah dan Ekstrakurikuler Ma'had Tahun Ajaran 2026/2027"
+              loading="lazy"
+            ></iframe>
+          </article>
+
+          <article class="schedule-doc-card">
+            <div class="schedule-doc-head">
+              <div class="schedule-doc-copy">
+                <span class="schedule-doc-tag">Kegiatan Harian Santri</span>
+                <h3>Jadwal Kegiatan Harian Santri</h3>
+                <p>Tahun Ajaran 2026/2027</p>
+              </div>
+              <a
+                class="btn-orange schedule-doc-button"
+                href="/dokumen/jadwal-kegiatan-santri-2026-2027.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Buka / Unduh PDF</a>
+            </div>
+            <iframe
+              class="schedule-pdf"
+              src="/dokumen/jadwal-kegiatan-santri-2026-2027.pdf#view=FitH"
+              title="Jadwal Kegiatan Harian Santri Ma'had Tahun Ajaran 2026/2027"
+              loading="lazy"
+            ></iframe>
+          </article>
+        </div>
+        <p class="schedule-doc-note">
+          Jika PDF tidak tampil di browser atau perangkat seluler, gunakan tombol
+          <strong>Buka / Unduh PDF</strong> untuk melihat dokumen secara langsung.
+        </p>
       </div>
     </section>
 
@@ -609,6 +673,68 @@ if (supabaseUrl && supabaseAnonKey) {
     .gallery-card-body { display: flex; flex: 1; flex-direction: column; gap: .4rem; padding: 1rem 1.1rem; }
     .gallery-card h3 { margin: .15rem 0 0; color: #0f172a; font-size: 1rem; font-weight: 800; line-height: 1.35; }
     .gallery-card p { margin: 0; color: #475569; font-size: .84rem; line-height: 1.55; }
+    .schedule-doc-section {
+      scroll-margin-top: 1.5rem;
+    }
+    .schedule-doc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .schedule-doc-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #dbe2ea;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(15,23,42,.05);
+    }
+    .schedule-doc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1.2rem 1.3rem;
+    }
+    .schedule-doc-tag {
+      display: inline-block;
+      margin-bottom: .35rem;
+      color: #f26522;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .schedule-doc-copy h3 {
+      margin: 0;
+      color: #0b3d91;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .schedule-doc-copy p {
+      margin: .2rem 0 0;
+      color: #64748b;
+      font-size: .82rem;
+    }
+    .schedule-doc-button {
+      flex-shrink: 0;
+    }
+    .schedule-pdf {
+      display: block;
+      width: 100%;
+      height: 680px;
+      border: 0;
+      border-top: 1px solid #e2e8f0;
+      background: #f1f5f9;
+    }
+    .schedule-doc-note {
+      margin: 1rem 0 0;
+      color: #64748b;
+      font-size: .8rem;
+      line-height: 1.55;
+      text-align: center;
+    }
     @media (max-width: 900px) {
       .mahad-hero-grid, .schedule-split { grid-template-columns: 1fr; }
       .three-col, .two-col { grid-template-columns: 1fr; }
@@ -625,6 +751,9 @@ if (supabaseUrl && supabaseAnonKey) {
       .gallery-heading h2 { font-size: 1.15rem; }
       .gallery-toolbar { align-items: flex-start; }
       .rhythm-time { min-width: 100%; }
+      .schedule-doc-head { align-items: flex-start; }
+      .schedule-doc-button { width: 100%; box-sizing: border-box; }
+      .schedule-pdf { height: 520px; }
     }
   </style>
 
