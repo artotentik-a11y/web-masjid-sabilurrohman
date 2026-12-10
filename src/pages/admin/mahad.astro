@@ -390,22 +390,128 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
         banner.className = 'adm-banner ' + (ok ? 'is-ok' : 'is-err');
       }
 
-      function headersJson(extra) {
+      function getStoredAuthSession() {
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i) || '';
+            if (!key.startsWith('sb-') || !key.endsWith('-auth-token')) continue;
+            const raw = localStorage.getItem(key);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            const session = parsed && (parsed.currentSession || parsed);
+            if (session && session.access_token) {
+              return { key: key, parsed: parsed, session: session };
+            }
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function saveStoredAuthSession(stored, session) {
+        if (!stored || !stored.key || !session) return;
+        try {
+          const value = stored.parsed && stored.parsed.currentSession
+            ? Object.assign({}, stored.parsed, { currentSession: session })
+            : session;
+          localStorage.setItem(stored.key, JSON.stringify(value));
+          stored.parsed = value;
+          stored.session = session;
+        } catch (_) {}
+      }
+
+      function getJwtExpiry(token) {
+        try {
+          const part = String(token || '').split('.')[1];
+          if (!part) return 0;
+          const normalized = part.replace(/-/g, '+').replace(/_/g, '/');
+          const payload = JSON.parse(atob(normalized));
+          return Number(payload.exp || 0);
+        } catch (_) {
+          return 0;
+        }
+      }
+
+      async function getAccessToken(requireAuth) {
+        const stored = getStoredAuthSession();
+        if (!stored) {
+          if (requireAuth) {
+            throw new Error('Sesi admin Ma’had tidak ditemukan. Silakan keluar dari akun, lalu login kembali.');
+          }
+          return '';
+        }
+
+        let session = stored.session;
+        const expiry = Number(session.expires_at || getJwtExpiry(session.access_token) || 0);
+        const shouldRefresh = expiry > 0 && expiry <= Math.floor(Date.now() / 1000) + 60;
+
+        if (shouldRefresh) {
+          if (!session.refresh_token) {
+            if (requireAuth) throw new Error('Sesi admin telah kedaluwarsa. Silakan login kembali.');
+            return '';
+          }
+
+          try {
+            const refreshRes = await fetch(sbUrl + '/auth/v1/token?grant_type=refresh_token', {
+              method: 'POST',
+              headers: {
+                apikey: sbKey,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ refresh_token: session.refresh_token }),
+            });
+            const refreshed = await refreshRes.json().catch(function () { return null; });
+            if (!refreshRes.ok || !refreshed || !refreshed.access_token) {
+              const detail = refreshed && (refreshed.message || refreshed.error_description || refreshed.msg);
+              throw new Error(detail || 'Sesi admin tidak dapat diperbarui. Silakan login kembali.');
+            }
+            saveStoredAuthSession(stored, refreshed);
+            session = refreshed;
+          } catch (err) {
+            if (requireAuth) {
+              throw new Error((err && err.message) || 'Sesi admin telah kedaluwarsa. Silakan login kembali.');
+            }
+            return '';
+          }
+        }
+
+        return session.access_token || '';
+      }
+
+      async function headersJson(extra, requireAuth) {
+        const accessToken = await getAccessToken(Boolean(requireAuth));
         const h = {
           'Content-Type': 'application/json',
           apikey: sbKey,
-          Authorization: 'Bearer ' + sbKey,
+          Authorization: 'Bearer ' + (accessToken || sbKey),
         };
         if (extra) Object.assign(h, extra);
         return h;
       }
 
+      async function throwRestError(res, context) {
+        let detail = '';
+        try {
+          const raw = await res.text();
+          if (raw) {
+            try {
+              const data = JSON.parse(raw);
+              detail = data.message || data.error_description || data.msg || data.details || raw;
+              if (data.hint) detail += ' Hint: ' + data.hint;
+              if (data.code) detail += ' (kode ' + data.code + ')';
+            } catch (_) {
+              detail = raw;
+            }
+          }
+        } catch (_) {}
+        throw new Error(context + ' (HTTP ' + res.status + ')' + (detail ? ': ' + detail : '.'));
+      }
+
       async function sbSelect(table, orderCol) {
         const res = await fetch(
           sbUrl + '/rest/v1/' + table + '?select=*&order=' + encodeURIComponent(orderCol),
-          { headers: headersJson() }
+          { headers: await headersJson() }
         );
-        if (!res.ok) throw new Error('Gagal memuat ' + table);
+        if (!res.ok) await throwRestError(res, 'Gagal memuat ' + table);
         return await res.json();
       }
 
@@ -502,10 +608,10 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
               const method = item.id ? 'PATCH' : 'POST';
               const res = await fetch(url, {
                 method: method,
-                headers: headersJson({ Prefer: 'return=representation' }),
+                headers: await headersJson({ Prefer: 'return=representation' }, true),
                 body: JSON.stringify(payload),
               });
-              if (!res.ok) throw new Error('Gagal menyimpan program');
+              if (!res.ok) await throwRestError(res, 'Gagal menyimpan program');
               showBanner('Program "' + payload.title + '" berhasil disimpan.', true);
               await loadAll();
             } catch (e) {
@@ -521,9 +627,9 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
             try {
               const res = await fetch(
                 sbUrl + '/rest/v1/mahad_programs?id=eq.' + encodeURIComponent(item.id),
-                { method: 'DELETE', headers: headersJson() }
+                { method: 'DELETE', headers: await headersJson(null, true) }
               );
-              if (!res.ok) throw new Error('Gagal menghapus program');
+              if (!res.ok) await throwRestError(res, 'Gagal menghapus program');
               showBanner('Program dihapus.', true);
               await loadAll();
             } catch (e) {
@@ -592,10 +698,10 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
               const method = item.id ? 'PATCH' : 'POST';
               const res = await fetch(url, {
                 method: method,
-                headers: headersJson({ Prefer: 'return=representation' }),
+                headers: await headersJson({ Prefer: 'return=representation' }, true),
                 body: JSON.stringify(payload),
               });
-              if (!res.ok) throw new Error('Gagal menyimpan jadwal harian');
+              if (!res.ok) await throwRestError(res, 'Gagal menyimpan jadwal harian');
               showBanner('Jadwal harian "' + payload.time_range + '" berhasil disimpan.', true);
               await loadAll();
             } catch (e) {
@@ -611,9 +717,9 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
             try {
               const res = await fetch(
                 sbUrl + '/rest/v1/mahad_daily_rhythm?id=eq.' + encodeURIComponent(item.id),
-                { method: 'DELETE', headers: headersJson() }
+                { method: 'DELETE', headers: await headersJson(null, true) }
               );
-              if (!res.ok) throw new Error('Gagal menghapus jadwal harian');
+              if (!res.ok) await throwRestError(res, 'Gagal menghapus jadwal harian');
               showBanner('Jadwal harian dihapus.', true);
               await loadAll();
             } catch (e) {
@@ -652,6 +758,11 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
 
       document.getElementById('mahad-profile-form')?.addEventListener('submit', async function (ev) {
         ev.preventDefault();
+        const saveButton = document.getElementById('btn-save-profile');
+        if (saveButton) {
+          saveButton.disabled = true;
+          saveButton.textContent = 'Menyimpan...';
+        }
         const points = document
           .getElementById('f-highlight-points')
           .value.split('\n')
@@ -693,13 +804,18 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
         try {
           const res = await fetch(sbUrl + '/rest/v1/mahad_profile?on_conflict=id', {
             method: 'POST',
-            headers: headersJson({ Prefer: 'resolution=merge-duplicates,return=representation' }),
+            headers: await headersJson({ Prefer: 'resolution=merge-duplicates,return=representation' }, true),
             body: JSON.stringify(payload),
           });
-          if (!res.ok) throw new Error('Gagal menyimpan profil Ma’had');
+          if (!res.ok) await throwRestError(res, 'Gagal menyimpan profil Ma’had');
           showBanner('Seluruh profil & informasi utama Ma’had berhasil disimpan!', true);
         } catch (e) {
-          showBanner(e.message, false);
+          showBanner((e && e.message) || 'Gagal menyimpan profil Ma’had.', false);
+        } finally {
+          if (saveButton) {
+            saveButton.disabled = false;
+            saveButton.textContent = 'Simpan Profil Ma’had';
+          }
         }
       });
 
