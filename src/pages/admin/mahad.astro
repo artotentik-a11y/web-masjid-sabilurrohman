@@ -865,264 +865,76 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || process.env.
 
 <script is:inline>
 (function () {
-  const STORAGE_KEY = "mtq_santri_gallery_items_v1";
+  const BUCKET = "mahad-gallery";
+  const TABLE = "mahad_santri_gallery";
   const DEFAULT_ITEMS = [
-    {
-      tag: "Halaqah & Tahfidz",
-      title: "Setoran & Bimbingan Hafalan Al-Qur'an",
-      image_url: "/images/logo-mtq.png",
-      description: "Pendampingan setoran hafalan harian bersama asatidz dan musyrif di lingkungan Ma'had."
-    },
-    {
-      tag: "Tahsin & Muraja'ah",
-      title: "Penguatan Bacaan & Muraja'ah Terstruktur",
-      image_url: "/images/logo-mtq.png",
-      description: "Menjaga ketepatan makhraj, tajwid, dan kelancaran hafalan melalui muraja'ah rutin."
-    },
-    {
-      tag: "Pembiasaan Adab",
-      title: "Shalat Berjamaah & Pembinaan Karakter",
-      image_url: "/images/logo-mtq.png",
-      description: "Membiasakan disiplin ibadah, adab harian, dan kebersamaan santri di Masjid Sabilurrohman."
-    },
-    {
-      tag: "Kegiatan Asrama",
-      title: "Belajar Malam & Kehidupan Santri",
-      image_url: "/images/logo-mtq.png",
-      description: "Suasana belajar, kebersamaan santri, dan ikhtiar menyiapkan generasi penghafal Al-Qur'an."
-    }
+    { tag: "Halaqah & Tahfidz", title: "Setoran & Bimbingan Hafalan Al-Qur'an", image_url: "/images/ablution.webp", description: "Pendampingan setoran hafalan harian bersama asatidz dan musyrif di lingkungan Ma'had." },
+    { tag: "Tahsin & Muraja'ah", title: "Penguatan Bacaan & Muraja'ah Terstruktur", image_url: "/images/community-service.webp", description: "Menjaga ketepatan makhraj, tajwid, dan kelancaran hafalan melalui muraja'ah rutin." },
+    { tag: "Pembiasaan Adab", title: "Shalat Berjamaah & Pembinaan Karakter", image_url: "/images/digital-info.webp", description: "Membiasakan disiplin ibadah, adab harian, dan kebersamaan santri di Masjid Sabilurrohman." },
+    { tag: "Kegiatan Asrama", title: "Belajar Malam & Kehidupan Santri", image_url: "/images/garden.webp", description: "Suasana belajar, kebersamaan santri, dan ikhtiar menyiapkan generasi penghafal Al-Qur'an." }
   ];
-
+  const wrap = document.querySelector('.adm-mahad-wrap');
+  const sbUrl = ((wrap?.getAttribute('data-sb-url')) || '').replace(/\/+$/, '');
+  const sbKey = wrap?.getAttribute('data-sb-key') || '';
   let items = [];
 
-  function setStatus(msg, ok) {
-    const el = document.getElementById("santri-gallery-status");
-    if (!el) return;
-    el.style.display = "block";
-    el.style.background = ok ? "#ecfdf5" : "#fef2f2";
-    el.style.color = ok ? "#166534" : "#991b1b";
-    el.style.border = ok ? "1px solid #86efac" : "1px solid #fca5a5";
-    el.textContent = msg;
+  function status(message, ok) {
+    const el = document.getElementById('santri-gallery-status'); if (!el) return;
+    el.style.display = 'block'; el.style.background = ok ? '#ecfdf5' : '#fef2f2';
+    el.style.color = ok ? '#166534' : '#991b1b'; el.style.border = ok ? '1px solid #86efac' : '1px solid #fca5a5'; el.textContent = message;
   }
-
-  function loadItems() {
-    try {
-      const rawSaved = localStorage.getItem(STORAGE_KEY);
-      if (rawSaved) {
-        const parsed = JSON.parse(rawSaved);
-        if (Array.isArray(parsed) && parsed.length) return parsed;
-      }
-    } catch (_) {}
-    return DEFAULT_ITEMS.map(function (x) { return Object.assign({}, x); });
-  }
-
-  
-  async function syncGalleryToSupabase(list) {
-    try {
-      const wrapEl = document.querySelector(".adm-mahad-wrap");
-      const sbUrl = ((wrapEl && wrapEl.getAttribute("data-sb-url")) || "").replace(/\/+$/, "");
-      const sbKey = (wrapEl && wrapEl.getAttribute("data-sb-key")) || "";
-      if (!sbUrl || !sbKey) return;
-
-      let token = sbKey;
-      try {
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i) || "";
-          if (k.startsWith("sb-") && k.endsWith("-auth-token")) {
-            const parsed = JSON.parse(localStorage.getItem(k) || "null");
-            const sess = parsed && (parsed.currentSession || parsed);
-            if (sess && sess.access_token) {
-              token = sess.access_token;
-              break;
-            }
-          }
-        }
-      } catch (_) {}
-
-      const headers = {
-        "apikey": sbKey,
-        "Authorization": "Bearer " + token,
-        "Content-Type": "application/json",
-        "Prefer": "resolution=merge-duplicates,return=minimal"
-      };
-
-      let res = await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?on_conflict=id", {
-        method: "POST",
-        headers: headers,
-        body: JSON.stringify([{ id: "default", items: list, updated_at: new Date().toISOString() }])
-      });
-
-      if (!res.ok && token !== sbKey) {
-        await fetch(sbUrl + "/rest/v1/mahad_santri_gallery?on_conflict=id", {
-          method: "POST",
-          headers: Object.assign({}, headers, { "Authorization": "Bearer " + sbKey }),
-          body: JSON.stringify([{ id: "default", items: list, updated_at: new Date().toISOString() }])
-        });
-      }
-    } catch (_) {}
-  }
-
-  function saveItems() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-      syncGalleryToSupabase(items);
-      return true;
-    } catch (_) {
-      setStatus("Ukuran foto terlalu besar untuk penyimpanan browser. Coba pilih foto yang lebih kecil.", false);
-      return false;
+  function session() {
+    for (let i=0;i<localStorage.length;i++) {
+      const k=localStorage.key(i)||''; if (!k.startsWith('sb-') || !k.endsWith('-auth-token')) continue;
+      try { const p=JSON.parse(localStorage.getItem(k)||'null'); const v=p?.currentSession||p; if(v?.access_token) return v; } catch(_) {}
     }
+    return null;
   }
-
-  function esc(v) {
-    return String(v || "")
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
+  function headers(extra) {
+    const v=session(); if(!v?.access_token) throw new Error('Sesi admin tidak ditemukan. Silakan login kembali.');
+    return Object.assign({ apikey:sbKey, Authorization:'Bearer '+v.access_token }, extra||{});
   }
-
-  function compressImage(file, cb) {
-    const reader = new FileReader();
-    reader.onload = function (ev) {
-      const img = new Image();
-      img.onload = function () {
-        const maxW = 800;
-        let w = img.width || 800;
-        let h = img.height || 600;
-        if (w > maxW) {
-          h = Math.round((h * maxW) / w);
-          w = maxW;
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) {
-          cb(ev.target.result);
-          return;
-        }
-        ctx.drawImage(img, 0, 0, w, h);
-        cb(canvas.toDataURL("image/jpeg", 0.75));
-      };
-      img.onerror = function () { cb(ev.target.result); };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
+  async function readError(res, fallback) { let msg=''; try { const j=await res.json(); msg=j.message||j.error_description||j.details||j.hint||j.error||''; } catch(_) {} return new Error(msg ? fallback+': '+msg : fallback+' (HTTP '+res.status+')'); }
+  async function loadItems() {
+    if(!sbUrl||!sbKey) throw new Error('Konfigurasi Supabase belum tersedia.');
+    const res=await fetch(sbUrl+'/rest/v1/'+TABLE+'?id=eq.default&select=items',{headers:{apikey:sbKey,Authorization:'Bearer '+sbKey},cache:'no-store'});
+    if(!res.ok) throw await readError(res,'Gagal memuat galeri');
+    const rows=await res.json(); return Array.isArray(rows?.[0]?.items) ? rows[0].items : DEFAULT_ITEMS.map(x=>({...x}));
   }
-
-  function renderList() {
-    const listEl = document.getElementById("santri-gallery-list");
-    if (!listEl) return;
-    listEl.innerHTML = "";
-
-    const boxStyle = "border:1px solid #cbd5e1;border-radius:12px;padding:1rem;background:#f8fafc;display:grid;gap:0.75rem;box-sizing:border-box;";
-    const headStyle = "display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;";
-    const thumbWrapStyle = "display:flex;align-items:center;gap:0.75rem;min-width:0;";
-    const thumbStyle = "width:64px;height:48px;min-width:64px;max-width:64px;min-height:48px;max-height:48px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;background:#ffffff;display:block;";
-    const gridStyle = "display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;";
-    const labelStyle = "display:grid;gap:0.3rem;font-size:0.82rem;font-weight:700;color:#1e293b;";
-    const inputStyle = "width:100%;box-sizing:border-box;padding:0.55rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;color:#0f172a;font-size:0.88rem;font-weight:400;";
-    const actionsStyle = "display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:flex-end;";
-    const pickBtnStyle = "padding:0.45rem 0.8rem;border-radius:8px;border:1px solid #93c5fd;background:#eff6ff;color:#0b4a8b;font-weight:700;font-size:0.8rem;cursor:pointer;";
-    const saveBtnStyle = "padding:0.48rem 0.9rem;border-radius:8px;border:none;background:#15803d;color:#ffffff;font-weight:700;font-size:0.82rem;cursor:pointer;";
-    const delBtnStyle = "padding:0.48rem 0.9rem;border-radius:8px;border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;font-weight:700;font-size:0.82rem;cursor:pointer;";
-
-    items.forEach(function (item, idx) {
-      const box = document.createElement("div");
-      box.setAttribute("style", boxStyle);
-      const isData = String(item.image_url || "").startsWith("data:image/");
-      const infoSrc = isData ? "Foto dari perangkat (tersimpan)" : (item.image_url || "/images/logo-mtq.png");
-
-      box.innerHTML =
-        '<div style="' + headStyle + '">' +
-          '<div style="' + thumbWrapStyle + '">' +
-            '<img src="' + esc(item.image_url || "/images/logo-mtq.png") + '" alt="Foto Santri #' + (idx + 1) + '" style="' + thumbStyle + '" />' +
-            '<div style="min-width:0;">' +
-              '<strong style="font-size:0.9rem;color:#0f172a;display:block;">Foto Santri #' + (idx + 1) + '</strong>' +
-              '<span style="font-size:0.75rem;color:#64748b;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px;">' + esc(infoSrc) + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<div>' +
-            '<input type="file" accept="image/*" class="sg-file" style="display:none;" />' +
-            '<button type="button" class="sg-btn-pick" style="' + pickBtnStyle + '">Pilih Foto (Komputer / HP)</button>' +
-          '</div>' +
-        '</div>' +
-        '<div style="' + gridStyle + '">' +
-          '<label style="' + labelStyle + '">Kategori / Tag<input type="text" class="sg-tag" value="' + esc(item.tag) + '" style="' + inputStyle + '" /></label>' +
-          '<label style="' + labelStyle + '">Judul Kegiatan<input type="text" class="sg-title" value="' + esc(item.title) + '" style="' + inputStyle + '" /></label>' +
-          '<label style="' + labelStyle + '">Path / URL Foto<input type="text" class="sg-img" value="' + esc(item.image_url) + '" placeholder="/images/santri-1.jpg" style="' + inputStyle + '" /></label>' +
-        '</div>' +
-        '<label style="' + labelStyle + '">Keterangan Singkat<input type="text" class="sg-desc" value="' + esc(item.description) + '" style="' + inputStyle + '" /></label>' +
-        '<div style="' + actionsStyle + '">' +
-          '<button type="button" class="sg-btn-save" style="' + saveBtnStyle + '">Simpan Perubahan</button>' +
-          '<button type="button" class="sg-btn-del" style="' + delBtnStyle + '">Hapus</button>' +
-        '</div>';
-
-      const fileEl = box.querySelector(".sg-file");
-      const imgEl = box.querySelector(".sg-img");
-
-      box.querySelector(".sg-btn-pick").addEventListener("click", function () {
-        fileEl.click();
-      });
-
-      fileEl.addEventListener("change", function () {
-        const f = fileEl.files && fileEl.files[0];
-        if (!f) return;
-        setStatus("Memproses foto dari perangkat...", true);
-        compressImage(f, function (dataUrl) {
-          imgEl.value = dataUrl;
-          items[idx].image_url = dataUrl;
-          saveItems();
-          renderList();
-          setStatus("Foto dipilih untuk Foto Santri #" + (idx + 1) + ". Klik Simpan Perubahan.", true);
-        });
-      });
-
-      box.querySelector(".sg-btn-save").addEventListener("click", function () {
-        items[idx] = {
-          tag: box.querySelector(".sg-tag").value.trim() || "Kegiatan Santri",
-          title: box.querySelector(".sg-title").value.trim() || "Dokumentasi Santri MTQ",
-          image_url: imgEl.value.trim() || "/images/logo-mtq.png",
-          description: box.querySelector(".sg-desc").value.trim() || ""
-        };
-        if (saveItems()) {
-          renderList();
-          setStatus("Perubahan Foto Santri #" + (idx + 1) + " berhasil disimpan!", true);
-        }
-      });
-
-      box.querySelector(".sg-btn-del").addEventListener("click", function () {
-        items.splice(idx, 1);
-        saveItems();
-        renderList();
-        setStatus("Item foto santri dihapus.", true);
-      });
-
-      listEl.appendChild(box);
+  async function uploadImage(file) {
+    if(!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) throw new Error('Pilih foto JPG, PNG, atau WEBP.');
+    if(file.size>5*1024*1024) throw new Error('Ukuran foto maksimal 5 MB.');
+    const token=session(); if(!token?.access_token) throw new Error('Sesi admin tidak ditemukan. Silakan login kembali.');
+    const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+    const path='kegiatan/'+Date.now()+'-'+Math.random().toString(36).slice(2,10)+'.'+ext;
+    const res=await fetch(sbUrl+'/storage/v1/object/'+BUCKET+'/'+path,{method:'POST',headers:headers({'Content-Type':file.type,'x-upsert':'false'}),body:file});
+    if(!res.ok) throw await readError(res,'Gagal mengunggah foto');
+    return sbUrl+'/storage/v1/object/public/'+BUCKET+'/'+path;
+  }
+  async function persist() {
+    const res=await fetch(sbUrl+'/rest/v1/'+TABLE+'?on_conflict=id',{method:'POST',headers:headers({'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify([{id:'default',items:items,updated_at:new Date().toISOString()}])});
+    if(!res.ok) throw await readError(res,'Gagal menyimpan data galeri');
+  }
+  function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function render() {
+    const list=document.getElementById('santri-gallery-list'); if(!list)return; list.innerHTML='';
+    items.forEach((item,idx)=>{
+      const card=document.createElement('div'); card.style.cssText='border:1px solid #cbd5e1;border-radius:12px;padding:1rem;background:#f8fafc;display:grid;gap:.75rem;';
+      card.innerHTML='<div style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap"><img src="'+esc(item.image_url||'/images/logo-mtq.png')+'" style="width:76px;height:58px;object-fit:cover;border-radius:8px" alt="Pratinjau foto"/><div style="flex:1;min-width:160px"><b>Foto Santri #'+(idx+1)+'</b><div style="font-size:.75rem;color:#64748b;overflow-wrap:anywhere">'+esc(item.image_url||'Belum ada foto')+'</div></div><input class="sg-file" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:220px"/></div>'+ 
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.65rem"><label>Kategori<input class="sg-tag" value="'+esc(item.tag)+'" style="display:block;width:100%;box-sizing:border-box;padding:.55rem;border:1px solid #cbd5e1;border-radius:8px"/></label><label>Judul<input class="sg-title" value="'+esc(item.title)+'" style="display:block;width:100%;box-sizing:border-box;padding:.55rem;border:1px solid #cbd5e1;border-radius:8px"/></label></div><label>Keterangan<input class="sg-desc" value="'+esc(item.description)+'" style="display:block;width:100%;box-sizing:border-box;padding:.55rem;border:1px solid #cbd5e1;border-radius:8px"/></label><div style="display:flex;justify-content:flex-end;gap:.5rem"><button type="button" class="sg-save" style="padding:.5rem .9rem;background:#15803d;color:white;border:0;border-radius:8px;font-weight:700">Simpan Perubahan</button><button type="button" class="sg-delete" style="padding:.5rem .9rem;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:8px">Hapus</button></div>';
+      const file=card.querySelector('.sg-file');
+      file.addEventListener('change',async()=>{const f=file.files?.[0];if(!f)return;try{status('Mengunggah foto ke Supabase Storage...',true);file.disabled=true;const url=await uploadImage(f);items[idx].image_url=url;await persist();render();status('Foto berhasil diunggah dan disimpan.',true);}catch(e){status(e.message||'Upload foto gagal.',false);}finally{file.disabled=false;}});
+      card.querySelector('.sg-save').addEventListener('click',async()=>{try{items[idx]={...items[idx],tag:card.querySelector('.sg-tag').value.trim()||'Kegiatan Santri',title:card.querySelector('.sg-title').value.trim()||'Dokumentasi Santri MTQ',description:card.querySelector('.sg-desc').value.trim()};status('Menyimpan perubahan...',true);await persist();status('Perubahan Foto Santri #'+(idx+1)+' berhasil disimpan.',true);}catch(e){status(e.message||'Gagal menyimpan perubahan.',false);}});
+      card.querySelector('.sg-delete').addEventListener('click',async()=>{if(!confirm('Hapus item galeri ini?'))return;const old=items[idx];items.splice(idx,1);try{status('Menyimpan penghapusan...',true);await persist();render();status('Item galeri berhasil dihapus.',true);}catch(e){items.splice(idx,0,old);render();status(e.message||'Gagal menghapus item.',false);}});
+      list.appendChild(card);
     });
   }
-
-  function mountGallery() {
-    document.getElementById("btn-add-santri-gallery")?.addEventListener("click", function () {
-      items.push({
-        tag: "Kegiatan Santri",
-        title: "",
-        image_url: "/images/logo-mtq.png",
-        description: ""
-      });
-      saveItems();
-      renderList();
-      setStatus("Slot foto santri baru ditambahkan.", true);
-    });
-    items = loadItems();
-    renderList();
+  async function init(){
+    const add=document.getElementById('btn-add-santri-gallery');
+    add?.addEventListener('click',async()=>{items.push({tag:'Kegiatan Santri',title:'',image_url:'/images/logo-mtq.png',description:''});try{await persist();render();status('Slot foto baru ditambahkan.',true);}catch(e){items.pop();status(e.message||'Gagal menambah slot.',false);}});
+    try{status('Memuat galeri dari Supabase...',true);items=await loadItems();render();status('Galeri berhasil dimuat dari Supabase.',true);}catch(e){items=DEFAULT_ITEMS.map(x=>({...x}));render();status((e.message||'Gagal memuat galeri')+' Data contoh ditampilkan; perubahan belum dapat disimpan.',false);}
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountGallery);
-  } else {
-    mountGallery();
-  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 
