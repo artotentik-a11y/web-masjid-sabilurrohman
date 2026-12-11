@@ -27,6 +27,14 @@ function getWibToday() {
 }
 
 const todayWib = getWibToday();
+const todayDate = new Date(`${todayWib}T12:00:00+07:00`);
+const todayDateLabel = new Intl.DateTimeFormat('id-ID', {
+  timeZone: 'Asia/Jakarta',
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(todayDate);
 const todayRow = DEC_2026_WIRADESA.find((r) => r.date === todayWib) || DEC_2026_WIRADESA[2];
 const todayPrayerList = [
   { name: 'Subuh', time: todayRow.subuh },
@@ -56,9 +64,9 @@ const todayPrayerList = [
         <div class="khgt-today-strip">
           <div class="khgt-today-info">
             <span class="badge-wib">Hari Ini (WIB)</span>
-            <strong>Kamis, 3 Desember 2026</strong>
+            <strong id="khgt-date-today">{todayDateLabel}</strong>
             <span>•</span>
-            <span class="hijri-gold" id="khgt-hijri-today">{todayRow.hijri}</span>
+            <span class="hijri-gold" id="khgt-hijri-today">Memuat tanggal Hijriah...</span>
           </div>
           <div class="khgt-today-times">
             {todayPrayerList.map((item) => (
@@ -713,6 +721,46 @@ const todayPrayerList = [
       return y + '-' + m + '-' + d;
     }
 
+    function updateTodayHeader() {
+      const todayIso = getTodayIsoWib();
+      const parts = todayIso.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(function (n) { return !Number.isFinite(n); })) return;
+
+      const y = parts[0];
+      const m0 = parts[1] - 1;
+      const d = parts[2];
+      const dateEl = document.getElementById('khgt-date-today');
+      const hijriEl = document.getElementById('khgt-hijri-today');
+
+      // UTC noon avoids date shifts when server/browser timezone differs from WIB.
+      const stableDate = new Date(Date.UTC(y, m0, d, 12, 0, 0));
+      if (dateEl) {
+        dateEl.textContent = new Intl.DateTimeFormat('id-ID', {
+          timeZone: 'Asia/Jakarta',
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(stableDate);
+      }
+
+      const hijri = getHijriParts(y, m0, d);
+      if (hijriEl) hijriEl.textContent = hijri.full;
+
+      const times = getWiradesaTimesForDay(y, m0, d, activeLat, activeLng);
+      const prayerValues = {
+        Subuh: times.subuh,
+        Dzuhur: times.dzuhur,
+        Ashar: times.ashar,
+        Maghrib: times.maghrib,
+        Isya: times.isya
+      };
+      Object.keys(prayerValues).forEach(function (name) {
+        const el = document.querySelector('[data-khgt-prayer="' + name + '"]');
+        if (el) el.textContent = prayerValues[name];
+      });
+    }
+
     function getTotalWeeksInMonth(y, m0) {
       const daysInMonth = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
       return Math.max(1, Math.ceil(daysInMonth / 7));
@@ -905,6 +953,7 @@ const todayPrayerList = [
               if (locEl) locEl.textContent = 'Lokasi Anda (' + activeLat + ', ' + activeLng + ')';
               locBtn.textContent = '✅ Lokasi Aktif';
               renderWeekSchedule(viewYear, viewMonth0, viewWeekIdx);
+              updateTodayHeader();
             },
             function () {
               locBtn.textContent = '📍 Gunakan Lokasi Saya';
@@ -916,6 +965,23 @@ const todayPrayerList = [
 
       renderCalendar(viewYear, viewMonth0);
       renderWeekSchedule(viewYear, viewMonth0, viewWeekIdx);
+      updateTodayHeader();
+
+      // Keep the page current if it stays open across midnight in WIB.
+      let lastWibDate = getTodayIsoWib();
+      window.setInterval(function () {
+        const currentWibDate = getTodayIsoWib();
+        if (currentWibDate !== lastWibDate) {
+          lastWibDate = currentWibDate;
+          const currentParts = currentWibDate.split('-').map(Number);
+          viewYear = currentParts[0];
+          viewMonth0 = currentParts[1] - 1;
+          viewWeekIdx = Math.floor((currentParts[2] - 1) / 7);
+          renderCalendar(viewYear, viewMonth0);
+          renderWeekSchedule(viewYear, viewMonth0, viewWeekIdx);
+          updateTodayHeader();
+        }
+      }, 30000);
     }
 
     if (document.readyState === 'loading') {
