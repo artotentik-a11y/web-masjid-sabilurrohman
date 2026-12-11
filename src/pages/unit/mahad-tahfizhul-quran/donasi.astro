@@ -1,215 +1,1757 @@
+
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+
 const pageTitle = "Donasi Cahaya Qur'ani - Ma'had Tahfizhul Qur'an Sabilurrohman";
 ---
 
 <BaseLayout title={pageTitle}>
-  <div style="max-width:1120px;margin:1.5rem auto 0;padding:0 1rem;">
-    <a href="/unit/mahad-tahfizhul-quran" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.86rem;font-weight:700;color:#0b4a8b;text-decoration:none;">
-      &larr; Kembali ke Halaman Ma&apos;had Tahfizhul Qur&apos;an
+
+  <div class="cq-back-wrap">
+    <a href="/unit/mahad-tahfizhul-quran">
+      &larr; Kembali ke Halaman Ma'had Tahfizhul Qur'an
     </a>
   </div>
 
-<section id="cahaya-qurani" style="max-width:1120px;margin:2.5rem auto 3rem;padding:0 1rem;">
-  <div style="background:linear-gradient(135deg,#0b4a8b 0%,#1366b8 100%);color:#fff;border-radius:24px;padding:1.75rem 2rem;box-shadow:0 14px 30px -16px rgba(11,74,139,.45);">
-    <div style="display:inline-flex;align-items:center;gap:.75rem;background:#fff;color:#0f172a;padding:.65rem 1rem;border-radius:14px;margin-bottom:1.15rem;">
-      <img src="/images/logo-mtq.png" alt="Logo MTQ Sabilurrohman" style="height:36px;width:auto;object-fit:contain;display:block;" />
-      <div>
-        <div style="font-size:.85rem;font-weight:800;color:#0f3b68;line-height:1.2;">MA&apos;HAD TAHFIZHUL QUR&apos;AN SABILURROHMAN</div>
-        <div style="font-size:.7rem;font-weight:700;color:#475569;">KAUMAN WIRADESA PEKALONGAN</div>
-      </div>
-    </div>
-    <div style="font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#bfdbfe;margin-bottom:.35rem;">MTQ SABILURROHMAN KAUMAN &bull; GERAKAN DONASI TERPADU</div>
-    <h2 style="margin:0;font-size:2rem;font-weight:900;color:#fff;">CAHAYA QUR&apos;ANI</h2>
-    <p style="margin:.65rem 0 1.2rem;max-width:720px;font-size:.96rem;line-height:1.65;color:#e2e8f0;font-style:italic;">Jaga Pangan, Nyalakan Cahaya Hafalan. Setiap hari, para santri berjuang menghafal Kalamullah. Mari ikut menjaga kebutuhan mereka melalui donasi beras, token listrik, dan infak rutin.</p>
-    <div style="display:inline-block;background:#ea6c1b;color:#fff;font-weight:700;font-size:.84rem;padding:.55rem 1.15rem;border-radius:999px;">Patungan Beras &bull; Terangi Hafalan &bull; Donatur Jumat</div>
-  </div>
+  <section id="cahaya-qurani" class="cq-page">
 
-  <div style="margin-top:1.15rem;background:#165b45;color:#fff;border-radius:20px;padding:1.35rem 1.75rem;display:flex;align-items:flex-start;gap:1rem;">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);color:#fde68a;font-size:1.2rem;flex-shrink:0;">&#10022;</span>
-    <div>
-      <div style="font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a7f3d0;">SATU KEPEDULIAN, BANYAK KEBAIKAN</div>
-      <h3 style="margin:.25rem 0 .35rem;font-size:1.2rem;font-weight:800;color:#fff;">Jaga Pangan. Nyalakan Cahaya Hafalan.</h3>
-      <p style="margin:0;font-size:.9rem;line-height:1.6;color:#ecfdf5;">Beras membantu memenuhi kebutuhan pangan santri. Token listrik menjaga cahaya yang menemani mereka belajar. Infak rutin menguatkan ikhtiar pendidikan Al-Qur&apos;an dari waktu ke waktu.</p>
-    </div>
-  </div>
+    <!-- HERO -->
+    <div class="cq-hero">
 
-  <div style="margin-top:1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:1.6rem;">
-    <span style="display:inline-block;font-size:.7rem;font-weight:800;text-transform:uppercase;color:#1d4ed8;background:#eff6ff;padding:.3rem .75rem;border-radius:999px;">CAHAYA QUR&apos;ANI &bull; MTQ SABILURROHMAN</span>
-    <h3 style="margin:.55rem 0 .25rem;font-size:1.4rem;font-weight:800;color:#0f172a;">Pilih Jalan Kebaikan Anda</h3>
-    <p style="margin:0 0 1.25rem;font-size:.9rem;color:#475569;">Tiga pintu kebaikan dalam satu gerakan. Pilih program yang paling sesuai dengan niat dan kemampuan Anda&mdash;atau dukung lebih dari satu program.</p>
-
-    <div style="border:1px solid #dbeafe;border-radius:18px;padding:1.25rem;margin-bottom:1.1rem;">
-      <span style="display:inline-block;font-size:.68rem;font-weight:800;text-transform:uppercase;color:#1d4ed8;background:#eff6ff;padding:.25rem .65rem;border-radius:999px;">DONASI RUTIN</span>
-      <h4 style="margin:.5rem 0 .25rem;font-size:1.1rem;font-weight:800;color:#0f172a;">Donatur Jumat Rp5.000</h4>
-      <p style="margin:0 0 .9rem;font-size:.88rem;color:#475569;">Infak rutin setiap Jumat untuk mendukung pendidikan dan perjuangan para penghafal Al-Qur&apos;an.</p>
-      <a href="#form-donatur-jumat" style="display:block;width:100%;text-align:center;background:#16a34a;color:#fff;font-weight:700;font-size:.92rem;padding:.78rem 1rem;border-radius:12px;text-decoration:none;">Daftar Donatur Jumat</a>
-      <p style="margin:.55rem 0 0;font-size:.78rem;color:#64748b;">Sedikit dari kita, berarti bagi perjuangan para penghafal Al-Qur&apos;an.</p>
-    </div>
-
-    <div style="border:1px solid #dbeafe;border-radius:18px;padding:1.25rem;margin-bottom:1.1rem;">
-      <span style="display:inline-block;font-size:.68rem;font-weight:800;text-transform:uppercase;color:#1d4ed8;background:#eff6ff;padding:.25rem .65rem;border-radius:999px;">DUKUNGAN OPERASIONAL</span>
-      <h4 style="margin:.5rem 0 .25rem;font-size:1.1rem;font-weight:800;color:#0f172a;">Terangi Hafalan &mdash; Token Listrik</h4>
-      <p style="margin:0 0 .9rem;font-size:.88rem;color:#475569;">Bantu menjaga listrik yang menerangi kegiatan belajar dan hafalan para santri. Anda dapat berdonasi untuk pembelian token atau membeli token secara langsung.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.65rem;margin-bottom:.9rem;">
-        <button type="button" data-token-val="Rp20.000 (1 Hari Cahaya)" class="cq-token-btn" style="text-align:left;padding:.75rem .9rem;border-radius:12px;border:1.5px solid #16a34a;background:#f0fdf4;cursor:pointer;"><div style="font-weight:800;font-size:.92rem;color:#0f172a;">Rp20.000</div><div style="font-size:.76rem;color:#475569;">1 Hari Cahaya</div></button>
-        <button type="button" data-token-val="Rp50.000 (3 Hari Hafalan)" class="cq-token-btn" style="text-align:left;padding:.75rem .9rem;border-radius:12px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;"><div style="font-weight:800;font-size:.92rem;color:#0f172a;">Rp50.000</div><div style="font-size:.76rem;color:#475569;">3 Hari Hafalan</div></button>
-        <button type="button" data-token-val="Rp100.000 (1 Minggu Terang)" class="cq-token-btn" style="text-align:left;padding:.75rem .9rem;border-radius:12px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;"><div style="font-weight:800;font-size:.92rem;color:#0f172a;">Rp100.000</div><div style="font-size:.76rem;color:#475569;">1 Minggu Terang</div></button>
-        <button type="button" data-token-val="Nominal Bebas (Sesuai kemampuan)" class="cq-token-btn" style="text-align:left;padding:.75rem .9rem;border-radius:12px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;"><div style="font-weight:800;font-size:.92rem;color:#0f172a;">Bebas</div><div style="font-size:.76rem;color:#475569;">Sesuai kemampuan</div></button>
-      </div>
-      <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:.75rem .95rem;margin-bottom:.9rem;">
-        <div style="font-size:.74rem;font-weight:700;color:#92400e;">Nomor meter listrik</div>
-        <div style="font-size:1.05rem;font-weight:800;color:#0f172a;margin:.15rem 0;">524541666718</div>
-        <div style="font-size:.76rem;color:#78350f;">Masukkan 20 digit token ke meter setelah pembelian.</div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.65rem;">
-        <button type="button" id="btn-bantu-token" style="padding:.72rem 1rem;border-radius:12px;border:1.5px solid #93c5fd;background:#fff;color:#1d4ed8;font-weight:700;font-size:.88rem;cursor:pointer;">Bantu dengan Uang</button>
-        <button type="button" id="btn-sudah-token" style="padding:.72rem 1rem;border-radius:12px;border:none;background:#ea6c1b;color:#fff;font-weight:700;font-size:.88rem;cursor:pointer;">Saya Sudah Beli Token</button>
-      </div>
-      <p style="margin:.55rem 0 0;font-size:.78rem;color:#64748b;">Jika sudah membeli token, kirim nomor token 20 digit melalui WhatsApp agar dapat dimasukkan ke meteran pondok.</p>
-    </div>
-
-    <div style="border:1px solid #dbeafe;border-radius:18px;padding:1.25rem;">
-      <span style="display:inline-block;font-size:.68rem;font-weight:800;text-transform:uppercase;color:#1d4ed8;background:#eff6ff;padding:.25rem .65rem;border-radius:999px;">KEBUTUHAN PANGAN SANTRI</span>
-      <h4 style="margin:.5rem 0 .25rem;font-size:1.1rem;font-weight:800;color:#0f172a;">Donatur Beras</h4>
-      <p style="margin:0 0 .85rem;font-size:.88rem;color:#475569;">Membantu memenuhi kebutuhan konsumsi para santri dalam menjalani kegiatan pendidikan dan menghafal Al-Qur&apos;an.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem;">
-        <button type="button" data-beras-val="3 KG" class="cq-beras-btn" style="padding:.45rem .85rem;border-radius:10px;border:1.5px solid #65a30d;background:#f7fee7;color:#365314;font-weight:800;font-size:.8rem;cursor:pointer;">3 KG</button>
-        <button type="button" data-beras-val="5 KG" class="cq-beras-btn" style="padding:.45rem .85rem;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:700;font-size:.8rem;cursor:pointer;">5 KG</button>
-        <button type="button" data-beras-val="10 KG" class="cq-beras-btn" style="padding:.45rem .85rem;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:700;font-size:.8rem;cursor:pointer;">10 KG</button>
-        <button type="button" data-beras-val="25 KG" class="cq-beras-btn" style="padding:.45rem .85rem;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:700;font-size:.8rem;cursor:pointer;">25 KG</button>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.65rem;">
-        <button type="button" id="btn-bantu-beras" style="padding:.72rem 1rem;border-radius:12px;border:1.5px solid #93c5fd;background:#fff;color:#1d4ed8;font-weight:700;font-size:.88rem;cursor:pointer;">Bantu dengan Uang</button>
-        <button type="button" id="btn-antar-beras" style="padding:.72rem 1rem;border-radius:12px;border:none;background:#ea6c1b;color:#fff;font-weight:700;font-size:.88rem;cursor:pointer;">Antarkan Beras</button>
-      </div>
-      <p style="margin:.55rem 0 0;font-size:.78rem;color:#64748b;">Beras dapat diantarkan langsung ke MTQ Sabilurrohman atau dijemput oleh tim/pengurus. Konfirmasikan waktu penyaluran melalui WhatsApp 0856 723 6678.</p>
-    </div>
-  </div>
-
-  <div id="form-donatur-jumat" style="margin-top:1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:1.6rem;">
-    <h3 style="margin:0 0 .25rem;font-size:1.25rem;font-weight:800;color:#0f172a;">Formulir Pendaftaran Donatur Jumat</h3>
-    <p style="margin:0 0 1.15rem;font-size:.88rem;color:#475569;">Isi data berikut, lalu kirim pendaftaran melalui WhatsApp admin.</p>
-    <form id="cq-donatur-form" style="display:grid;gap:1rem;">
-      <div>
-        <label for="cq-nama" style="display:block;font-size:.85rem;font-weight:700;color:#0f172a;margin-bottom:.35rem;">Nama lengkap *</label>
-        <input id="cq-nama" type="text" required placeholder="Nama Anda" style="width:100%;padding:.7rem .9rem;border-radius:12px;border:1px solid #cbd5e1;font-size:.9rem;box-sizing:border-box;" />
-      </div>
-      <div>
-        <label for="cq-alamat" style="display:block;font-size:.85rem;font-weight:700;color:#0f172a;margin-bottom:.35rem;">Alamat / desa *</label>
-        <input id="cq-alamat" type="text" required placeholder="Contoh: Kauman, Wiradesa" style="width:100%;padding:.7rem .9rem;border-radius:12px;border:1px solid #cbd5e1;font-size:.9rem;box-sizing:border-box;" />
-      </div>
-      <div>
-        <div style="font-size:.85rem;font-weight:700;color:#0f172a;margin-bottom:.45rem;">Komitmen infak</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem;">
-          <label style="display:flex;align-items:flex-start;gap:.55rem;border:1.5px solid #2563eb;background:#eff6ff;border-radius:12px;padding:.75rem .9rem;cursor:pointer;">
-            <input type="radio" name="cq_komitmen" value="Rp5.000 Setiap Jumat" checked />
-            <div><div style="font-weight:800;font-size:.88rem;">Rp5.000</div><div style="font-size:.76rem;color:#475569;">Setiap Jumat</div></div>
-          </label>
-          <label style="display:flex;align-items:flex-start;gap:.55rem;border:1px solid #cbd5e1;border-radius:12px;padding:.75rem .9rem;cursor:pointer;">
-            <input type="radio" name="cq_komitmen" value="Sesuai kemampuan (Min. Rp5.000)" />
-            <div><div style="font-weight:800;font-size:.88rem;">Sesuai kemampuan</div><div style="font-size:.76rem;color:#475569;">Minimal Rp5.000 bila memungkinkan</div></div>
-          </label>
+      <div class="cq-identity">
+        <img src="/images/logo-mtq.png" alt="Logo MTQ Sabilurrohman" />
+        <div>
+          <div>MA'HAD TAHFIZHUL QUR'AN SABILURROHMAN</div>
+          <div>KAUMAN WIRADESA PEKALONGAN</div>
         </div>
       </div>
-      <div>
-        <div style="font-size:.85rem;font-weight:700;color:#0f172a;margin-bottom:.45rem;">Metode infak yang dipilih *</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem;">
-          <label style="display:flex;align-items:flex-start;gap:.55rem;border:1.5px solid #2563eb;background:#eff6ff;border-radius:12px;padding:.75rem .9rem;cursor:pointer;">
-            <input type="radio" name="cq_metode" value="Tunai" checked />
-            <div><div style="font-weight:800;font-size:.88rem;">Tunai</div><div style="font-size:.76rem;color:#475569;">Melalui pengurus/kotak infak</div></div>
-          </label>
-          <label style="display:flex;align-items:flex-start;gap:.55rem;border:1px solid #cbd5e1;border-radius:12px;padding:.75rem .9rem;cursor:pointer;">
-            <input type="radio" name="cq_metode" value="Transfer / QRIS" />
-            <div><div style="font-weight:800;font-size:.88rem;">Transfer / QRIS</div><div style="font-size:.76rem;color:#475569;">Informasi pembayaran dari admin</div></div>
-          </label>
-          <label style="display:flex;align-items:flex-start;gap:.55rem;border:1px solid #cbd5e1;border-radius:12px;padding:.75rem .9rem;cursor:pointer;">
-            <input type="radio" name="cq_metode" value="Keduanya" />
-            <div><div style="font-weight:800;font-size:.88rem;">Keduanya</div><div style="font-size:.76rem;color:#475569;">Saya fleksibel memilih metode</div></div>
-          </label>
-        </div>
+
+      <div class="cq-kicker">
+        MTQ SABILURROHMAN KAUMAN &bull; GERAKAN DONASI TERPADU
       </div>
-      <button type="submit" style="width:100%;background:#16a34a;color:#fff;font-weight:800;font-size:.95rem;padding:.85rem 1.2rem;border-radius:14px;border:none;cursor:pointer;">&#9993; Kirim Pendaftaran via WhatsApp</button>
-      <p style="margin:0;font-size:.78rem;color:#64748b;">WhatsApp akan terbuka dengan pesan yang sudah terisi. Tekan tombol <strong>Kirim</strong> di WhatsApp untuk menyelesaikan pendaftaran.</p>
-    </form>
-  </div>
 
-  <div style="margin-top:1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:1.6rem;">
-    <h3 style="margin:0 0 1rem;font-size:1.2rem;font-weight:800;color:#0f172a;">Mengapa ikut Donatur Jumat?</h3>
-    <div style="display:grid;gap:.9rem;">
-      <div style="display:flex;gap:.8rem;"><span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-weight:800;flex-shrink:0;">1</span><div><div style="font-weight:800;font-size:.92rem;">Mulai dari yang ringan</div><div style="font-size:.84rem;color:#475569;">Infak Rp5.000 setiap Jumat, sesuai komitmen dan kemampuan.</div></div></div>
-      <div style="display:flex;gap:.8rem;"><span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-weight:800;flex-shrink:0;">2</span><div><div style="font-weight:800;font-size:.92rem;">Dukung perjuangan santri</div><div style="font-size:.84rem;color:#475569;">Ikut menguatkan kegiatan pendidikan dan pembelajaran Al-Qur&apos;an.</div></div></div>
-      <div style="display:flex;gap:.8rem;"><span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-weight:800;flex-shrink:0;">3</span><div><div style="font-weight:800;font-size:.92rem;">Terhubung dalam kebaikan</div><div style="font-size:.84rem;color:#475569;">Bergabung ke grup untuk menerima informasi dan kabar program MTQ.</div></div></div>
-    </div>
-    <p style="margin:1.15rem 0 0;text-align:center;font-style:italic;font-weight:700;font-size:.9rem;color:#1e3a8a;">&ldquo;Semoga menjadi amal jariyah yang terus mengalir.&rdquo;</p>
-  </div>
+      <h2 class="cq-title">CAHAYA QUR'ANI</h2>
 
-  <div style="margin-top:1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:1.6rem;">
-    <h3 style="margin:0 0 .35rem;font-size:1.2rem;font-weight:800;color:#0f172a;">Ikuti Perjalanan Kami</h3>
-    <p style="margin:0 0 1.1rem;font-size:.88rem;line-height:1.6;color:#475569;">Kenali lebih dekat aktivitas para santri, suasana menghafal Al-Qur&apos;an, dan berbagai ikhtiar MTQ Sabilurrohman dalam menyiapkan generasi Qur&apos;ani.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.85rem;">
-      <a href="https://www.instagram.com/mtqsabilurrohman/" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem;border-radius:16px;border:1px solid #e2e8f0;text-decoration:none;color:#0f172a;"><span style="display:flex;align-items:center;gap:0.75rem;"><span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);color:#ffffff;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></span><span><strong>Instagram</strong><br/><small style="color:#64748b;">@mtqsabilurrohman</small></span></span><span style="color:#ea6c1b;font-weight:700;">&#8599;</span></a>
-      <a href="https://www.facebook.com/mtqsabilurrohman" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem;border-radius:16px;border:1px solid #e2e8f0;text-decoration:none;color:#0f172a;"><span style="display:flex;align-items:center;gap:0.75rem;"><span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#1877f2;color:#ffffff;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.2h2.8V22h3.2z"></path></svg></span><span><strong>Facebook</strong><br/><small style="color:#64748b;">MTQ Sabilurrohman</small></span></span><span style="color:#ea6c1b;font-weight:700;">&#8599;</span></a>
-    </div>
-  </div>
+      <p class="cq-lead">
+        Jaga Pangan, Nyalakan Cahaya Hafalan. Setiap hari, para santri
+        berjuang menghafal Kalamullah. Mari ikut menjaga kebutuhan mereka
+        melalui donasi beras, token listrik, dan infak rutin.
+      </p>
 
-  <div id="cq-faq-box" style="margin-top:1.25rem;background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:1.6rem;">
-    <h3 style="margin:0 0 .25rem;font-size:1.2rem;font-weight:800;color:#0f172a;">Tanya Jawab Program Donasi</h3>
-    <p style="margin:0 0 1.1rem;font-size:.88rem;color:#475569;">Masih ada yang ingin ditanyakan tentang Donatur Jumat, token listrik, atau donasi beras?</p>
-    <div style="display:grid;gap:.6rem;">
-      <div style="border:1px solid #dbeafe;border-radius:14px;"><button type="button" class="cq-faq-btn" style="width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:none;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#0f3b68;cursor:pointer;"><span>Bagaimana cara membantu program token listrik?</span><span class="cq-plus" style="color:#ea6c1b;">+</span></button><div class="cq-ans" style="display:none;padding:0 1rem .9rem;font-size:.86rem;line-height:1.6;color:#475569;">Donatur dapat memberikan uang untuk pembelian token listrik oleh pengurus MTQ, atau membeli token listrik sendiri lalu mengirimkan nomor token melalui WhatsApp admin. Pengurus akan memasukkan token tersebut ke meteran listrik pondok.</div></div>
-      <div style="border:1px solid #dbeafe;border-radius:14px;"><button type="button" class="cq-faq-btn" style="width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:none;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#0f3b68;cursor:pointer;"><span>Bagaimana cara menjadi Donatur Beras?</span><span class="cq-plus" style="color:#ea6c1b;">+</span></button><div class="cq-ans" style="display:none;padding:0 1rem .9rem;font-size:.86rem;line-height:1.6;color:#475569;">Donatur dapat mengantarkan beras secara langsung ke pondok atau memberikan uang kepada pengurus untuk dibelikan beras. Silakan hubungi admin terlebih dahulu untuk koordinasi alamat, waktu penerimaan, dan penyaluran.</div></div>
-      <div style="border:1px solid #dbeafe;border-radius:14px;"><button type="button" class="cq-faq-btn" style="width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:none;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#0f3b68;cursor:pointer;"><span>Apakah bantuan token listrik dan beras harus dalam jumlah tertentu?</span><span class="cq-plus" style="color:#ea6c1b;">+</span></button><div class="cq-ans" style="display:none;padding:0 1rem .9rem;font-size:.86rem;line-height:1.6;color:#475569;">Tidak ada nominal atau jumlah minimum yang ditetapkan pada informasi ini. Donatur dapat menghubungi admin untuk menyampaikan bentuk bantuan dan menyesuaikannya dengan kemampuan masing-masing.</div></div>
-      <div style="border:1px solid #dbeafe;border-radius:14px;"><button type="button" class="cq-faq-btn" style="width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:none;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#0f3b68;cursor:pointer;"><span>Apakah saya boleh mengikuti lebih dari satu program donasi?</span><span class="cq-plus" style="color:#ea6c1b;">+</span></button><div class="cq-ans" style="display:none;padding:0 1rem .9rem;font-size:.86rem;line-height:1.6;color:#475569;">Tentu. Donatur dapat berpartisipasi dalam satu, dua, atau ketiga program sesuai kemampuan dan keikhlasan. Setiap bentuk dukungan membantu keberlangsungan pendidikan dan kebutuhan para santri MTQ Sabilurrohman.</div></div>
-      <div style="border:1px solid #dbeafe;border-radius:14px;"><button type="button" class="cq-faq-btn" style="width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:none;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#0f3b68;cursor:pointer;"><span>Apa itu Gerakan Donatur Jumat Rp5.000?</span><span class="cq-plus" style="color:#ea6c1b;">+</span></button><div class="cq-ans" style="display:none;padding:0 1rem .9rem;font-size:.86rem;line-height:1.6;color:#475569;">Gerakan infak rutin setiap Jumat untuk mendukung kegiatan pendidikan Al-Qur&apos;an dan perjuangan para santri penghafal Al-Qur&apos;an di MTQ Sabilurrohman Kauman.</div></div>
-      <div style="border:1px solid #dbeafe;border-radius:14px;"><button type="button" class="cq-faq-btn" style="width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:none;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#0f3b68;cursor:pointer;"><span>Mengapa harus ikut menjadi Donatur Jumat?</span><span class="cq-plus" style="color:#ea6c1b;">+</span></button><div class="cq-ans" style="display:none;padding:0 1rem .9rem;font-size:.86rem;line-height:1.6;color:#475569;">Dengan berpartisipasi, kita ikut menguatkan ikhtiar pendidikan Al-Qur&apos;an dan menyiapkan generasi penghafal Al-Qur&apos;an. Setiap kontribusi, sekecil apa pun, berarti bagi perjuangan ini.</div></div>
-      <div style="border:1px solid #dbeafe;border-radius:14px;"><button type="button" class="cq-faq-btn" style="width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:none;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#0f3b68;cursor:pointer;"><span>Apakah harus berdonasi Rp5.000 setiap Jumat?</span><span class="cq-plus" style="color:#ea6c1b;">+</span></button><div class="cq-ans" style="display:none;padding:0 1rem .9rem;font-size:.86rem;line-height:1.6;color:#475569;">Rp5.000 adalah nominal ajakan partisipasi. Donatur dapat berinfak sesuai kemampuan dan keikhlasan masing-masing. Tidak perlu menunggu mampu memberi banyak untuk mulai berbagi.</div></div>
-      <div style="border:1px solid #dbeafe;border-radius:14px;"><button type="button" class="cq-faq-btn" style="width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:none;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#0f3b68;cursor:pointer;"><span>Saya sudah memiliki kaleng infak MTQ Sabilurrohman. Apakah harus mendaftar lagi?</span><span class="cq-plus" style="color:#ea6c1b;">+</span></button><div class="cq-ans" style="display:none;padding:0 1rem .9rem;font-size:.86rem;line-height:1.6;color:#475569;">Kaleng infak yang sudah dimiliki tetap bisa digunakan. Pendaftaran Donatur Jumat ini membantu pendataan dan mempererat silaturahmi. Jika ingin menerima informasi program melalui komunitas donatur, silakan tetap mengisi formulir pendaftaran.</div></div>
-      <div style="border:1px solid #dbeafe;border-radius:14px;"><button type="button" class="cq-faq-btn" style="width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:none;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#0f3b68;cursor:pointer;"><span>Apa perbedaan kaleng infak dan QRIS?</span><span class="cq-plus" style="color:#ea6c1b;">+</span></button><div class="cq-ans" style="display:none;padding:0 1rem .9rem;font-size:.86rem;line-height:1.6;color:#475569;">Kaleng infak memudahkan jamaah yang terbiasa menyisihkan uang secara langsung. QRIS memudahkan donatur berinfak secara digital kapan pun dan di mana pun. Keduanya merupakan sarana untuk mendukung gerakan infak MTQ Sabilurrohman.</div></div>
-      <div style="border:1px solid #dbeafe;border-radius:14px;"><button type="button" class="cq-faq-btn" style="width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:none;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#0f3b68;cursor:pointer;"><span>Bagaimana cara menyalurkan infak?</span><span class="cq-plus" style="color:#ea6c1b;">+</span></button><div class="cq-ans" style="display:none;padding:0 1rem .9rem;font-size:.86rem;line-height:1.6;color:#475569;">Donatur dapat memilih infak tunai melalui kaleng atau pengurus MTQ, maupun melalui transfer/QRIS. Untuk informasi pembayaran digital, silakan menghubungi admin melalui WhatsApp.</div></div>
-      <div style="border:1px solid #dbeafe;border-radius:14px;"><button type="button" class="cq-faq-btn" style="width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:none;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#0f3b68;cursor:pointer;"><span>Apakah setelah mendaftar harus bergabung ke grup WhatsApp?</span><span class="cq-plus" style="color:#ea6c1b;">+</span></button><div class="cq-ans" style="display:none;padding:0 1rem .9rem;font-size:.86rem;line-height:1.6;color:#475569;">Kami mengajak donatur bergabung ke grup WhatsApp sebagai sarana silaturahmi, penyampaian informasi kegiatan, dan kabar perkembangan program MTQ Sabilurrohman.</div></div>
-      <div style="border:1px solid #dbeafe;border-radius:14px;"><button type="button" class="cq-faq-btn" style="width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:none;display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;color:#0f3b68;cursor:pointer;"><span>Untuk apa infak yang terkumpul digunakan?</span><span class="cq-plus" style="color:#ea6c1b;">+</span></button><div class="cq-ans" style="display:none;padding:0 1rem .9rem;font-size:.86rem;line-height:1.6;color:#475569;">Infak diperuntukkan mendukung pendidikan dan pembinaan santri penghafal Al-Qur&apos;an serta kebutuhan operasional program MTQ Sabilurrohman sesuai peruntukan dan pengelolaan yang dilakukan pengurus.</div></div>
+      <div class="cq-pill">
+        Patungan Beras &bull; Terangi Hafalan &bull; Donatur Jumat
+      </div>
+
     </div>
-  </div>
-      
-      
+
+    <!-- PESAN KEPEDULIAN -->
+    <div class="cq-message">
+
+      <span class="cq-message-icon">&#10022;</span>
+
+      <div>
+        <div class="cq-message-kicker">
+          SATU KEPEDULIAN, BANYAK KEBAIKAN
+        </div>
+
+        <h3>Jaga Pangan. Nyalakan Cahaya Hafalan.</h3>
+
+        <p>
+          Beras membantu memenuhi kebutuhan pangan santri. Token listrik
+          menjaga cahaya yang menemani mereka belajar. Infak rutin
+          menguatkan ikhtiar pendidikan Al-Qur'an dari waktu ke waktu.
+        </p>
+      </div>
+
     </div>
-  </div>
-</section>
-<script is:inline>
-(function(){
-  const wa="628567236678";
-  let tok="Rp20.000 (1 Hari Cahaya)", ber="3 KG";
-  const go=(m)=>window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(m),"_blank","noopener,noreferrer");
-  document.querySelectorAll(".cq-token-btn").forEach((b)=>b.addEventListener("click",()=>{
-    tok=b.dataset.tokenVal||tok;
-    document.querySelectorAll(".cq-token-btn").forEach((x)=>{x.style.border="1px solid #cbd5e1";x.style.background="#fff";});
-    b.style.border="1.5px solid #16a34a";b.style.background="#f0fdf4";
-  }));
-  document.querySelectorAll(".cq-beras-btn").forEach((b)=>b.addEventListener("click",()=>{
-    ber=b.dataset.berasVal||ber;
-    document.querySelectorAll(".cq-beras-btn").forEach((x)=>{x.style.border="1px solid #cbd5e1";x.style.background="#fff";x.style.color="#334155";});
-    b.style.border="1.5px solid #65a30d";b.style.background="#f7fee7";b.style.color="#365314";
-  }));
-  document.getElementById("btn-bantu-token")?.addEventListener("click",()=>go("Assalamu'alaikum Admin MTQ Sabilurrohman, saya ingin berdonasi uang untuk Token Listrik Santri: "+tok));
-  document.getElementById("btn-sudah-token")?.addEventListener("click",()=>go("Assalamu'alaikum Admin MTQ Sabilurrohman, saya sudah membeli Token Listrik meter 524541666718 ("+tok+"). Kode token 20 digit: "));
-  document.getElementById("btn-bantu-beras")?.addEventListener("click",()=>go("Assalamu'alaikum Admin MTQ Sabilurrohman, saya ingin berdonasi uang untuk Beras Santri ("+ber+")"));
-  document.getElementById("btn-antar-beras")?.addEventListener("click",()=>go("Assalamu'alaikum Admin MTQ Sabilurrohman, saya ingin menyalurkan Donatur Beras "+ber+". Mohon jadwal pengantaran/penjemputan."));
-  document.getElementById("cq-donatur-form")?.addEventListener("submit",(e)=>{
-    e.preventDefault();
-    const n=(document.getElementById("cq-nama")?.value||"").trim();
-    const a=(document.getElementById("cq-alamat")?.value||"").trim();
-    const k=document.querySelector('input[name="cq_komitmen"]:checked')?.value||"Rp5.000 Setiap Jumat";
-    const m=document.querySelector('input[name="cq_metode"]:checked')?.value||"Tunai";
-    go(["Assalamu'alaikum Admin MTQ Sabilurrohman Kauman,","Saya ingin mendaftar *Donatur Jumat (Cahaya Qur'ani)*:","- Nama: "+n,"- Alamat/Desa: "+a,"- Komitmen: "+k,"- Metode: "+m].join("\n"));
-  });
-  document.querySelectorAll(".cq-faq-btn").forEach((b)=>b.addEventListener("click",()=>{
-    const ans=b.nextElementSibling, pl=b.querySelector(".cq-plus");
-    if(!ans)return;
-    const open=ans.style.display==="block";
-    ans.style.display=open?"none":"block";
-    if(pl)pl.textContent=open?"+":"-";
-  }));
-})();
-</script>
+
+    <!-- PILIHAN PROGRAM -->
+    <div class="cq-programs">
+
+      <span class="cq-section-label">
+        CAHAYA QUR'ANI &bull; MTQ SABILURROHMAN
+      </span>
+
+      <h3>Pilih Jalan Kebaikan Anda</h3>
+
+      <p class="cq-section-desc">
+        Tiga pintu kebaikan dalam satu gerakan. Pilih program yang paling
+        sesuai dengan niat dan kemampuan Anda—atau dukung lebih dari
+        satu program.
+      </p>
+
+      <div class="cq-donation-card">
+
+        <span class="cq-category">DONASI RUTIN</span>
+
+        <h4>Donatur Jumat Rp5.000</h4>
+
+        <p>
+          Infak rutin setiap Jumat untuk mendukung pendidikan dan
+          perjuangan para penghafal Al-Qur'an.
+        </p>
+
+        <a href="#form-donatur-jumat" class="cq-btn cq-btn-green">
+          Daftar Donatur Jumat
+        </a>
+
+        <small>
+          Sedikit dari kita, berarti bagi perjuangan para penghafal
+          Al-Qur'an.
+        </small>
+
+      </div>
+
+      <!-- TOKEN LISTRIK -->
+      <div class="cq-donation-card">
+
+        <span class="cq-category">DUKUNGAN OPERASIONAL</span>
+
+        <h4>Terangi Hafalan — Token Listrik</h4>
+
+        <p>
+          Bantu menjaga listrik yang menerangi kegiatan belajar dan
+          hafalan para santri. Anda dapat berdonasi untuk pembelian
+          token atau membeli token secara langsung.
+        </p>
+
+        <div class="cq-option-grid">
+
+          <button type="button" data-token-val="Rp20.000 (1 Hari Cahaya)"
+            class="cq-token-btn selected">
+            <strong>Rp20.000</strong>
+            <span>1 Hari Cahaya</span>
+          </button>
+
+          <button type="button" data-token-val="Rp50.000 (3 Hari Hafalan)"
+            class="cq-token-btn">
+            <strong>Rp50.000</strong>
+            <span>3 Hari Hafalan</span>
+          </button>
+
+          <button type="button" data-token-val="Rp100.000 (1 Minggu Terang)"
+            class="cq-token-btn">
+            <strong>Rp100.000</strong>
+            <span>1 Minggu Terang</span>
+          </button>
+
+          <button type="button" data-token-val="Nominal Bebas (Sesuai kemampuan)"
+            class="cq-token-btn">
+            <strong>Bebas</strong>
+            <span>Sesuai kemampuan</span>
+          </button>
+
+        </div>
+
+        <div class="cq-meter">
+          <span>Nomor meter listrik</span>
+          <strong>524541666718</strong>
+          <small>Masukkan 20 digit token ke meter setelah pembelian.</small>
+        </div>
+
+        <div class="cq-button-grid">
+
+          <button type="button" id="btn-bantu-token"
+            class="cq-btn cq-btn-outline">
+            Bantu dengan Uang
+          </button>
+
+          <button type="button" id="btn-sudah-token"
+            class="cq-btn cq-btn-orange">
+            Saya Sudah Beli Token
+          </button>
+
+        </div>
+
+        <small class="cq-note">
+          Jika sudah membeli token, kirim nomor token 20 digit melalui
+          WhatsApp agar dapat dimasukkan ke meteran pondok.
+        </small>
+
+      </div>
+
+      <!-- DONASI BERAS -->
+      <div class="cq-donation-card">
+
+        <span class="cq-category">KEBUTUHAN PANGAN SANTRI</span>
+
+        <h4>Donatur Beras</h4>
+
+        <p>
+          Membantu memenuhi kebutuhan konsumsi para santri dalam
+          menjalani kegiatan pendidikan dan menghafal Al-Qur'an.
+        </p>
+
+        <div class="cq-rice-options">
+
+          <button type="button" data-beras-val="3 KG"
+            class="cq-beras-btn selected">3 KG</button>
+
+          <button type="button" data-beras-val="5 KG"
+            class="cq-beras-btn">5 KG</button>
+
+          <button type="button" data-beras-val="10 KG"
+            class="cq-beras-btn">10 KG</button>
+
+          <button type="button" data-beras-val="25 KG"
+            class="cq-beras-btn">25 KG</button>
+
+        </div>
+
+        <div class="cq-button-grid">
+
+          <button type="button" id="btn-bantu-beras"
+            class="cq-btn cq-btn-outline">
+            Bantu dengan Uang
+          </button>
+
+          <button type="button" id="btn-antar-beras"
+            class="cq-btn cq-btn-orange">
+            Antarkan Beras
+          </button>
+
+        </div>
+
+        <small class="cq-note">
+          Beras dapat diantarkan langsung ke MTQ Sabilurrohman atau
+          dijemput oleh tim/pengurus. Konfirmasikan waktu penyaluran
+          melalui WhatsApp 0856 723 6678.
+        </small>
+
+      </div>
+
+    </div>
+
+    <!-- FORM DONATUR JUMAT -->
+    <div id="form-donatur-jumat" class="cq-panel">
+
+      <div class="cq-panel-heading">
+        <span class="cq-section-label">GABUNG DALAM KEBAIKAN</span>
+        <h3>Formulir Pendaftaran Donatur Jumat</h3>
+        <p>
+          Isi data berikut, lalu kirim pendaftaran melalui WhatsApp admin.
+        </p>
+      </div>
+
+      <form id="cq-donatur-form">
+
+        <div class="cq-form-group">
+          <label for="cq-nama">Nama lengkap *</label>
+          <input id="cq-nama" type="text" required
+            placeholder="Nama Anda" />
+        </div>
+
+        <div class="cq-form-group">
+          <label for="cq-alamat">Alamat / desa *</label>
+          <input id="cq-alamat" type="text" required
+            placeholder="Contoh: Kauman, Wiradesa" />
+        </div>
+
+        <div class="cq-form-group">
+
+          <label>Komitmen infak</label>
+
+          <div class="cq-radio-grid">
+
+            <label class="cq-radio-card selected">
+              <input type="radio" name="cq_komitmen"
+                value="Rp5.000 Setiap Jumat" checked />
+              <span>
+                <strong>Rp5.000</strong>
+                <small>Setiap Jumat</small>
+              </span>
+            </label>
+
+            <label class="cq-radio-card">
+              <input type="radio" name="cq_komitmen"
+                value="Sesuai kemampuan (Min. Rp5.000)" />
+              <span>
+                <strong>Sesuai kemampuan</strong>
+                <small>Minimal Rp5.000 bila memungkinkan</small>
+              </span>
+            </label>
+
+          </div>
+        </div>
+
+        <div class="cq-form-group">
+
+          <label>Metode infak yang dipilih *</label>
+
+          <div class="cq-radio-grid">
+
+            <label class="cq-radio-card selected">
+              <input type="radio" name="cq_metode"
+                value="Tunai" checked />
+              <span>
+                <strong>Tunai</strong>
+                <small>Melalui pengurus/kotak infak</small>
+              </span>
+            </label>
+
+            <label class="cq-radio-card">
+              <input type="radio" name="cq_metode"
+                value="Transfer / QRIS" />
+              <span>
+                <strong>Transfer / QRIS</strong>
+                <small>Informasi pembayaran dari admin</small>
+              </span>
+            </label>
+
+            <label class="cq-radio-card">
+              <input type="radio" name="cq_metode"
+                value="Keduanya" />
+              <span>
+                <strong>Keduanya</strong>
+                <small>Saya fleksibel memilih metode</small>
+              </span>
+            </label>
+
+          </div>
+        </div>
+
+        <button type="submit" class="cq-btn cq-btn-green cq-submit">
+          &#9993; Kirim Pendaftaran via WhatsApp
+        </button>
+
+        <p class="cq-form-note">
+          WhatsApp akan terbuka dengan pesan yang sudah terisi.
+          Tekan tombol Kirim di WhatsApp untuk menyelesaikan pendaftaran.
+        </p>
+
+      </form>
+
+    </div>
+
+    <!-- MANFAAT DONATUR -->
+    <div class="cq-panel">
+
+      <h3>Mengapa ikut Donatur Jumat?</h3>
+
+      <div class="cq-benefits">
+
+        <div class="cq-benefit">
+          <span>1</span>
+          <div>
+            <strong>Mulai dari yang ringan</strong>
+            <p>Infak Rp5.000 setiap Jumat, sesuai komitmen dan kemampuan.</p>
+          </div>
+        </div>
+
+        <div class="cq-benefit">
+          <span>2</span>
+          <div>
+            <strong>Dukung perjuangan santri</strong>
+            <p>Ikut menguatkan kegiatan pendidikan dan pembelajaran Al-Qur'an.</p>
+          </div>
+        </div>
+
+        <div class="cq-benefit">
+          <span>3</span>
+          <div>
+            <strong>Terhubung dalam kebaikan</strong>
+            <p>Bergabung ke grup untuk menerima informasi dan kabar program MTQ.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="cq-quote">
+        "Semoga menjadi amal jariyah yang terus mengalir."
+      </p>
+
+    </div>
+
+    <!-- MEDIA SOSIAL -->
+    <div class="cq-panel">
+
+      <h3>Ikuti Perjalanan Kami</h3>
+
+      <p class="cq-section-desc">
+        Kenali lebih dekat aktivitas para santri, suasana menghafal
+        Al-Qur'an, dan berbagai ikhtiar MTQ Sabilurrohman dalam
+        menyiapkan generasi Qur'ani.
+      </p>
+
+      <div class="cq-social-grid">
+
+        <a href="https://www.instagram.com/mtqsabilurrohman/"
+          target="_blank" rel="noopener noreferrer"
+          class="cq-social-link">
+
+          <span class="cq-social-icon instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21"
+              height="21" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </span>
+
+          <span>
+            <strong>Instagram</strong>
+            <small>@mtqsabilurrohman</small>
+          </span>
+
+          <span class="cq-social-arrow">&#8599;</span>
+
+        </a>
+
+        <a href="https://www.facebook.com/mtqsabilurrohman"
+          target="_blank" rel="noopener noreferrer"
+          class="cq-social-link">
+
+          <span class="cq-social-icon facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21"
+              height="21" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.2h2.8V22h3.2z"/>
+            </svg>
+          </span>
+
+          <span>
+            <strong>Facebook</strong>
+            <small>MTQ Sabilurrohman</small>
+          </span>
+
+          <span class="cq-social-arrow">&#8599;</span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- FAQ -->
+    <div id="cq-faq-box" class="cq-panel">
+
+      <h3>Tanya Jawab Program Donasi</h3>
+
+      <p class="cq-section-desc">
+        Masih ada yang ingin ditanyakan tentang Donatur Jumat,
+        token listrik, atau donasi beras?
+      </p>
+
+      <div class="cq-faq-list">
+
+        <div class="cq-faq-item">
+          <button type="button" class="cq-faq-btn">
+            <span>Bagaimana cara membantu program token listrik?</span>
+            <span class="cq-plus">+</span>
+          </button>
+          <div class="cq-ans">
+            Donatur dapat memberikan uang untuk pembelian token listrik
+            oleh pengurus MTQ, atau membeli token listrik sendiri lalu
+            mengirimkan nomor token melalui WhatsApp admin. Pengurus akan
+            memasukkan token tersebut ke meteran listrik pondok.
+          </div>
+        </div>
+
+        <div class="cq-faq-item">
+          <button type="button" class="cq-faq-btn">
+            <span>Bagaimana cara menjadi Donatur Beras?</span>
+            <span class="cq-plus">+</span>
+          </button>
+          <div class="cq-ans">
+            Donatur dapat mengantarkan beras secara langsung ke pondok
+            atau memberikan uang kepada pengurus untuk dibelikan beras.
+            Silakan hubungi admin terlebih dahulu untuk koordinasi alamat,
+            waktu penerimaan, dan penyaluran.
+          </div>
+        </div>
+
+        <div class="cq-faq-item">
+          <button type="button" class="cq-faq-btn">
+            <span>Apakah bantuan token listrik dan beras harus dalam jumlah tertentu?</span>
+            <span class="cq-plus">+</span>
+          </button>
+          <div class="cq-ans">
+            Tidak ada nominal atau jumlah minimum yang ditetapkan pada
+            informasi ini. Donatur dapat menghubungi admin untuk
+            menyampaikan bentuk bantuan dan menyesuaikannya dengan
+            kemampuan masing-masing.
+          </div>
+        </div>
+
+        <div class="cq-faq-item">
+          <button type="button" class="cq-faq-btn">
+            <span>Apakah saya boleh mengikuti lebih dari satu program donasi?</span>
+            <span class="cq-plus">+</span>
+          </button>
+          <div class="cq-ans">
+            Tentu. Donatur dapat berpartisipasi dalam satu, dua, atau
+            ketiga program sesuai kemampuan dan keikhlasan. Setiap bentuk
+            dukungan membantu keberlangsungan pendidikan dan kebutuhan
+            para santri MTQ Sabilurrohman.
+          </div>
+        </div>
+
+        <div class="cq-faq-item">
+          <button type="button" class="cq-faq-btn">
+            <span>Apa itu Gerakan Donatur Jumat Rp5.000?</span>
+            <span class="cq-plus">+</span>
+          </button>
+          <div class="cq-ans">
+            Gerakan infak rutin setiap Jumat untuk mendukung kegiatan
+            pendidikan Al-Qur'an dan perjuangan para santri penghafal
+            Al-Qur'an di MTQ Sabilurrohman Kauman.
+          </div>
+        </div>
+
+        <div class="cq-faq-item">
+          <button type="button" class="cq-faq-btn">
+            <span>Mengapa harus ikut menjadi Donatur Jumat?</span>
+            <span class="cq-plus">+</span>
+          </button>
+          <div class="cq-ans">
+            Dengan berpartisipasi, kita ikut menguatkan ikhtiar pendidikan
+            Al-Qur'an dan menyiapkan generasi penghafal Al-Qur'an.
+            Setiap kontribusi, sekecil apa pun, berarti bagi perjuangan ini.
+          </div>
+        </div>
+
+        <div class="cq-faq-item">
+          <button type="button" class="cq-faq-btn">
+            <span>Apakah harus berdonasi Rp5.000 setiap Jumat?</span>
+            <span class="cq-plus">+</span>
+          </button>
+          <div class="cq-ans">
+            Rp5.000 adalah nominal ajakan partisipasi. Donatur dapat
+            berinfak sesuai kemampuan dan keikhlasan masing-masing.
+            Tidak perlu menunggu mampu memberi banyak untuk mulai berbagi.
+          </div>
+        </div>
+
+        <div class="cq-faq-item">
+          <button type="button" class="cq-faq-btn">
+            <span>Saya sudah memiliki kaleng infak MTQ Sabilurrohman. Apakah harus mendaftar lagi?</span>
+            <span class="cq-plus">+</span>
+          </button>
+          <div class="cq-ans">
+            Kaleng infak yang sudah dimiliki tetap bisa digunakan.
+            Pendaftaran Donatur Jumat ini membantu pendataan dan
+            mempererat silaturahmi. Jika ingin menerima informasi program
+            melalui komunitas donatur, silakan tetap mengisi formulir pendaftaran.
+          </div>
+        </div>
+
+        <div class="cq-faq-item">
+          <button type="button" class="cq-faq-btn">
+            <span>Apa perbedaan kaleng infak dan QRIS?</span>
+            <span class="cq-plus">+</span>
+          </button>
+          <div class="cq-ans">
+            Kaleng infak memudahkan jamaah yang terbiasa menyisihkan uang
+            secara langsung. QRIS memudahkan donatur berinfak secara
+            digital kapan pun dan di mana pun. Keduanya merupakan sarana
+            untuk mendukung gerakan infak MTQ Sabilurrohman.
+          </div>
+        </div>
+
+        <div class="cq-faq-item">
+          <button type="button" class="cq-faq-btn">
+            <span>Bagaimana cara menyalurkan infak?</span>
+            <span class="cq-plus">+</span>
+          </button>
+          <div class="cq-ans">
+            Donatur dapat memilih infak tunai melalui kaleng atau pengurus
+            MTQ, maupun melalui transfer/QRIS. Untuk informasi pembayaran
+            digital, silakan menghubungi admin melalui WhatsApp.
+          </div>
+        </div>
+
+        <div class="cq-faq-item">
+          <button type="button" class="cq-faq-btn">
+            <span>Apakah setelah mendaftar harus bergabung ke grup WhatsApp?</span>
+            <span class="cq-plus">+</span>
+          </button>
+          <div class="cq-ans">
+            Kami mengajak donatur bergabung ke grup WhatsApp sebagai
+            sarana silaturahmi, penyampaian informasi kegiatan, dan kabar
+            perkembangan program MTQ Sabilurrohman.
+          </div>
+        </div>
+
+        <div class="cq-faq-item">
+          <button type="button" class="cq-faq-btn">
+            <span>Untuk apa infak yang terkumpul digunakan?</span>
+            <span class="cq-plus">+</span>
+          </button>
+          <div class="cq-ans">
+            Infak diperuntukkan mendukung pendidikan dan pembinaan santri
+            penghafal Al-Qur'an serta kebutuhan operasional program MTQ
+            Sabilurrohman sesuai peruntukan dan pengelolaan yang dilakukan
+            pengurus.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STYLE -->
+  <style is:global>
+
+    /* BASE */
+
+    .cq-page,
+    .cq-page * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    .cq-page {
+      width: 100%;
+      max-width: 1120px;
+      margin: 2rem auto 3rem;
+      padding: 0 1rem;
+      color: #0f172a;
+    }
+
+    .cq-page img {
+      max-width: 100%;
+    }
+
+    .cq-page button,
+    .cq-page input {
+      font: inherit;
+    }
+
+    .cq-page button {
+      cursor: pointer;
+    }
+
+    .cq-back-wrap {
+      max-width: 1120px;
+      margin: 1.5rem auto 0;
+      padding: 0 1rem;
+    }
+
+    .cq-back-wrap a {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .86rem;
+      font-weight: 700;
+      color: #0b4a8b;
+      text-decoration: none;
+    }
+
+    .cq-back-wrap a:hover {
+      color: #ea6c1b;
+    }
+
+    /* HERO */
+
+    .cq-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b4a8b 0%, #1366b8 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 14px 30px -16px rgba(11,74,139,.45);
+    }
+
+    .cq-identity {
+      display: inline-flex;
+      align-items: center;
+      gap: .8rem;
+      background: #fff;
+      color: #0f172a;
+      padding: .7rem 1rem;
+      border-radius: 14px;
+      margin-bottom: 1.3rem;
+      max-width: 100%;
+    }
+
+    .cq-identity img {
+      display: block;
+      width: auto;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .cq-identity > div > div:first-child {
+      font-size: .85rem;
+      font-weight: 800;
+      color: #0f3b68;
+      line-height: 1.3;
+    }
+
+    .cq-identity > div > div:last-child {
+      margin-top: .2rem;
+      font-size: .7rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .cq-kicker {
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      margin-bottom: .4rem;
+    }
+
+    .cq-title {
+      margin: 0;
+      font-size: 2.2rem;
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -.035em;
+      color: #fff;
+    }
+
+    .cq-lead {
+      margin: .7rem 0 1.25rem;
+      max-width: 720px;
+      font-size: .96rem;
+      line-height: 1.7;
+      color: #e2e8f0;
+      font-style: italic;
+    }
+
+    .cq-pill {
+      display: inline-block;
+      background: #ea6c1b;
+      color: #fff;
+      font-weight: 700;
+      font-size: .84rem;
+      padding: .6rem 1.15rem;
+      border-radius: 999px;
+    }
+
+    /* GREEN MESSAGE */
+
+    .cq-message {
+      margin-top: 1.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: #165b45;
+      color: #fff;
+      border-radius: 20px;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .cq-message-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 13px;
+      background: rgba(255,255,255,.14);
+      color: #fde68a;
+      font-size: 1.25rem;
+    }
+
+    .cq-message-kicker {
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+    }
+
+    .cq-message h3 {
+      margin: .3rem 0 .4rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #fff;
+    }
+
+    .cq-message p {
+      margin: 0;
+      font-size: .9rem;
+      line-height: 1.65;
+      color: #ecfdf5;
+    }
+
+    /* PROGRAMS */
+
+    .cq-programs {
+      margin-top: 1.25rem;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 1.7rem;
+      box-shadow: 0 5px 20px rgba(15,23,42,.025);
+    }
+
+    .cq-section-label,
+    .cq-category {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      font-size: .7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      background: #eff6ff;
+      padding: .35rem .75rem;
+      border-radius: 999px;
+      line-height: 1.5;
+    }
+
+    .cq-programs > h3,
+    .cq-panel > h3 {
+      margin: .65rem 0 .3rem;
+      font-size: 1.4rem;
+      font-weight: 850;
+      line-height: 1.35;
+      color: #0f172a;
+    }
+
+    .cq-section-desc {
+      margin: 0 0 1.3rem;
+      font-size: .9rem;
+      line-height: 1.7;
+      color: #475569;
+    }
+
+    /* DONATION CARDS */
+
+    .cq-donation-card {
+      border: 1px solid #dbeafe;
+      border-radius: 18px;
+      padding: 1.3rem;
+      margin-top: 1rem;
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .cq-donation-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 8px 20px rgba(37,99,235,.06);
+    }
+
+    .cq-donation-card h4 {
+      margin: .65rem 0 .3rem;
+      font-size: 1.13rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #0f172a;
+    }
+
+    .cq-donation-card > p {
+      margin: 0 0 1rem;
+      font-size: .9rem;
+      line-height: 1.65;
+      color: #475569;
+    }
+
+    .cq-donation-card > small,
+    .cq-note {
+      display: block;
+      margin-top: .65rem;
+      font-size: .78rem;
+      line-height: 1.6;
+      color: #64748b;
+    }
+
+    /* BUTTONS */
+
+    .cq-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: .75rem 1rem;
+      border-radius: 12px;
+      font-size: .88rem;
+      font-weight: 750;
+      line-height: 1.4;
+      text-align: center;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform .2s, filter .2s, background .2s;
+    }
+
+    .cq-btn:hover {
+      filter: brightness(.96);
+      transform: translateY(-1px);
+    }
+
+    .cq-btn-green {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .cq-btn-orange {
+      background: #ea6c1b;
+      color: #fff;
+    }
+
+    .cq-btn-outline {
+      background: #fff;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+    }
+
+    /* OPTIONS */
+
+    .cq-option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: .7rem;
+      margin-bottom: 1rem;
+    }
+
+    .cq-token-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .25rem;
+      width: 100%;
+      min-height: 70px;
+      padding: .8rem .9rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: #fff;
+      text-align: left;
+      transition: .2s;
+    }
+
+    .cq-token-btn strong {
+      font-size: .95rem;
+      color: #0f172a;
+    }
+
+    .cq-token-btn span {
+      font-size: .77rem;
+      color: #475569;
+    }
+
+    .cq-token-btn.selected {
+      border: 1.5px solid #16a34a;
+      background: #f0fdf4;
+    }
+
+    .cq-meter {
+      display: flex;
+      flex-direction: column;
+      gap: .25rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: .85rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .cq-meter span {
+      font-size: .76rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .cq-meter strong {
+      font-size: 1.15rem;
+      color: #0f172a;
+      letter-spacing: .025em;
+    }
+
+    .cq-meter small {
+      font-size: .76rem;
+      color: #78350f;
+    }
+
+    .cq-button-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: .7rem;
+    }
+
+    .cq-button-grid .cq-btn {
+      width: 100%;
+    }
+
+    .cq-rice-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-bottom: 1rem;
+    }
+
+    .cq-beras-btn {
+      min-width: 65px;
+      min-height: 40px;
+      padding: .5rem .9rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      color: #334155;
+      font-size: .82rem;
+      font-weight: 750;
+      transition: .2s;
+    }
+
+    .cq-beras-btn.selected {
+      border: 1.5px solid #65a30d;
+      background: #f7fee7;
+      color: #365314;
+    }
+
+    /* GENERAL PANEL */
+
+    .cq-panel {
+      margin-top: 1.25rem;
+      padding: 1.7rem;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      box-shadow: 0 5px 20px rgba(15,23,42,.025);
+    }
+
+    .cq-panel-heading {
+      margin-bottom: 1.2rem;
+    }
+
+    .cq-panel-heading h3 {
+      margin: .6rem 0 .3rem;
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #0f172a;
+    }
+
+    .cq-panel-heading p {
+      margin: 0;
+      font-size: .88rem;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    /* FORM */
+
+    #cq-donatur-form {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .cq-form-group > label {
+      display: block;
+      margin-bottom: .45rem;
+      font-size: .86rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .cq-form-group input[type="text"] {
+      display: block;
+      width: 100%;
+      min-height: 46px;
+      padding: .75rem .9rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: #fff;
+      color: #0f172a;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .cq-form-group input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+    }
+
+    .cq-radio-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: .7rem;
+    }
+
+    .cq-radio-card {
+      display: flex !important;
+      align-items: flex-start;
+      gap: .6rem;
+      padding: .8rem .9rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .cq-radio-card.selected {
+      border: 1.5px solid #2563eb;
+      background: #eff6ff;
+    }
+
+    .cq-radio-card input {
+      margin-top: .2rem;
+      accent-color: #2563eb;
+      flex-shrink: 0;
+    }
+
+    .cq-radio-card span {
+      display: flex;
+      flex-direction: column;
+      gap: .2rem;
+    }
+
+    .cq-radio-card strong {
+      font-size: .88rem;
+      color: #0f172a;
+    }
+
+    .cq-radio-card small {
+      font-size: .76rem;
+      line-height: 1.5;
+      color: #475569;
+    }
+
+    .cq-submit {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      font-size: .94rem;
+    }
+
+    .cq-form-note {
+      margin: -.55rem 0 0;
+      font-size: .78rem;
+      line-height: 1.6;
+      color: #64748b;
+    }
+
+    /* BENEFITS */
+
+    .cq-benefits {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.1rem;
+    }
+
+    .cq-benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: .8rem;
+    }
+
+    .cq-benefit > span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      border-radius: 50%;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 800;
+    }
+
+    .cq-benefit strong {
+      font-size: .92rem;
+      color: #0f172a;
+    }
+
+    .cq-benefit p {
+      margin: .2rem 0 0;
+      font-size: .84rem;
+      line-height: 1.6;
+      color: #475569;
+    }
+
+    .cq-quote {
+      margin: 1.4rem 0 0;
+      text-align: center;
+      font-style: italic;
+      font-weight: 700;
+      font-size: .9rem;
+      line-height: 1.6;
+      color: #1e3a8a;
+    }
+
+    /* SOCIAL */
+
+    .cq-social-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: .85rem;
+      margin-top: 1rem;
+    }
+
+    .cq-social-link {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .9rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      color: #0f172a;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .cq-social-link:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .cq-social-link > span:nth-child(2) {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: .15rem;
+    }
+
+    .cq-social-link strong {
+      font-size: .9rem;
+    }
+
+    .cq-social-link small {
+      font-size: .76rem;
+      color: #64748b;
+    }
+
+    .cq-social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 12px;
+      color: #fff;
+    }
+
+    .cq-social-icon.instagram {
+      background: linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);
+    }
+
+    .cq-social-icon.facebook {
+      background: #1877f2;
+    }
+
+    .cq-social-arrow {
+      color: #ea6c1b;
+      font-weight: 800;
+    }
+
+    /* FAQ */
+
+    .cq-faq-list {
+      display: grid;
+      gap: .65rem;
+      margin-top: 1rem;
+    }
+
+    .cq-faq-item {
+      overflow: hidden;
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .cq-faq-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .8rem;
+      width: 100%;
+      min-height: 50px;
+      padding: .9rem 1rem;
+      background: #fff;
+      border: none;
+      color: #0f3b68;
+      font-size: .9rem;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .cq-faq-btn:hover {
+      background: #f8fafc;
+    }
+
+    .cq-faq-btn > span:first-child {
+      flex: 1;
+    }
+
+    .cq-plus {
+      flex: 0 0 20px;
+      color: #ea6c1b;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .cq-ans {
+      display: none;
+      padding: 0 1rem 1rem;
+      font-size: .86rem;
+      line-height: 1.7;
+      color: #475569;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+
+      .cq-back-wrap {
+        margin: .85rem auto 0;
+        padding: 0 .9rem;
+      }
+
+      .cq-back-wrap a {
+        font-size: .82rem;
+        line-height: 1.5;
+      }
+
+      .cq-page {
+        width: calc(100% - 1.5rem);
+        margin: 1.25rem auto 2rem;
+        padding: 0;
+      }
+
+      .cq-hero {
+        padding: 1.2rem 1rem;
+        border-radius: 20px;
+      }
+
+      .cq-identity {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: flex-start;
+        gap: .7rem;
+        padding: .75rem;
+        margin-bottom: 1rem;
+        border-radius: 13px;
+      }
+
+      .cq-identity img {
+        width: 53px;
+        height: 53px;
+        flex: 0 0 53px;
+      }
+
+      .cq-identity > div {
+        flex: 1;
+      }
+
+      .cq-identity > div > div:first-child {
+        font-size: .7rem;
+        line-height: 1.4;
+      }
+
+      .cq-identity > div > div:last-child {
+        font-size: .61rem;
+        line-height: 1.4;
+      }
+
+      .cq-kicker {
+        font-size: .63rem;
+        line-height: 1.5;
+        letter-spacing: .045em;
+      }
+
+      .cq-title {
+        font-size: clamp(1.65rem,7.5vw,2rem);
+        line-height: 1.15;
+      }
+
+      .cq-lead {
+        margin: .65rem 0 1rem;
+        font-size: .86rem;
+        line-height: 1.65;
+      }
+
+      .cq-pill {
+        display: block;
+        width: 100%;
+        padding: .65rem .75rem;
+        border-radius: 12px;
+        font-size: .74rem;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .cq-message {
+        margin-top: .95rem;
+        padding: 1rem;
+        gap: .7rem;
+        border-radius: 18px;
+      }
+
+      .cq-message-icon {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        font-size: 1rem;
+        border-radius: 10px;
+      }
+
+      .cq-message-kicker {
+        font-size: .62rem;
+        line-height: 1.5;
+      }
+
+      .cq-message h3 {
+        font-size: 1rem;
+        line-height: 1.4;
+      }
+
+      .cq-message p {
+        font-size: .82rem;
+        line-height: 1.6;
+      }
+
+      .cq-programs,
+      .cq-panel {
+        margin-top: 1rem;
+        padding: 1.1rem;
+        border-radius: 19px;
+      }
+
+      .cq-section-label,
+      .cq-category {
+        font-size: .65rem;
+        padding: .32rem .65rem;
+      }
+
+      .cq-programs > h3,
+      .cq-panel > h3 {
+        font-size: 1.17rem;
+        line-height: 1.4;
+      }
+
+      .cq-section-desc {
+        font-size: .84rem;
+        line-height: 1.65;
+        margin-bottom: 1rem;
+      }
+
+      .cq-donation-card {
+        padding: 1rem;
+        border-radius: 16px;
+        margin-top: .85rem;
+      }
+
+      .cq-donation-card h4 {
+        font-size: 1rem;
+      }
+
+      .cq-donation-card > p {
+        font-size: .84rem;
+        line-height: 1.65;
+      }
+
+      .cq-donation-card > small,
+      .cq-note {
+        font-size: .76rem;
+        line-height: 1.6;
+      }
+
+      .cq-option-grid {
+        gap: .55rem;
+      }
+
+      .cq-token-btn {
+        min-height: 66px;
+        padding: .7rem;
+      }
+
+      .cq-token-btn strong {
+        font-size: .87rem;
+      }
+
+      .cq-token-btn span {
+        font-size: .72rem;
+      }
+
+      .cq-meter {
+        padding: .8rem;
+      }
+
+      .cq-button-grid {
+        grid-template-columns: 1fr;
+        gap: .6rem;
+      }
+
+      .cq-btn {
+        width: 100%;
+        min-height: 46px;
+        font-size: .85rem;
+      }
+
+      .cq-radio-grid {
+        grid-template-columns: 1fr;
+        gap: .6rem;
+      }
+
+      .cq-radio-card {
+        padding: .8rem;
+      }
+
+      .cq-social-grid {
+        grid-template-columns: 1fr;
+        gap: .65rem;
+      }
+
+      .cq-benefit strong {
+        font-size: .87rem;
+      }
+
+      .cq-benefit p {
+        font-size: .81rem;
+      }
+
+      .cq-faq-btn {
+        padding: .8rem;
+        font-size: .84rem;
+      }
+
+      .cq-ans {
+        padding: 0 .8rem .85rem;
+        font-size: .82rem;
+      }
+
+    }
+
+    /* SMALL MOBILE */
+
+    @media (max-width: 380px) {
+
+      .cq-page {
+        width: calc(100% - 1rem);
+      }
+
+      .cq-hero {
+        padding: 1rem .85rem;
+      }
+
+      .cq-identity {
+        gap: .55rem;
+        padding: .65rem;
+      }
+
+      .cq-identity img {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+      }
+
+      .cq-identity > div > div:first-child {
+        font-size: .65rem;
+      }
+
+      .cq-title {
+        font-size: 1.6rem;
+      }
+
+      .cq-programs,
+      .cq-panel {
+        padding: .9rem;
+      }
+
+      .cq-donation-card {
+        padding: .85rem;
+      }
+
+      .cq-message {
+        gap: .55rem;
+        padding: .9rem;
+      }
+
+    }
+
+  </style>
+
+  <!-- SCRIPT -->
+  <script is:inline>
+    (function () {
+
+      const wa = "628567236678";
+
+      let tok = "Rp20.000 (1 Hari Cahaya)";
+      let ber = "3 KG";
+
+      const go = (message) => {
+        window.open(
+          "https://wa.me/" + wa + "?text=" + encodeURIComponent(message),
+          "_blank",
+          "noopener,noreferrer"
+        );
+      };
+
+      // TOKEN LISTRIK
+      document.querySelectorAll(".cq-token-btn").forEach((button) => {
+
+        button.addEventListener("click", () => {
+
+          tok = button.dataset.tokenVal || tok;
+
+          document.querySelectorAll(".cq-token-btn").forEach((item) => {
+            item.classList.remove("selected");
+          });
+
+          button.classList.add("selected");
+
+        });
+
+      });
+
+      // DONASI BERAS
+      document.querySelectorAll(".cq-beras-btn").forEach((button) => {
+
+        button.addEventListener("click", () => {
+
+          ber = button.dataset.berasVal || ber;
+
+          document.querySelectorAll(".cq-beras-btn").forEach((item) => {
+            item.classList.remove("selected");
+          });
+
+          button.classList.add("selected");
+
+        });
+
+      });
+
+      // BANTU TOKEN DENGAN UANG
+      document.getElementById("btn-bantu-token")
+        ?.addEventListener("click", () => {
+
+          go(
+            "Assalamu'alaikum Admin MTQ Sabilurrohman, " +
+            "saya ingin berdonasi uang untuk Token Listrik Santri: " + tok
+          );
+
+        });
+
+      // SUDAH MEMBELI TOKEN
+      document.getElementById("btn-sudah-token")
+        ?.addEventListener("click", () => {
+
+          go(
+            "Assalamu'alaikum Admin MTQ Sabilurrohman, " +
+            "saya sudah membeli Token Listrik meter 524541666718 (" +
+            tok + "). Kode token 20 digit: "
+          );
+
+        });
+
+      // BANTU BERAS DENGAN UANG
+      document.getElementById("btn-bantu-beras")
+        ?.addEventListener("click", () => {
+
+          go(
+            "Assalamu'alaikum Admin MTQ Sabilurrohman, " +
+            "saya ingin berdonasi uang untuk Beras Santri (" + ber + ")"
+          );
+
+        });
+
+      // ANTAR BERAS
+      document.getElementById("btn-antar-beras")
+        ?.addEventListener("click", () => {
+
+          go(
+            "Assalamu'alaikum Admin MTQ Sabilurrohman, " +
+            "saya ingin menyalurkan Donatur Beras " + ber +
+            ". Mohon jadwal pengantaran/penjemputan."
+          );
+
+        });
+
+      // FORM DONATUR JUMAT
+      document.getElementById("cq-donatur-form")
+        ?.addEventListener("submit", (event) => {
+
+          event.preventDefault();
+
+          const nama = (
+            document.getElementById("cq-nama")?.value || ""
+          ).trim();
+
+          const alamat = (
+            document.getElementById("cq-alamat")?.value || ""
+          ).trim();
+
+          const komitmen =
+            document.querySelector(
+              'input[name="cq_komitmen"]:checked'
+            )?.value || "Rp5.000 Setiap Jumat";
+
+          const metode =
+            document.querySelector(
+              'input[name="cq_metode"]:checked'
+            )?.value || "Tunai";
+
+          const message = [
+            "Assalamu'alaikum Admin MTQ Sabilurrohman Kauman,",
+            "Saya ingin mendaftar *Donatur Jumat (Cahaya Qur'ani)*:",
+            "- Nama: " + nama,
+            "- Alamat/Desa: " + alamat,
+            "- Komitmen: " + komitmen,
+            "- Metode: " + metode
+          ].join("\n");
+
+          go(message);
+
+        });
+
+      // RADIO CARD VISUAL STATE
+      document.querySelectorAll(
+        '.cq-radio-card input[type="radio"]'
+      ).forEach((input) => {
+
+        input.addEventListener("change", () => {
+
+          const groupName = input.name;
+
+          document.querySelectorAll(
+            '.cq-radio-card input[name="' + groupName + '"]'
+          ).forEach((item) => {
+
+            item.closest(".cq-radio-card")
+              ?.classList.toggle("selected", item.checked);
+
+          });
+
+        });
+
+      });
+
+      // FAQ ACCORDION
+      document.querySelectorAll(".cq-faq-btn")
+        .forEach((button) => {
+
+          button.addEventListener("click", () => {
+
+            const answer = button.nextElementSibling;
+            const plus = button.querySelector(".cq-plus");
+
+            if (!answer) return;
+
+            const isOpen = answer.style.display === "block";
+
+            answer.style.display = isOpen ? "none" : "block";
+
+            if (plus) {
+              plus.textContent = isOpen ? "+" : "−";
+            }
+
+            button.setAttribute(
+              "aria-expanded",
+              String(!isOpen)
+            );
+
+          });
+
+        });
+
+    })();
+  </script>
+
 </BaseLayout>
