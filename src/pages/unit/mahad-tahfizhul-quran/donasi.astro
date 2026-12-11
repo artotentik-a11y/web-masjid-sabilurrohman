@@ -1319,25 +1319,32 @@ const pageTitle = "Donasi Cahaya Qur'ani - Ma'had Tahfizhul Qur'an Sabilurrohman
       }
 
       .cq-identity {
-        display: flex;
-        width: 100%;
-        align-items: center;
-        justify-content: flex-start;
-        gap: .7rem;
-        padding: .75rem;
-        margin-bottom: 1rem;
-        border-radius: 13px;
-      }
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100%;
+  gap: .75rem !important;
+  padding: 1rem .8rem !important;
+  margin-bottom: 1.2rem;
+  border-radius: 14px;
+  text-align: center !important;
+}
 
-      .cq-identity img {
-        width: 53px;
-        height: 53px;
-        flex: 0 0 53px;
-      }
+.cq-identity img {
+  display: block !important;
+  width: min(100%, 280px) !important;
+  height: auto !important;
+  max-height: 120px !important;
+  flex: 0 0 auto !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+}
 
-      .cq-identity > div {
-        flex: 1;
-      }
+.cq-identity > div {
+  width: 100% !important;
+  text-align: center !important;
+}
 
       .cq-identity > div > div:first-child {
         font-size: .7rem;
@@ -1529,30 +1536,14 @@ const pageTitle = "Donasi Cahaya Qur'ani - Ma'had Tahfizhul Qur'an Sabilurrohman
     padding: 1rem .85rem;
   }
 
-  /* Logo di atas, identitas di bawah */
   .cq-identity {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
     gap: .65rem !important;
     padding: .85rem .65rem !important;
-    text-align: center !important;
   }
 
   .cq-identity img {
-    display: block !important;
-    width: min(100%, 280px) !important;
-    height: auto !important;
-    max-height: 100px !important;
-    flex-basis: auto !important;
-    object-fit: contain !important;
-    margin: 0 auto !important;
-  }
-
-  .cq-identity > div {
-    width: 100% !important;
-    text-align: center !important;
+    width: min(100%, 240px) !important;
+    max-height: 110px !important;
   }
 
   .cq-identity > div > div:first-child {
@@ -1563,6 +1554,7 @@ const pageTitle = "Donasi Cahaya Qur'ani - Ma'had Tahfizhul Qur'an Sabilurrohman
   .cq-identity > div > div:last-child {
     font-size: .65rem !important;
   }
+}
 
   .cq-title {
     font-size: 1.6rem;
