@@ -1,0 +1,403 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Sabilurrohman Peduli"
+  description="Profil kegiatan sosial dan kemanusiaan Masjid Sabilurrohman Kauman Wiradesa."
+>
+  <main class="unit-page">
+
+    <section class="unit-hero">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="/">Beranda</a>
+          <span>/</span>
+          <a href="/unit">Unit & Lembaga</a>
+          <span>/</span>
+          <span>Sabilurrohman Peduli</span>
+        </nav>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">SOSIAL DAN KEMANUSIAAN</span>
+            <h1>Sabilurrohman<br /><em>Peduli Sesama</em></h1>
+            <p>
+              Menghadirkan kepedulian, menguatkan solidaritas,
+              dan menebarkan manfaat bagi masyarakat yang membutuhkan.
+            </p>
+            <a href="#profil" class="primary-button">
+              Mengenal Sabilurrohman Peduli ↓
+            </a>
+          </div>
+
+          <div class="hero-image">
+            <img
+              src="/images/community-service.webp"
+              alt="Kegiatan sosial dan kemanusiaan Sabilurrohman Peduli"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="unit-section" id="profil">
+      <div class="container">
+        <div class="section-heading">
+          <span>PROFIL UNIT</span>
+          <h2>Kepedulian sebagai bagian dari pengabdian</h2>
+          <p>
+            Sabilurrohman Peduli merupakan unsur pembantu takmir
+            Masjid Sabilurrohman yang berfokus pada misi sosial
+            dan kemanusiaan. Kehadirannya menjadi bagian dari
+            ikhtiar masjid untuk memberikan manfaat kepada
+            masyarakat dan membantu mereka yang membutuhkan.
+          </p>
+        </div>
+
+        <div class="profile-grid">
+          <article class="profile-card">
+            <span class="number">01</span>
+            <h3>Kepedulian Sosial</h3>
+            <p>
+              Menumbuhkan semangat berbagi dan kepedulian
+              terhadap kondisi sosial masyarakat.
+            </p>
+          </article>
+
+          <article class="profile-card">
+            <span class="number">02</span>
+            <h3>Kemanusiaan</h3>
+            <p>
+              Menghadirkan bantuan bagi masyarakat yang
+              sedang menghadapi kesulitan.
+            </p>
+          </article>
+
+          <article class="profile-card">
+            <span class="number">03</span>
+            <h3>Pengabdian Masyarakat</h3>
+            <p>
+              Mendorong peran masjid sebagai pusat ibadah,
+              pelayanan, dan kepedulian terhadap sesama.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="unit-section soft-bg">
+      <div class="container">
+        <div class="section-heading">
+          <span>BENTUK KEGIATAN</span>
+          <h2>Berbagi manfaat, menguatkan solidaritas</h2>
+          <p>
+            Kegiatan Sabilurrohman Peduli mencakup berbagai
+            bentuk bantuan sosial dan respons kemanusiaan.
+          </p>
+        </div>
+
+        <div class="activity-list">
+          <article class="activity-item">
+            <div class="activity-icon">01</div>
+            <div>
+              <h3>Penyaluran Bantuan</h3>
+              <p>
+                Menyalurkan bantuan kepada masyarakat
+                yang membutuhkan.
+              </p>
+            </div>
+          </article>
+
+          <article class="activity-item">
+            <div class="activity-icon">02</div>
+            <div>
+              <h3>Pembagian Sembako</h3>
+              <p>
+                Kegiatan berbagi kebutuhan pokok sebagai
+                bentuk kepedulian terhadap masyarakat.
+              </p>
+            </div>
+          </article>
+
+          <article class="activity-item">
+            <div class="activity-icon">03</div>
+            <div>
+              <h3>Santunan</h3>
+              <p>
+                Memberikan santunan sebagai wujud perhatian
+                dan kepedulian sosial.
+              </p>
+            </div>
+          </article>
+
+          <article class="activity-item">
+            <div class="activity-icon">04</div>
+            <div>
+              <h3>Respons Kebencanaan</h3>
+              <p>
+                Turut merespons kebutuhan masyarakat
+                ketika terjadi bencana.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="unit-cta">
+      <div class="container cta-inner">
+        <div>
+          <span>MASJID SABILURROHMAN KAUMAN</span>
+          <h2>Menguatkan kepedulian, menebarkan kemanfaatan.</h2>
+          <p>
+            Masjid hadir bukan hanya sebagai tempat ibadah,
+            tetapi juga sebagai ruang untuk melayani dan
+            membantu sesama.
+          </p>
+        </div>
+
+        <a href="/unit" class="secondary-button">
+          ← Kembali ke Unit
+        </a>
+      </div>
+    </section>
+
+  </main>
+</BaseLayout>
+
+<style>
+  .unit-page { color: #17233b; }
+
+  .container {
+    width: min(1180px, calc(100% - 48px));
+    margin: auto;
+  }
+
+  .unit-hero {
+    background: #fff8ed;
+    padding: 1.5rem 0 4rem;
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    align-items: center;
+    margin-bottom: 3rem;
+    color: #64748b;
+    font-size: .82rem;
+  }
+
+  .breadcrumb a {
+    color: #1354a5;
+    text-decoration: none;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .eyebrow,
+  .section-heading > span {
+    color: #e87532;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+  }
+
+  .hero-copy h1 {
+    margin: 1rem 0;
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    line-height: 1.12;
+    letter-spacing: -.04em;
+  }
+
+  .hero-copy h1 em {
+    color: #1753ae;
+    font-style: normal;
+  }
+
+  .hero-copy > p {
+    max-width: 570px;
+    color: #64748b;
+    font-size: 1.08rem;
+    line-height: 1.8;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 16px 35px rgba(20,40,70,.13);
+  }
+
+  .primary-button,
+  .secondary-button {
+    display: inline-block;
+    padding: .85rem 1.2rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: .88rem;
+  }
+
+  .primary-button {
+    color: white;
+    background: #1354ae;
+  }
+
+  .unit-section { padding: 5rem 0; }
+  .soft-bg { background: #f5f8fc; }
+
+  .section-heading {
+    max-width: 760px;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-heading h2 {
+    margin: .7rem 0;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    line-height: 1.3;
+  }
+
+  .section-heading p {
+    color: #64748b;
+    font-size: .98rem;
+    line-height: 1.8;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 1.2rem;
+  }
+
+  .profile-card {
+    padding: 1.6rem;
+    background: white;
+    border: 1px solid #e5eaf1;
+    border-radius: 17px;
+  }
+
+  .number {
+    color: #e87532;
+    font-size: .8rem;
+    font-weight: 900;
+  }
+
+  .profile-card h3 {
+    margin: .9rem 0 .6rem;
+    font-size: 1.12rem;
+  }
+
+  .profile-card p,
+  .activity-item p {
+    color: #64748b;
+    font-size: .9rem;
+    line-height: 1.75;
+  }
+
+  .activity-list {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 1rem;
+  }
+
+  .activity-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1.3rem;
+    background: white;
+    border: 1px solid #e5eaf1;
+    border-radius: 15px;
+  }
+
+  .activity-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #e8f0ff;
+    color: #1354ae;
+    font-weight: 900;
+  }
+
+  .activity-item h3 {
+    margin: .2rem 0 .4rem;
+    font-size: 1rem;
+  }
+
+  .unit-cta {
+    padding: 3rem 0;
+    color: white;
+    background: linear-gradient(120deg,#0b3d91,#1354bd);
+  }
+
+  .cta-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .cta-inner span {
+    color: #fed7aa;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+  }
+
+  .cta-inner h2 {
+    margin: .5rem 0;
+    font-size: 1.6rem;
+  }
+
+  .cta-inner p {
+    color: #dbeafe;
+    line-height: 1.7;
+  }
+
+  .secondary-button {
+    flex-shrink: 0;
+    color: #10438e;
+    background: white;
+  }
+
+  @media(max-width:760px) {
+    .container { width: calc(100% - 32px); }
+    .unit-hero { padding-bottom: 2.5rem; }
+    .breadcrumb { margin-bottom: 2rem; }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .hero-copy h1 { font-size: 2.25rem; }
+    .hero-copy > p { font-size: .94rem; }
+    .hero-image img { height: 250px; }
+    .unit-section { padding: 3rem 0; }
+
+    .profile-grid,
+    .activity-list {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .cta-inner h2 { font-size: 1.35rem; }
+  }
+</style>
