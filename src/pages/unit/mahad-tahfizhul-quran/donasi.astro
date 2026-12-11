@@ -1519,51 +1519,70 @@ const pageTitle = "Donasi Cahaya Qur'ani - Ma'had Tahfizhul Qur'an Sabilurrohman
     }
 
     /* SMALL MOBILE */
+@media (max-width: 380px) {
 
-    @media (max-width: 380px) {
+  .cq-page {
+    width: calc(100% - 1rem);
+  }
 
-      .cq-page {
-        width: calc(100% - 1rem);
-      }
+  .cq-hero {
+    padding: 1rem .85rem;
+  }
 
-      .cq-hero {
-        padding: 1rem .85rem;
-      }
+  /* Logo di atas, identitas di bawah */
+  .cq-identity {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: .65rem !important;
+    padding: .85rem .65rem !important;
+    text-align: center !important;
+  }
 
-      .cq-identity {
-        gap: .55rem;
-        padding: .65rem;
-      }
+  .cq-identity img {
+    display: block !important;
+    width: min(100%, 280px) !important;
+    height: auto !important;
+    max-height: 100px !important;
+    flex-basis: auto !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+  }
 
-      .cq-identity img {
-        width: 46px;
-        height: 46px;
-        flex-basis: 46px;
-      }
+  .cq-identity > div {
+    width: 100% !important;
+    text-align: center !important;
+  }
 
-      .cq-identity > div > div:first-child {
-        font-size: .65rem;
-      }
+  .cq-identity > div > div:first-child {
+    font-size: .72rem !important;
+    line-height: 1.4 !important;
+  }
 
-      .cq-title {
-        font-size: 1.6rem;
-      }
+  .cq-identity > div > div:last-child {
+    font-size: .65rem !important;
+  }
 
-      .cq-programs,
-      .cq-panel {
-        padding: .9rem;
-      }
+  .cq-title {
+    font-size: 1.6rem;
+  }
 
-      .cq-donation-card {
-        padding: .85rem;
-      }
+  .cq-programs,
+  .cq-panel {
+    padding: .9rem;
+  }
 
-      .cq-message {
-        gap: .55rem;
-        padding: .9rem;
-      }
+  .cq-donation-card {
+    padding: .85rem;
+  }
 
-    }
+  .cq-message {
+    gap: .55rem;
+    padding: .9rem;
+  }
+
+}
 
   </style>
 
