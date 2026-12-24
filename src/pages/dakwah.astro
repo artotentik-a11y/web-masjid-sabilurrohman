@@ -49,146 +49,405 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
 <BaseLayout title={metaTitle} description={metaDescription} image={metaImage}>
 
 <style>
-/* =========================================
-   BRAND COLOUR
-   ========================================= */
+/* =====================================================
+   DAKWAH & ARTIKEL — MASJID SABILURROHMAN
+   Clean responsive design
+   ===================================================== */
 
 :root {
   --dakwah-blue: #1d4ed8;
-  --dakwah-dark: #0d3b6e;
+  --dakwah-dark: #0f2f55;
   --dakwah-orange: #ea580c;
   --dakwah-light: #eff6ff;
   --dakwah-border: #e2e8f0;
   --dakwah-muted: #64748b;
+  --dakwah-bg: #f8fafc;
 }
 
-/* =========================================
-   ARTIKEL DAN MATERI DAKWAH
-   ========================================= */
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(4rem, 8vw, 7rem) 0 !important;
+  color: #fff !important;
+  background:
+    linear-gradient(105deg, rgba(8,35,68,.96), rgba(16,57,101,.83)),
+    url("/images/prayer-hall.webp") center 45% / cover no-repeat !important;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 420px;
+  height: 420px;
+  right: -120px;
+  top: -190px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 45px rgba(255,255,255,.025),
+    0 0 0 90px rgba(255,255,255,.02);
+  pointer-events: none;
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 90px;
+  height: 5px;
+  background: var(--dakwah-orange);
+}
+
+.page-hero .container {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+}
+
+.page-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: 1.1rem;
+  color: #fed7aa;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.page-hero h1 {
+  max-width: 850px;
+  margin: 0 0 1.2rem;
+  color: #fff !important;
+  font-family: "El Messiri", serif;
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem) !important;
+  font-weight: 700;
+  line-height: 1.13 !important;
+  letter-spacing: -.035em;
+}
+
+.page-hero h1 em {
+  color: #fb923c !important;
+  font-style: normal;
+}
+
+.page-hero p {
+  max-width: 620px;
+  color: #dbeafe !important;
+  font-size: clamp(.95rem, 1.4vw, 1.1rem);
+  line-height: 1.85;
+}
+
+/* =====================================================
+   CONTENT
+   ===================================================== */
+
+.content-section {
+  padding-top: 1rem;
+  padding-bottom: 4rem;
+  background: var(--dakwah-bg);
+}
+
+.content-section > .container {
+  max-width: 1180px;
+}
 
 .portal-articles-section {
-  margin-top: 3rem;
-  margin-bottom: 3rem;
+  margin-top: 3.5rem;
+  margin-bottom: 3.5rem;
 }
 
 .portal-section-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
-  padding-bottom: .85rem;
+  gap: .8rem;
+  padding-bottom: 1rem;
   margin-bottom: 1.5rem;
-  border-bottom: 2px solid #dbeafe;
+  border-bottom: 1px solid #dbe3ed;
+}
+
+.portal-section-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 85px;
+  height: 3px;
+  background: var(--dakwah-orange);
 }
 
 .portal-section-title {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -.035em;
-  color: var(--dakwah-dark);
-  border-left: 5px solid var(--dakwah-orange);
-  padding-left: 14px;
   margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--dakwah-dark);
+  font-family: "El Messiri", serif;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.025em;
 }
 
 .portal-section-sub {
-  font-size: .82rem;
   color: var(--dakwah-muted);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   EDITORIAL INTRO
+   ===================================================== */
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, .8fr);
+  gap: 1.4rem;
+  align-items: stretch;
+  margin-top: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.editorial-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--dakwah-border);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15,23,42,.05);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.editorial-feature:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 35px rgba(15,23,42,.09);
+}
+
+.editorial-feature > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+}
+
+.editorial-feature > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.editorial-feature h2 {
+  margin: .8rem 0 .7rem;
+  color: var(--dakwah-dark);
+  font-family: "El Messiri", serif;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  line-height: 1.3;
+}
+
+.editorial-feature p {
+  color: var(--dakwah-muted);
+  font-size: .88rem;
+  line-height: 1.8;
+}
+
+.editorial-aside {
+  position: relative;
+  overflow: hidden;
+  padding: 1.8rem;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(145deg, #123b69, #0b2545);
+  box-shadow: 0 12px 30px rgba(15,47,85,.13);
+}
+
+.editorial-aside::after {
+  content: "";
+  position: absolute;
+  right: -75px;
+  bottom: -95px;
+  width: 200px;
+  height: 200px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 25px rgba(255,255,255,.025);
+  pointer-events: none;
+}
+
+.editorial-aside .eyebrow {
+  color: #fdba74;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.editorial-aside h2 {
+  margin: .7rem 0;
+  color: #fff;
+  font-family: "El Messiri", serif;
+  font-size: 1.75rem;
+  line-height: 1.3;
+}
+
+.editorial-aside p {
+  color: #dbeafe !important;
+  font-size: .88rem;
+  line-height: 1.8;
+}
+
+.editorial-aside > div {
+  position: relative;
+  z-index: 1;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem !important;
+  margin-top: 1rem;
+}
+
+.editorial-aside .text-link {
+  display: block;
+  padding: .7rem .75rem;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 8px;
+  color: #fff !important;
+  font-size: .77rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+
+.editorial-aside .text-link:hover {
+  background: rgba(255,255,255,.13);
+}
+
+/* =====================================================
+   ARTICLE GRID — DESKTOP 3 KOLOM
+   ===================================================== */
+
+#articlesContainer,
+#externalNewsContainer,
+#khutbahContainer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  width: 100%;
+  align-items: stretch;
 }
 
 .portal-grid-2col {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.35rem;
   align-items: stretch;
 }
 
 .portal-news-card {
-  display: grid;
-  grid-template-columns: 145px minmax(0, 1fr);
-  gap: 1rem;
-  align-items: stretch;
-  padding: 1rem;
-  border: 1px solid var(--dakwah-border);
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 3px 12px rgba(15,23,42,.035);
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  padding: 11px;
+  overflow: hidden;
+  border: 1px solid #e5eaf2;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(15,23,42,.045);
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    border-color .2s ease;
   box-sizing: border-box;
 }
 
 .portal-news-card:hover {
   transform: translateY(-3px);
-  border-color: #93c5fd;
-  box-shadow: 0 12px 28px rgba(29,78,216,.10);
+  border-color: #bfdbfe;
+  box-shadow: 0 10px 24px rgba(29,78,216,.09);
 }
 
 .portal-news-card.active {
-  background: #eff6ff;
   border-color: var(--dakwah-blue);
-  box-shadow: 0 0 0 2px rgba(29,78,216,.10);
+  background: #f5f9ff;
+  box-shadow: 0 0 0 2px rgba(29,78,216,.1);
 }
 
+/* Semua foto memiliki ukuran konsisten */
+
 .portal-thumb-box {
-  width: 100%;
-  height: 145px;
-  min-height: 145px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #f1f5f9;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #eef2f7;
 }
 
 .portal-thumb-box img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  object-position: center;
   transition: transform .35s ease;
 }
 
 .portal-news-card:hover .portal-thumb-box img {
-  transform: scale(1.05);
+  transform: scale(1.035);
 }
 
 .portal-thumb-fallback {
-  font-size: .72rem;
+  padding: .7rem;
+  color: var(--dakwah-muted);
+  font-size: .75rem;
   font-weight: 700;
-  color: #64748b;
+  line-height: 1.5;
   text-align: center;
-  padding: .5rem;
-  line-height: 1.4;
 }
+
+/* Isi kartu */
 
 .portal-news-body {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  justify-content: center;
   min-width: 0;
+  padding: .65rem .15rem .1rem;
 }
 
 .portal-news-meta {
   display: flex;
   align-items: center;
-  gap: .5rem;
   flex-wrap: wrap;
-  margin-bottom: .55rem;
+  gap: .45rem;
+  margin-bottom: .6rem;
 }
 
 .portal-cat-badge {
   display: inline-block;
+  padding: .28rem .5rem;
+  border-radius: 4px;
   background: var(--dakwah-blue);
   color: #fff;
-  font-weight: 800;
   font-size: .65rem;
-  letter-spacing: .04em;
+  font-weight: 800;
+  letter-spacing: .025em;
+  line-height: 1.4;
   text-transform: uppercase;
-  padding: .24rem .55rem;
-  border-radius: 5px;
 }
 
 .portal-cat-badge.khutbah {
@@ -196,62 +455,74 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
 }
 
 .portal-date-text {
-  color: var(--dakwah-muted);
-  font-size: .75rem;
+  color: #94a3b8;
+  font-size: .7rem;
 }
 
 .portal-news-title {
-  font-size: 1.05rem;
-  line-height: 1.4;
-  letter-spacing: -.02em;
-  font-weight: 800;
-  color: #172554;
-  margin: 0 0 .5rem;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+  margin: 0 0 .55rem;
   overflow: hidden;
+  color: #172f50;
+  font-family: "Montserrat", sans-serif;
+  font-size: .91rem;
+  font-weight: 700;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .portal-news-excerpt {
-  font-size: .83rem;
-  line-height: 1.65;
-  color: #64748b;
-  margin: 0 0 .8rem;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+  margin: 0 0 .8rem;
   overflow: hidden;
+  color: #64748b;
+  font-size: .77rem;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .portal-news-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: .9rem;
+  gap: .7rem;
+  padding-top: .65rem;
   margin-top: auto;
+  border-top: 1px solid #f1f5f9;
 }
 
 .portal-news-actions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dakwah-blue);
   font-family: inherit;
-  transition: color .2s ease;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .portal-news-actions button:hover {
   color: var(--dakwah-orange) !important;
 }
 
-/* =========================================
-   BERITA MUHAMMADIYAH EKSTERNAL
-   ========================================= */
+/* =====================================================
+   BERITA MUHAMMADIYAH
+   ===================================================== */
 
 .external-news-section {
+  position: relative;
+  padding: clamp(1.2rem, 3vw, 2rem);
   margin-top: 3.5rem;
-  margin-bottom: 3rem;
-  padding: 1.5rem;
-  border: 1px solid #dbeafe;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #eff6ff 0%, #fff 80%);
+  margin-bottom: 3.5rem;
+  overflow: hidden;
+  border: 1px solid #d6e5f7;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(29,78,216,.07), transparent 35%),
+    linear-gradient(145deg, #edf5ff, #f8fbff 60%, #fff);
 }
 
 .external-news-heading {
@@ -260,32 +531,36 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  padding-bottom: 1.2rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid #d6e5f7;
 }
 
 .external-news-heading h2 {
-  color: var(--dakwah-dark);
-  font-size: 1.55rem;
-  font-weight: 800;
-  margin: 0;
+  margin: .25rem 0 .35rem;
+  color: #123b69;
+  font-family: "El Messiri", serif;
+  font-size: clamp(1.7rem, 2.7vw, 2.25rem);
+  line-height: 1.3;
 }
 
 .external-news-heading p {
-  color: var(--dakwah-muted);
-  font-size: .85rem;
+  max-width: 650px;
   margin: .4rem 0 0;
+  color: var(--dakwah-muted);
+  font-size: .83rem;
+  line-height: 1.7;
 }
 
 .external-news-label {
   display: inline-block;
-  padding: .35rem .7rem;
+  padding: .35rem .65rem;
+  border-radius: 4px;
   background: var(--dakwah-orange);
-  color: white;
-  font-size: .7rem;
+  color: #fff;
+  font-size: .67rem;
   font-weight: 800;
-  letter-spacing: .06em;
-  border-radius: 5px;
-  margin-bottom: .65rem;
+  letter-spacing: .07em;
 }
 
 .external-news-card {
@@ -297,11 +572,11 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
 }
 
 .external-source {
-  display: inline-block;
-  color: var(--dakwah-blue);
-  font-size: .73rem;
-  font-weight: 800;
+  display: block;
   margin-bottom: .4rem;
+  color: var(--dakwah-muted);
+  font-size: .7rem;
+  font-weight: 700;
 }
 
 .external-source-link {
@@ -309,7 +584,7 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
   align-items: center;
   gap: .3rem;
   color: var(--dakwah-blue);
-  font-size: .82rem;
+  font-size: .75rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -318,41 +593,56 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
   color: var(--dakwah-orange);
 }
 
-/* =========================================
+/* =====================================================
+   NOTICE / EMPTY STATE
+   ===================================================== */
+
+.notice {
+  grid-column: 1 / -1;
+  padding: 1.4rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--dakwah-muted);
+  font-size: .86rem;
+  line-height: 1.7;
+}
+
+/* =====================================================
    PEMBACA ARTIKEL
-   ========================================= */
+   ===================================================== */
 
 .article-reader-card {
-  background: #fff;
+  padding: clamp(1.2rem, 3vw, 2.4rem);
   border: 1px solid var(--dakwah-border);
-  border-top: 5px solid var(--dakwah-blue);
-  border-radius: 16px;
-  padding: 1.75rem;
-  box-shadow: 0 12px 30px -12px rgba(15,23,42,.12);
+  border-top: 5px solid var(--dakwah-orange);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(15,23,42,.07);
 }
 
 .article-reader-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .75rem;
   flex-wrap: wrap;
-  margin-bottom: .85rem;
+  gap: .8rem;
+  margin-bottom: 1rem;
 }
 
 .article-breadcrumb {
-  font-size: .85rem;
-  color: #64748b;
   display: flex;
   align-items: center;
-  gap: .4rem;
   flex-wrap: wrap;
+  gap: .4rem;
+  color: var(--dakwah-muted);
+  font-size: .82rem;
 }
 
 .article-breadcrumb a {
   color: var(--dakwah-blue);
-  text-decoration: none;
   font-weight: 700;
+  text-decoration: none;
 }
 
 .article-breadcrumb a:hover {
@@ -360,49 +650,69 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
 }
 
 .article-headline {
-  font-size: clamp(1.5rem,3vw,2.2rem);
-  line-height: 1.25;
+  margin: 0 0 1rem;
   color: var(--dakwah-dark);
-  margin: 0 0 .85rem;
+  font-family: "El Messiri", serif;
+  font-size: clamp(1.7rem, 3.5vw, 2.65rem);
   font-weight: 800;
+  line-height: 1.3;
 }
 
 .article-meta-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .75rem;
+  flex-wrap: wrap;
+  gap: .8rem;
   padding-bottom: 1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.3rem;
   border-bottom: 1px solid var(--dakwah-border);
-  font-size: .88rem;
   color: #475569;
+  font-size: .82rem;
 }
 
 .article-meta-left {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  flex-wrap: wrap;
   gap: .5rem;
 }
 
 .article-hero-img {
+  display: block;
   width: 100%;
-  max-height: 460px;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 1.25rem;
+  max-height: 500px;
+  margin-bottom: 1.4rem;
+  border-radius: 13px;
   background: #f1f5f9;
+  object-fit: cover;
+  object-position: center;
 }
+
+.article-content-body {
+  max-width: 790px;
+  margin: 0 auto;
+  color: #334155;
+  font-size: 1rem;
+  line-height: 1.95;
+  white-space: pre-line;
+}
+
+.article-content-body p {
+  margin: 0 0 1.25rem;
+}
+
+/* =====================================================
+   SHARE BUTTONS
+   ===================================================== */
 
 .share-strip {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: .5rem;
-  padding: .85rem 0;
-  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: .55rem;
+  padding: .9rem 0;
+  margin-bottom: 1.3rem;
   border-top: 1px solid var(--dakwah-border);
   border-bottom: 1px solid var(--dakwah-border);
 }
@@ -412,64 +722,76 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
   align-items: center;
   justify-content: center;
   gap: .4rem;
-  padding: .55rem .9rem;
-  border-radius: .55rem;
-  font-size: .85rem;
-  font-weight: 700;
+  padding: .6rem .9rem;
+  border: 0;
+  border-radius: 7px;
   color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
   text-decoration: none;
-  border: none;
   cursor: pointer;
-  transition: opacity .2s, transform .15s;
+  transition: transform .2s ease, opacity .2s ease;
 }
 
 .share-btn:hover {
+  transform: translateY(-2px);
   opacity: .9;
-  transform: translateY(-1px);
 }
 
-.share-fb { background: #15549a; }
-.share-tw { background: #1e6fc4; }
-.share-wa { background: #ea580c; }
-.share-copy { background: #0d3b6e; }
-
-.article-content-body {
-  white-space: pre-line;
-  line-height: 1.9;
-  font-size: 1rem;
-  color: #1e293b;
+.share-fb {
+  background: #15549a;
 }
 
-.article-content-body p {
-  margin: 0 0 1rem;
+.share-tw {
+  background: #1e6fc4;
 }
 
-/* =========================================
+.share-wa {
+  background: #ea580c;
+}
+
+.share-copy {
+  background: #0d3b6e;
+}
+
+/* =====================================================
    YOUTUBE
-   ========================================= */
+   ===================================================== */
+
+#video-youtube-masjid {
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid #e7edf5;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(15,23,42,.045);
+}
 
 .salman-yt-heading-wrap {
-  text-align: center;
+  padding-bottom: 1.1rem;
   margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--dakwah-border);
+  text-align: left;
 }
 
 .salman-yt-main-title {
-  font-size: 1.5rem;
-  font-weight: 800;
+  margin: 0 0 .35rem;
   color: var(--dakwah-dark);
-  margin: 0 0 .25rem;
+  font-family: "El Messiri", serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 800;
 }
 
 .salman-yt-sub-desc {
-  font-size: .88rem;
-  color: #64748b;
   margin: 0;
+  color: var(--dakwah-muted);
+  font-size: .84rem;
+  line-height: 1.6;
 }
 
 .salman-yt-layout {
   display: grid;
-  grid-template-columns: minmax(0,1.75fr) minmax(290px,.9fr);
-  gap: 1.35rem;
+  grid-template-columns: minmax(0, 1.75fr) minmax(270px, .9fr);
+  gap: 1.3rem;
   align-items: start;
 }
 
@@ -479,261 +801,582 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
 
 .salman-yt-player {
   width: 100%;
-  aspect-ratio: 16/9;
-  border-radius: 12px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: 14px;
   background: #0f172a;
-  box-shadow: 0 12px 24px -16px rgba(15,23,42,.35);
+  box-shadow: 0 12px 28px rgba(15,23,42,.13);
 }
 
 .salman-yt-player iframe {
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
-  display: block;
 }
 
 .salman-yt-active-title-row {
   display: flex;
-  align-items: center;
-  gap: .45rem;
-  margin-top: .7rem;
+  align-items: flex-start;
+  gap: .5rem;
+  margin-top: .8rem;
 }
 
 .salman-yt-play-mark {
   color: var(--dakwah-orange);
-  font-size: .85rem;
+  font-size: .9rem;
 }
 
 .salman-yt-active-title {
-  font-size: .92rem;
-  font-weight: 700;
   color: #1e293b;
-  line-height: 1.35;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .salman-yt-side-card {
-  background: #fff;
-  border: 1px solid var(--dakwah-border);
-  border-radius: 12px;
-  padding: 1rem;
-  box-shadow: 0 8px 20px -14px rgba(15,23,42,.16);
   display: flex;
   flex-direction: column;
-  gap: .85rem;
+  gap: .8rem;
+  padding: 1rem;
+  border: 1px solid var(--dakwah-border);
+  border-radius: 13px;
+  background: #f8fafc;
 }
 
 .salman-yt-side-title {
-  font-size: .98rem;
-  font-weight: 700;
-  color: var(--dakwah-dark);
   margin: 0;
+  color: var(--dakwah-dark);
+  font-family: "El Messiri", serif;
+  font-size: 1.15rem;
 }
 
 .salman-yt-list {
   display: flex;
   flex-direction: column;
-  gap: .65rem;
-  max-height: 310px;
+  gap: .55rem;
+  max-height: 340px;
   overflow-y: auto;
 }
 
 .salman-yt-item {
-  width: 100%;
-  box-sizing: border-box;
   display: grid;
-  grid-template-columns: 74px minmax(0,1fr);
+  grid-template-columns: 78px minmax(0, 1fr);
   align-items: center;
   gap: .65rem;
-  padding: .3rem;
-  border-radius: 8px;
+  width: 100%;
+  padding: .4rem;
   border: 1px solid transparent;
+  border-radius: 9px;
   background: transparent;
   cursor: pointer;
   text-align: left;
+  transition: background .2s ease;
 }
 
 .salman-yt-item:hover {
-  background: #f8fafc;
+  background: #eaf2ff;
 }
 
 .salman-yt-item.active {
-  background: #eff6ff;
   border-color: #bfdbfe;
+  background: #dbeafe;
 }
 
 .salman-yt-thumb {
-  width: 74px;
-  height: 44px;
-  border-radius: 5px;
+  width: 78px;
+  height: 47px;
   overflow: hidden;
+  border-radius: 6px;
   background: #0f172a;
 }
 
 .salman-yt-thumb img {
-  width: 74px;
-  height: 44px;
-  object-fit: cover;
   display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .salman-yt-item-title {
-  font-size: .78rem;
-  font-weight: 600;
-  color: #1e293b;
-  line-height: 1.32;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
   overflow: hidden;
+  color: #1e293b;
+  font-size: .76rem;
+  font-weight: 600;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .salman-yt-more-btn {
   display: block;
   width: 100%;
-  box-sizing: border-box;
-  text-align: center;
-  background: var(--dakwah-blue);
-  color: white;
-  font-size: .82rem;
-  font-weight: 700;
-  text-decoration: none;
-  padding: .6rem 1rem;
+  padding: .75rem 1rem;
   border-radius: 8px;
+  background: var(--dakwah-blue);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background .2s ease;
 }
 
 .salman-yt-more-btn:hover {
   background: var(--dakwah-dark);
 }
 
-/* =========================================
-   RESPONSIVE DESKTOP & MOBILE
-   ========================================= */
+/* =====================================================
+   MODAL
+   ===================================================== */
 
-@media(min-width:1200px) {
-  .portal-news-card {
-    grid-template-columns: 160px minmax(0,1fr);
-    padding: 1.1rem;
-  }
-
-  .portal-thumb-box {
-    height: 155px;
-    min-height: 155px;
-  }
-
-  .portal-news-title {
-    font-size: 1.08rem;
-  }
+#articleModal > div {
+  border-radius: 16px !important;
+  padding: clamp(1.2rem, 4vw, 2rem) !important;
 }
 
-@media(max-width:900px) {
+#modalTitle {
+  color: var(--dakwah-dark);
+  font-family: "El Messiri", serif;
+  line-height: 1.35;
+}
+
+/* =====================================================
+   TABLET — 2 KOLOM
+   ===================================================== */
+
+@media (max-width: 1000px) {
+  #articlesContainer,
+  #externalNewsContainer,
+  #khutbahContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
   .salman-yt-layout {
     grid-template-columns: 1fr;
   }
+
+  .salman-yt-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 300px;
+  }
 }
 
-@media(max-width:820px) {
-  .portal-grid-2col {
+@media (max-width: 820px) {
+  .page-hero {
+    padding: 4rem 0 !important;
+  }
+
+  .editorial-grid {
     grid-template-columns: 1fr;
-    gap: .85rem;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
   }
 
-  .portal-news-card {
-    grid-template-columns: 105px minmax(0,1fr);
-    gap: .8rem;
-    padding: .75rem;
+  .editorial-feature > img {
+    min-height: 250px;
   }
 
-  .portal-thumb-box {
-    width: 105px;
-    height: 110px;
-    min-height: 110px;
-  }
-
-  .portal-news-title {
-    font-size: .94rem;
-    line-height: 1.38;
-  }
-
-  .portal-news-excerpt {
-    font-size: .79rem;
-    line-height: 1.5;
-    margin-bottom: .5rem;
-    -webkit-line-clamp: 2;
-  }
-
-  .portal-news-meta {
-    margin-bottom: .4rem;
+  .editorial-aside {
+    padding: 1.5rem;
   }
 
   .portal-articles-section {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
+    margin-top: 2.7rem;
+    margin-bottom: 2.7rem;
+  }
+}
+
+/* =====================================================
+   MOBILE — 1 KOLOM / KARTU HORIZONTAL
+   ===================================================== */
+
+@media (max-width: 600px) {
+  .page-hero {
+    padding: 3.5rem 0 !important;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.1rem, 9vw, 2.7rem) !important;
+  }
+
+  .page-hero p {
+    font-size: .9rem;
+  }
+
+  .editorial-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-feature > img {
+    height: 210px;
+    min-height: 210px;
+  }
+
+  .editorial-feature > div {
+    padding: 1.2rem;
+  }
+
+  .editorial-aside > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portal-section-header {
+    align-items: flex-start;
+    gap: .45rem;
   }
 
   .portal-section-title {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .portal-section-sub {
+    width: 100%;
+  }
+
+  #articlesContainer,
+  #externalNewsContainer,
+  #khutbahContainer {
+    grid-template-columns: 1fr;
+    gap: .8rem;
+  }
+
+  .portal-news-card {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    align-items: start;
+    gap: .8rem;
+    padding: 9px;
+    border-radius: 11px;
+  }
+
+  .portal-thumb-box {
+    width: 118px;
+    height: 105px;
+    aspect-ratio: auto;
+    border-radius: 8px;
+  }
+
+  .portal-news-body {
+    padding: .05rem 0;
+  }
+
+  .portal-news-meta {
+    gap: .35rem;
+    margin-bottom: .4rem;
+  }
+
+  .portal-cat-badge {
+    padding: .22rem .4rem;
+    font-size: .58rem;
+  }
+
+  .portal-date-text {
+    font-size: .64rem;
+  }
+
+  .portal-news-title {
+    margin-bottom: .35rem;
+    font-size: .79rem;
+    line-height: 1.45;
+    -webkit-line-clamp: 3;
+  }
+
+  .portal-news-excerpt {
+    margin-bottom: .45rem;
+    font-size: .69rem;
+    line-height: 1.5;
+    -webkit-line-clamp: 2;
+  }
+
+  .portal-news-actions {
+    gap: .55rem;
+    padding-top: .45rem;
+  }
+
+  .portal-news-actions button,
+  .external-source-link {
+    font-size: .68rem;
+  }
+
+  .external-source {
+    margin-bottom: .25rem;
+    font-size: .65rem;
   }
 
   .external-news-section {
     padding: 1rem;
-    margin-top: 2rem;
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-radius: 15px;
+  }
+
+  .external-news-heading {
+    align-items: flex-start;
+    gap: .7rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
   }
 
   .external-news-heading h2 {
-    font-size: 1.25rem;
+    font-size: 1.7rem;
+  }
+
+  .external-news-heading p {
+    font-size: .78rem;
   }
 
   .article-reader-card {
     padding: 1rem;
-  }
-}
-
-@media(max-width:380px) {
-  .portal-news-card {
-    grid-template-columns: 88px minmax(0,1fr);
-    gap: .65rem;
-    padding: .65rem;
+    border-radius: 13px;
   }
 
-  .portal-thumb-box {
-    width: 88px;
-    height: 100px;
-    min-height: 100px;
+  .article-headline {
+    font-size: 1.65rem;
   }
 
-  .portal-news-title {
-    font-size: .87rem;
+  .article-meta-bar {
+    align-items: flex-start;
+    font-size: .75rem;
   }
 
-  .portal-news-actions {
-    gap: .6rem;
+  .article-content-body {
+    font-size: .94rem;
+    line-height: 1.85;
+  }
+
+  .share-strip {
+    gap: .4rem;
   }
 
   .share-btn {
-    font-size: .75rem;
     padding: .5rem .65rem;
+    font-size: .72rem;
+  }
+
+  #video-youtube-masjid {
+    padding: 1rem;
+    border-radius: 14px;
+  }
+
+  .salman-yt-list {
+    grid-template-columns: 1fr;
+    max-height: 280px;
+  }
+
+  .salman-yt-active-title {
+    font-size: .85rem;
   }
 }
 
-/* Grid desktop */
-@media(min-width:821px) {
+/* =====================================================
+   SMALL MOBILE
+   ===================================================== */
+
+@media (max-width: 380px) {
+  .portal-news-card {
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: .65rem;
+    padding: 7px;
+  }
+
+  .portal-thumb-box {
+    width: 95px;
+    height: 90px;
+  }
+
+  .portal-news-title {
+    font-size: .73rem;
+  }
+
+  .portal-news-excerpt {
+    font-size: .64rem;
+  }
+
+  .editorial-aside > div {
+    grid-template-columns: 1fr;
+  }
+
+  .share-btn {
+    padding: .45rem .55rem;
+    font-size: .67rem;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+   ===================================================== */
+
+.portal-news-card:focus-within,
+.salman-yt-item:focus-visible,
+.share-btn:focus-visible {
+  outline: 2px solid var(--dakwah-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+
+/* =====================================================
+   DESKTOP REFINEMENT - FINAL
+   3 KOLOM, FOTO SERAGAM, KARTU PROPORSIONAL
+   ===================================================== */
+
+@media (min-width: 821px) {
+
+  /* GRID ARTIKEL: 3 KOLOM */
   #articlesContainer,
-  #khutbahContainer,
-  #externalNewsContainer {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    width: 100%;
-    align-items: stretch;
+  #externalNewsContainer,
+  #khutbahContainer {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+    width: 100% !important;
   }
 
-  #articlesContainer .portal-news-card,
-  #khutbahContainer .portal-news-card,
-  #externalNewsContainer .portal-news-card {
-    width: 100%;
-    min-width: 0;
+  /* KARTU */
+  .portal-news-card {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    border-radius: 13px !important;
+  }
+
+  /* KOTAK FOTO: UKURAN SELALU SAMA */
+  #articlesContainer .portal-thumb-box,
+  #externalNewsContainer .portal-thumb-box,
+  #khutbahContainer .portal-thumb-box {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9 !important;
+    flex: 0 0 auto !important;
+    overflow: hidden !important;
+    border-radius: 9px !important;
+  }
+
+  /* FOTO MEMENUHI KOTAK */
+  #articlesContainer .portal-thumb-box img,
+  #externalNewsContainer .portal-thumb-box img,
+  #khutbahContainer .portal-thumb-box img {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+
+  /* ISI KARTU */
+  .portal-news-body {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    padding: 11px 2px 2px !important;
+  }
+
+  /* KATEGORI DAN TANGGAL */
+  .portal-news-meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 7px !important;
+    margin-bottom: 9px !important;
+  }
+
+  .portal-cat-badge {
+    font-size: 0.65rem !important;
+    padding: 4px 7px !important;
+  }
+
+  .portal-date-text {
+    font-size: 0.69rem !important;
+  }
+
+  /* JUDUL */
+  .portal-news-title {
+    font-size: 0.91rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 7px !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important;
+    overflow: hidden !important;
+  }
+
+  /* RINGKASAN */
+  .portal-news-excerpt {
+    font-size: 0.76rem !important;
+    line-height: 1.65 !important;
+    margin-bottom: 10px !important;
+  }
+
+  /* TOMBOL BACA */
+  .portal-news-actions {
+    margin-top: auto !important;
+    padding-top: 8px !important;
   }
 }
+
+/* =====================================================
+   END DESKTOP REFINEMENT
+   ===================================================== */
+
+
+/* FIX GLOBAL UNTUK FOTO ARTIKEL DINAMIS ASTRO */
+
+:global(#articlesContainer .portal-thumb-box),
+:global(#externalNewsContainer .portal-thumb-box),
+:global(#khutbahContainer .portal-thumb-box) {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9 !important;
+  overflow: hidden !important;
+  flex: 0 0 auto !important;
+  border-radius: 9px !important;
+}
+
+:global(#articlesContainer .portal-thumb-box img),
+:global(#externalNewsContainer .portal-thumb-box img),
+:global(#khutbahContainer .portal-thumb-box img) {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
 </style>
 
 
@@ -743,7 +1386,7 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
 
 <section class="page-hero">
   <div class="container">
-    <span class="eyebrow">Ilmu yang menghidupkan</span>
+    <span class="eyebrow">SABILURROHMAN KAUMAN · RUANG DAKWAH</span>
     <h1>Dakwah yang membina,<br/><em>ilmu yang mencerahkan.</em></h1>
     <p>
       Ruang informasi pengajian, khutbah Jumat, materi keislaman,
@@ -958,9 +1601,9 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
         <h2>Berita Muhammadiyah</h2>
 
         <p>
-          Informasi dan perkembangan Muhammadiyah
-          dari berbagai sumber berita eksternal.
-        </p>
+  Mengikuti perkembangan dakwah, pendidikan, pemikiran,
+  dan gerakan Muhammadiyah dari berbagai sumber terpercaya.
+</p>
       </div>
 
       <a
