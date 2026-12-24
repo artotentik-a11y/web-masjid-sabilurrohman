@@ -314,6 +314,10 @@ try {
         row.gambar_url ||
         '/images/mosque-hero.webp',
       category: row.category || row.kategori || 'Dakwah',
+news_type: row.news_type || 'internal',
+source_name: row.source_name || '',
+source_url: row.source_url || '',
+created_at: row.created_at || null,
     }));
   }
 } catch {
@@ -452,12 +456,37 @@ try {
                   />
                 </a>
                 <div class="sr-article-body">
-                  <span class="sr-article-cat">{article.category}</span>
+  {article.news_type === 'external' ? (
+    <span class="sr-article-cat">Berita Muhammadiyah</span>
+  ) : (
+    <span class="sr-article-cat">Berita Internal • {article.category}</span>
+  )}
+
+  {article.news_type === 'external' && article.source_name && (
+    <span class="sr-article-source">
+      Sumber: {article.source_name}
+    </span>
+  )}
                   <h3 class="sr-article-title">
                     <a href={targetHref}>{article.title}</a>
                   </h3>
                   <p class="sr-article-excerpt">{article.excerpt}</p>
-                  <a href={targetHref} class="sr-card-link">Baca Selengkapnya →</a>
+                  <a href={targetHref} class="sr-card-link">
+  Baca Selengkapnya →
+</a>
+
+{article.news_type === 'external' &&
+ article.source_url &&
+ /^https:\/\/[^ ]+$/i.test(article.source_url) && (
+  <a
+    href={article.source_url}
+    class="sr-card-link"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Baca Berita Asli ↗
+  </a>
+)}
                 </div>
               </article>
             );
@@ -1035,6 +1064,12 @@ try {
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
+.sr-article-source {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--sr-muted);
+  font-weight: 600;
+}
 
   .sr-article-title {
     margin: 0;
