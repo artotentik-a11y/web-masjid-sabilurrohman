@@ -1769,6 +1769,7 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
 
 <script>
   import { supabase } from "../lib/supabase.js";
+
 const fallbackVideos = [
   {
     youtube_id: "NYmAVubWrIs",
@@ -2863,119 +2864,498 @@ async function fetchArticles() {
   ).forEach((btn) => {
 
     btn.addEventListener("click", () => {
+      try {
+        const id = btn.dataset.id;
 
-      const id = btn.dataset.id;
+        const item = loadedArticles.find(
+          (article: any) => String(article.id) === String(id)
+        );
 
-      const item = loadedArticles.find(
-        (article: any) => String(article.id) === String(id)
-      );
+        if (!item) {
+          alert("Naskah khutbah tidak ditemukan.");
+          return;
+        }
 
-      if (!item) {
-        alert("Naskah khutbah tidak ditemukan.");
-        return;
-      }
+        const esc = (value: unknown): string =>
+          String(value ?? "").replace(/[&<>"']/g, (char) => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+          })[char] || char);
 
-      const escape = (value: any) =>
-        String(value || "").replace(/[&<>"']/g, (char) => ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;"
-        })[char] || char);
+        const formatDate = (raw: unknown, fallback: unknown): string => {
+          const fmt = (val: unknown): string => {
+            const s = String(val || "").trim();
+            if (!s || s === "-") return "";
+            const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            const d = m
+              ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
+              : new Date(s);
+            if (Number.isNaN(d.getTime())) return s;
+            return new Intl.DateTimeFormat("id-ID", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+              year: "numeric"
+            }).format(d);
+          };
+          return fmt(raw) || fmt(fallback) || "-";
+        };
 
-      const title = escape(item.title);
-      const khatib = escape(item.khatib_name || "-");
-      const tanggal = escape(item.khutbah_date || "-");
+        const cleanStyle = (rawStyle: string): string => {
+          const allowed = new Set([
+            "text-align",
+            "padding-left",
+            "padding-right",
+            "margin-left",
+            "margin-right",
+            "text-decoration",
+            "font-weight",
+            "font-style",
+            "list-style-type",
+            "direction"
+          ]);
+          const out: string[] = [];
+          rawStyle.split(";").forEach((part) => {
+            const i = part.indexOf(":");
+            if (i === -1) return;
+            const k = part.slice(0, i).trim().toLowerCase();
+            const v = part.slice(i + 1).trim();
+            if (!allowed.has(k) || !v) return;
+            if (/url\s*\(|expression\s*\(|javascript:|behavior:/i.test(v)) return;
+            if (!/^[a-zA-Z0-9\s.%-]+$/.test(v)) return;
+            out.push(`${k}: ${v}`);
+          });
+          return out.join("; ");
+        };
 
-      const isi = escape(
-        getPlainText(item.content || "")
-      );
+        const toSafeRichHtml = (rawContent: unknown, judul: unknown): string => {
+          const input = String(rawContent || "").trim();
+          if (!input) return "";
 
-      const win = window.open("", "_blank");
+          let safeHtml = "";
+          if (!/<[a-z][\s\S]*>/i.test(input)) {
+            safeHtml = input
+              .split(/\r?\n\s*\r?\n/)
+              .map((b) => b.trim())
+              .filter(Boolean)
+              .map((b) => `<p>${esc(b).replace(/\r?\n/g, "<br>")}</p>`)
+              .join("");
+          } else {
+            const allowedTags = new Set([
+              "P", "BR", "STRONG", "B", "EM", "I", "U", "S", "DEL", "INS",
+              "SUB", "SUP", "H1", "H2", "H3", "H4", "H5", "H6",
+              "UL", "OL", "LI", "BLOCKQUOTE", "HR", "DIV", "SPAN",
+              "TABLE", "THEAD", "TBODY", "TFOOT", "TR", "TH", "TD",
+              "A", "FIGCAPTION"
+            ]);
+            const dropTags = new Set([
+              "SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "NOSCRIPT", "SVG", "MATH"
+            ]);
 
-      if (!win) {
-        alert("Izinkan pop-up browser terlebih dahulu.");
-        return;
-      }
+            const parsed = new DOMParser().parseFromString(input, "text/html");
 
-      win.document.write(`
-        <!DOCTYPE html>
-        <html lang="id">
-        <head>
-          <meta charset="UTF-8">
-          <title>${title}</title>
-          <style>
-            @page {
-              size: A4;
-              margin: 2.5cm;
-            }
+            const walk = (node: Node): Node | null => {
+              if (node.nodeType === Node.TEXT_NODE) {
+                return document.createTextNode(node.textContent || "");
+              }
+              if (node.nodeType !== Node.ELEMENT_NODE) return null;
 
-            body {
-              font-family: Arial, sans-serif;
-              color: #222;
-              font-size: 12pt;
-              line-height: 1.8;
-            }
+              const el = node as HTMLElement;
+              const tag = el.tagName.toUpperCase();
+              if (dropTags.has(tag)) return null;
 
-            header {
-              text-align: center;
-              border-bottom: 3px double #222;
-              padding-bottom: 15px;
-              margin-bottom: 25px;
-            }
+              if (!allowedTags.has(tag)) {
+                const frag = document.createDocumentFragment();
+                Array.from(el.childNodes).forEach((c) => {
+                  const res = walk(c);
+                  if (res) frag.appendChild(res);
+                });
+                return frag;
+              }
 
-            h1 {
-              font-size: 18pt;
-              text-align: center;
-            }
+              const outEl = document.createElement(tag.toLowerCase());
+              const s = el.getAttribute("style");
+              if (s) {
+                const cs = cleanStyle(s);
+                if (cs) outEl.setAttribute("style", cs);
+              }
 
-            .identitas {
-              border: 1px solid #ccc;
-              padding: 12px;
-              margin: 25px 0;
-            }
+              const align = (el.getAttribute("align") || "").toLowerCase();
+              if (["left", "right", "center", "justify"].includes(align) && !outEl.style.textAlign) {
+                outEl.style.textAlign = align;
+              }
 
-            .isi {
-              white-space: pre-wrap;
-              text-align: justify;
-            }
-          </style>
-        </head>
-        <body>
+              const dir = (el.getAttribute("dir") || "").toLowerCase();
+              if (["ltr", "rtl", "auto"].includes(dir)) {
+                outEl.setAttribute("dir", dir);
+              }
 
-          <header>
-            <h2>MASJID SABILURROHMAN KAUMAN</h2>
-            <p>Wiradesa, Kabupaten Pekalongan</p>
-            <p>EST. 1974</p>
-          </header>
+              if (tag === "A") {
+                const href = el.getAttribute("href") || "";
+                try {
+                  const u = new URL(href, window.location.origin);
+                  if (["http:", "https:", "mailto:"].includes(u.protocol)) {
+                    outEl.setAttribute("href", u.href);
+                  }
+                } catch {
+                  // Abaikan URL tidak valid
+                }
+              }
 
-          <h1>${title}</h1>
+              if (tag === "TH" || tag === "TD") {
+                const cs = Number(el.getAttribute("colspan"));
+                const rs = Number(el.getAttribute("rowspan"));
+                if (Number.isInteger(cs) && cs > 1) outEl.setAttribute("colspan", String(cs));
+                if (Number.isInteger(rs) && rs > 1) outEl.setAttribute("rowspan", String(rs));
+              }
 
-          <div class="identitas">
-            <p><b>Nama Khatib:</b> ${khatib}</p>
-            <p><b>Tanggal Khutbah:</b> ${tanggal}</p>
-          </div>
-
-          <div class="isi">${isi}</div>
-
-          <script>
-            window.onload = function() {
-              window.focus();
-              window.print();
+              Array.from(el.childNodes).forEach((c) => {
+                const res = walk(c);
+                if (res) outEl.appendChild(res);
+              });
+              return outEl;
             };
-          <\/script>
 
-        </body>
-        </html>
-      `);
+            const box = document.createElement("div");
+            Array.from(parsed.body.childNodes).forEach((c) => {
+              const res = walk(c);
+              if (res) box.appendChild(res);
+            });
+            safeHtml = box.innerHTML;
+          }
 
-      win.document.close();
+          const wrap = document.createElement("div");
+          wrap.innerHTML = safeHtml;
 
+          const isEmpty = (el: Element) =>
+            (el.textContent || "").replace(/\u00a0/g, " ").trim() === "" &&
+            !el.querySelector("hr, table");
+
+          wrap.querySelectorAll("p").forEach((p) => {
+            if (isEmpty(p)) p.remove();
+          });
+
+          while (wrap.firstElementChild && isEmpty(wrap.firstElementChild)) {
+            wrap.firstElementChild.remove();
+          }
+
+          const norm = (str: string) =>
+            str.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim().toLowerCase().replace(/[.:;,\-]+$/, "");
+
+          const first = wrap.firstElementChild;
+          if (first && norm(first.textContent || "") === norm(String(judul || ""))) {
+            first.remove();
+          }
+
+          const secRegex = /^(khutbah\s+(pertama|kedua|i|ii|1|2|ula|tsaniyah)|doa\s+penutup)\s*:?$/i;
+          const arabRegex = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+          const latRegex = /[a-zA-Z]/g;
+
+          wrap.querySelectorAll<HTMLElement>("p, div, blockquote, li, h1, h2, h3, h4, h5, h6").forEach((el) => {
+            if (el.querySelector("p, div, blockquote, ul, ol, table")) return;
+            const txt = (el.textContent || "").trim();
+            if (!txt) return;
+
+            if (["P", "H1", "H2", "H3", "H4"].includes(el.tagName) && secRegex.test(txt)) {
+              el.classList.add("khutbah-section-label");
+              return;
+            }
+
+            const aCount = (txt.match(arabRegex) || []).length;
+            const lCount = (txt.match(latRegex) || []).length;
+            if (aCount > 0 && aCount >= lCount) {
+              el.style.removeProperty("direction");
+              el.setAttribute("dir", "rtl");
+              el.classList.add("arab-block");
+            }
+          });
+
+          return wrap.innerHTML;
+        };
+
+        const title = esc(item.title || "Naskah Khutbah Jumat");
+        const khatib = esc(item.khatib_name || item.author_name || "-");
+        const tanggal = esc(formatDate(item.khutbah_date, item.created_at));
+        const isiHtml = toSafeRichHtml(item.content, item.title);
+
+        const docHtml = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>${title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 18mm 20mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      color: #1f2937;
+      font-size: 10.5pt;
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+      background: #e2e8f0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #0f2f55;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .toolbar button {
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cetak { background: #1d4ed8; color: #fff; }
+    .btn-tutup { background: #475569; color: #fff; }
+    .sheet {
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      padding: 18mm 20mm;
+      background: #fff;
+      box-shadow: 0 8px 28px rgba(15,23,42,.12);
+    }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .sheet {
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+    header.kop {
+      text-align: center;
+      border-bottom: 3px double #0f2f55;
+      padding-bottom: 9pt;
+      margin-bottom: 16pt;
+    }
+    header.kop h2 {
+      margin: 0 0 2pt;
+      font-size: 14pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #0f2f55;
+    }
+    header.kop p { margin: 1pt 0; font-size: 9pt; color: #475569; }
+    header.kop .est { font-size: 8pt; font-weight: 600; letter-spacing: 0.12em; color: #64748b; }
+    h1.judul-khutbah {
+      font-size: 15.5pt;
+      line-height: 1.3;
+      text-align: center;
+      text-wrap: balance;
+      color: #0f2f55;
+      margin: 0 0 12pt;
+    }
+    .identitas {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16pt;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 3.5px solid #1d4ed8;
+      border-radius: 4px;
+      padding: 8pt 12pt;
+      margin: 0 0 18pt;
+      font-size: 9.2pt;
+      break-inside: avoid;
+    }
+    .identitas p { margin: 0; line-height: 1.45; }
+    .identitas .meta-label {
+      display: block;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1d4ed8;
+      margin-bottom: 1pt;
+    }
+    .identitas .meta-value { font-weight: 600; color: #0f172a; }
+    .identitas .meta-right { text-align: right; white-space: nowrap; }
+    .isi p { margin: 0 0 8.5pt; text-align: justify; orphans: 3; widows: 3; }
+    .isi strong, .isi b { font-weight: 700; color: #0f172a; }
+    .isi em, .isi i { font-style: italic; }
+    .isi h2, .isi h3, .isi h4, .isi .khutbah-section-label {
+      font-size: 11.5pt;
+      font-weight: 700;
+      font-style: normal;
+      color: #0f2f55;
+      border-bottom: 1px solid #bfdbfe;
+      padding-bottom: 3pt;
+      margin: 16pt 0 8pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .isi .khutbah-section-label em, .isi .khutbah-section-label i { font-style: normal; }
+    .isi ul, .isi ol { margin: 4pt 0 9pt; padding-left: 18pt; }
+    .isi li { margin-bottom: 4pt; text-align: justify; }
+    .isi blockquote {
+      margin: 10pt 0;
+      padding: 7pt 12pt;
+      border-left: 3px solid #1d4ed8;
+      background: #f8fafc;
+      border-radius: 0 4px 4px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .isi .arab-block {
+      font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
+      font-size: 16pt;
+      line-height: 2.2;
+      color: #0f172a;
+      direction: rtl;
+      unicode-bidi: isolate;
+      margin: 10pt 0 12pt;
+      padding: 4pt 8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .isi .arab-block:not([style*="text-align"]) { text-align: center; }
+    .isi table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 9.5pt; break-inside: avoid; }
+    .isi th, .isi td { border: 1px solid #cbd5e1; padding: 5pt 7pt; text-align: left; }
+    .isi th { background: #eff6ff; color: #0f2f55; font-weight: 700; }
+    .isi hr { border: 0; border-top: 1px solid #cbd5e1; margin: 14pt 0; }
+    footer.doc-footer {
+      margin-top: 22pt;
+      padding-top: 8pt;
+      border-top: 1px solid #cbd5e1;
+      font-size: 8pt;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <button type="button" id="btnPrintKhutbah" class="btn-cetak">Cetak / Simpan PDF</button>
+    <button type="button" id="btnCloseKhutbah" class="btn-tutup">Tutup</button>
+  </div>
+  <main class="sheet">
+    <header class="kop">
+      <h2>MASJID SABILURROHMAN KAUMAN</h2>
+      <p>Wiradesa, Kabupaten Pekalongan</p>
+      <p class="est">EST. 1974</p>
+    </header>
+    <h1 class="judul-khutbah">${title}</h1>
+    <div class="identitas">
+      <p>
+        <span class="meta-label">Nama Khatib</span>
+        <span class="meta-value">${khatib}</span>
+      </p>
+      <p class="meta-right">
+        <span class="meta-label">Tanggal Khutbah</span>
+        <span class="meta-value">${tanggal}</span>
+      </p>
+    </div>
+    <div class="isi">${isiHtml}</div>
+    <footer class="doc-footer">
+      Naskah Khutbah Jumat · Masjid Sabilurrohman Kauman, Wiradesa · masjidsabilurrohman.or.id
+    </footer>
+  </main>
+</body>
+</html>`;
+
+        const win = window.open("", "_blank");
+
+        // Fallback jika pop-up diblokir browser: cetak lewat iframe tersembunyi
+        if (!win) {
+          const oldFrame = document.getElementById("khutbahPrintFrame");
+          if (oldFrame) oldFrame.remove();
+
+          const iframe = document.createElement("iframe");
+          iframe.id = "khutbahPrintFrame";
+          iframe.style.position = "fixed";
+          iframe.style.right = "0";
+          iframe.style.bottom = "0";
+          iframe.style.width = "0";
+          iframe.style.height = "0";
+          iframe.style.border = "0";
+          document.body.appendChild(iframe);
+
+          const fWin = iframe.contentWindow;
+          if (!fWin) {
+            iframe.remove();
+            alert("Izinkan pop-up browser terlebih dahulu.");
+            return;
+          }
+
+          fWin.document.open();
+          fWin.document.write(docHtml);
+          fWin.document.close();
+
+          setTimeout(() => {
+            try {
+              fWin.focus();
+              fWin.print();
+            } catch (printErr) {
+              console.error("Gagal mencetak lewat iframe:", printErr);
+            }
+            setTimeout(() => iframe.remove(), 60000);
+          }, 800);
+          return;
+        }
+
+        win.document.open();
+        win.document.write(docHtml);
+        win.document.close();
+
+        win.document.getElementById("btnPrintKhutbah")?.addEventListener("click", () => {
+          win.focus();
+          win.print();
+        });
+
+        win.document.getElementById("btnCloseKhutbah")?.addEventListener("click", () => {
+          win.close();
+        });
+
+        let printed = false;
+        const triggerPrint = () => {
+          if (printed || win.closed) return;
+          printed = true;
+          try {
+            win.focus();
+            win.print();
+          } catch (printErr) {
+            console.error("Gagal memanggil print:", printErr);
+          }
+        };
+
+        if (win.document.readyState === "complete") {
+          setTimeout(triggerPrint, 300);
+        } else {
+          win.addEventListener("load", () => setTimeout(triggerPrint, 250));
+          setTimeout(triggerPrint, 2000);
+        }
+
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.error("Error download naskah khutbah:", err);
+        alert("Gagal membuka naskah PDF: " + msg);
+      }
     });
 
   });
-
   // =====================================
   // BUKA ARTIKEL DARI LINK BERBAGI
   // =====================================
