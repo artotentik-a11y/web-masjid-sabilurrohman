@@ -290,39 +290,69 @@ function cleanExcerpt(text = '', maxLen = 135) {
   return plain.length > maxLen ? `${plain.slice(0, maxLen - 1).trim()}...` : plain;
 }
 
-let latestArticles = fallbackArticles;
+
+
+let latestInternalArticles = [];
+let latestMuhammadiyahArticles = [];
+
+function mapArticle(row) {
+  return {
+    id: row.id || '',
+    title: row.title || 'Berita Masjid Sabilurrohman',
+    excerpt: cleanExcerpt(
+      row.excerpt || row.summary || row.ringkasan || row.content || ''
+    ),
+    image_url:
+      row.image_url ||
+      row.cover_url ||
+      row.thumbnail_url ||
+      row.gambar_url ||
+      '/images/mosque-hero.webp',
+    category: row.category || row.kategori || 'Dakwah',
+    news_type: row.news_type || '',
+    source_name: row.source_name || '',
+    source_url: row.source_url || '',
+    created_at: row.created_at || null,
+  };
+}
 
 try {
-  const { data, error } = await supabase
-    .from('articles')
-    .select('*')
-    .eq('published', true)
-    .order('created_at', { ascending: false })
-    .limit(3);
+  const [
+    { data: internalData, error: internalError },
+    { data: muhammadiyahData, error: muhammadiyahError },
+  ] = await Promise.all([
+    supabase
+      .from('articles')
+      .select('*')
+      .eq('published', true)
+      .eq('news_type', 'internal')
+      .order('created_at', { ascending: false })
+      .limit(3),
 
-  if (!error && Array.isArray(data) && data.length > 0) {
-    latestArticles = data.map((row) => ({
-      id: row.id || '',
-      title: row.title || 'Artikel Dakwah Masjid Sabilurrohman',
-      excerpt: cleanExcerpt(
-        row.excerpt || row.summary || row.ringkasan || row.content || ''
-      ),
-      image_url:
-        row.image_url ||
-        row.cover_url ||
-        row.thumbnail_url ||
-        row.gambar_url ||
-        '/images/mosque-hero.webp',
-      category: row.category || row.kategori || 'Dakwah',
-news_type: row.news_type || 'internal',
-source_name: row.source_name || '',
-source_url: row.source_url || '',
-created_at: row.created_at || null,
-    }));
+    supabase
+      .from('articles')
+      .select('*')
+      .eq('published', true)
+      .eq('news_type', 'external')
+      .order('created_at', { ascending: false })
+      .limit(3),
+  ]);
+
+  if (internalError) {
+    console.error('Gagal mengambil artikel internal:', internalError);
+  } else {
+    latestInternalArticles = (internalData || []).map(mapArticle);
   }
-} catch {
-  latestArticles = fallbackArticles;
+
+  if (muhammadiyahError) {
+    console.error('Gagal mengambil berita Muhammadiyah:', muhammadiyahError);
+  } else {
+    latestMuhammadiyahArticles = (muhammadiyahData || []).map(mapArticle);
+  }
+} catch (error) {
+  console.error('Gagal mengambil berita halaman utama:', error);
 }
+
 ---
 
 <BaseLayout description="Website resmi Masjid Sabilurrohman Kauman Wiradesa. Pusat ibadah, dakwah, pembinaan jamaah, dan pelayanan umat." image="/images/mosque-hero.webp" title="Beranda">
@@ -430,70 +460,157 @@ created_at: row.created_at || null,
       </div>
     </section>
 
-    <section class="sr-section" aria-labelledby="articles-heading">
-      <div class="sr-container">
-        <div class="sr-section-head">
-          <div>
-            <p class="sr-eyebrow">Publikasi &amp; Kajian Tulisan</p>
-            <h2 id="articles-heading" class="sr-section-title">Dakwah &amp; Artikel Terbaru</h2>
-          </div>
-          <a href="/dakwah" class="sr-btn sr-btn-ghost">Lihat Semua Artikel →</a>
-        </div>
-
-        <div class="sr-articles-grid">
-          {latestArticles.map((article) => {
-            const targetHref = article.id
-              ? `/dakwah?artikel=${encodeURIComponent(article.id)}`
-              : '/dakwah';
-            return (
-              <article class="sr-article-card">
-                <a href={targetHref} class="sr-article-media">
-                  <img
-                    src={article.image_url}
-                    alt={article.title}
-                    class="sr-article-img"
-                    loading="lazy"
-                  />
-                </a>
-                <div class="sr-article-body">
-  {article.news_type === 'external' ? (
-    <span class="sr-article-cat">Berita Muhammadiyah</span>
-  ) : (
-    <span class="sr-article-cat">Berita Internal • {article.category}</span>
-  )}
-
-  {article.news_type === 'external' && article.source_name && (
-    <span class="sr-article-source">
-      Sumber: {article.source_name}
-    </span>
-  )}
-                  <h3 class="sr-article-title">
-                    <a href={targetHref}>{article.title}</a>
-                  </h3>
-                  <p class="sr-article-excerpt">{article.excerpt}</p>
-                  <a href={targetHref} class="sr-card-link">
-  Baca Selengkapnya →
-</a>
-
-{article.news_type === 'external' &&
- article.source_url &&
- /^https:\/\/[^ ]+$/i.test(article.source_url) && (
-  <a
-    href={article.source_url}
-    class="sr-card-link"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Baca Berita Asli ↗
-  </a>
-)}
-                </div>
-              </article>
-            );
-          })}
-        </div>
+    
+<!-- BERITA INTERNAL MASJID -->
+<section class="sr-section" aria-labelledby="articles-heading">
+  <div class="sr-container">
+    <div class="sr-section-head">
+      <div>
+        <p class="sr-eyebrow">Publikasi & Kajian Tulisan</p>
+        <h2 id="articles-heading" class="sr-section-title">
+          Berita Masjid Sabilurrohman
+        </h2>
+        <p class="sr-section-sub">
+          Artikel dakwah, kegiatan, kajian, dan informasi resmi
+          Masjid Sabilurrohman Kauman Wiradesa.
+        </p>
       </div>
-    </section>
+      <a href="/dakwah" class="sr-btn sr-btn-ghost">
+        Lihat Semua Artikel →
+      </a>
+    </div>
+
+    {latestInternalArticles.length > 0 ? (
+      <div class="sr-articles-grid">
+        {latestInternalArticles.map((article) => {
+          const targetHref = article.id
+            ? `/dakwah?artikel=${encodeURIComponent(article.id)}`
+            : '/dakwah';
+
+          return (
+            <article class="sr-article-card">
+              <a href={targetHref} class="sr-article-media">
+                <img
+                  src={article.image_url}
+                  alt={article.title}
+                  class="sr-article-img"
+                  loading="lazy"
+                />
+              </a>
+
+              <div class="sr-article-body">
+                <span class="sr-article-cat">
+                  {article.category || 'Dakwah'}
+                </span>
+
+                <h3 class="sr-article-title">
+                  <a href={targetHref}>{article.title}</a>
+                </h3>
+
+                <p class="sr-article-excerpt">
+                  {article.excerpt}
+                </p>
+
+                <a href={targetHref} class="sr-card-link">
+                  Baca Selengkapnya →
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    ) : (
+      <p class="sr-section-sub">
+        Belum ada artikel internal yang diterbitkan.
+      </p>
+    )}
+  </div>
+</section>
+
+<!-- BERITA MUHAMMADIYAH -->
+<section class="sr-section sr-section-alt"
+  aria-labelledby="muhammadiyah-heading">
+  <div class="sr-container">
+    <div class="sr-section-head">
+      <div>
+        <p class="sr-eyebrow">Informasi & Perkembangan Persyarikatan</p>
+        <h2 id="muhammadiyah-heading" class="sr-section-title">
+          Berita Muhammadiyah
+        </h2>
+        <p class="sr-section-sub">
+          Informasi dan berita terbaru dari Muhammadiyah
+          serta perkembangan persyarikatan.
+        </p>
+      </div>
+      <a href="/dakwah?jenis=muhammadiyah"
+        class="sr-btn sr-btn-ghost">
+        Lihat Semua Berita →
+      </a>
+    </div>
+
+    {latestMuhammadiyahArticles.length > 0 ? (
+      <div class="sr-articles-grid">
+        {latestMuhammadiyahArticles.map((article) => {
+          const targetHref = article.id
+            ? `/dakwah?artikel=${encodeURIComponent(article.id)}`
+            : '/dakwah';
+
+          return (
+            <article class="sr-article-card">
+              <a href={targetHref} class="sr-article-media">
+                <img
+                  src={article.image_url}
+                  alt={article.title}
+                  class="sr-article-img"
+                  loading="lazy"
+                />
+              </a>
+
+              <div class="sr-article-body">
+                <span class="sr-article-cat">
+                  Berita Muhammadiyah
+                </span>
+
+                {article.source_name && (
+                  <span class="sr-article-source">
+                    Sumber: {article.source_name}
+                  </span>
+                )}
+
+                <h3 class="sr-article-title">
+                  <a href={targetHref}>{article.title}</a>
+                </h3>
+
+                <p class="sr-article-excerpt">
+                  {article.excerpt}
+                </p>
+
+                <a href={targetHref} class="sr-card-link">
+                  Baca Selengkapnya →
+                </a>
+
+                {article.source_url &&
+                  /^https:\/\/[^ ]+$/i.test(article.source_url) && (
+                    <a
+                      href={article.source_url}
+                      class="sr-card-link"
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      Baca Berita Asli ↗
+                    </a>
+                  )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    ) : (
+      <p class="sr-section-sub">
+        Belum ada berita Muhammadiyah yang tersedia.
+      </p>
+    )}
+  </div>
+</section>
 
     <section class="sr-section sr-cta-band">
       <div class="sr-container sr-cta-box">

@@ -1765,16 +1765,10 @@ const metaImage = String(sharedArticle?.image_url || "").trim() ||
 </div>
 
 
+<script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
+
 <script>
-import { createClient } from "@supabase/supabase-js";
-
-const clientUrl = import.meta.env.PUBLIC_SUPABASE_URL || "";
-const clientKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || "";
-
-const supabase = clientUrl && clientKey
-  ? createClient(clientUrl, clientKey)
-  : null;
-
+  import { supabase } from "../lib/supabase.js";
 const fallbackVideos = [
   {
     youtube_id: "NYmAVubWrIs",
@@ -2598,29 +2592,38 @@ function buildCardHtml(
 
         <div class="portal-news-actions">
 
-          <button
-            type="button"
-            class="js-baca-artikel"
-            data-id="${escapeHtml(item.id)}"
-            style="background:none;border:none;padding:0;color:#1d4ed8;font-weight:700;cursor:pointer;font-size:.86rem;"
-          >
-            Baca selengkapnya →
-          </button>
+  <button
+    type="button"
+    class="js-baca-artikel"
+    data-id="${escapeHtml(item.id)}"
+    style="background:none;border:none;padding:0;color:#1d4ed8;font-weight:700;cursor:pointer;font-size:.86rem;"
+  >
+    Baca selengkapnya →
+  </button>
 
-          <button
-            type="button"
-            class="js-popup-artikel"
-            data-id="${escapeHtml(item.id)}"
-            style="background:none;border:none;padding:0;color:#475569;font-weight:600;cursor:pointer;font-size:.82rem;"
-          >
-            Pop-up
-          </button>
+  <button
+    type="button"
+    class="js-popup-artikel"
+    data-id="${escapeHtml(item.id)}"
+    style="background:none;border:none;padding:0;color:#475569;font-weight:600;cursor:pointer;font-size:.82rem;"
+  >
+    Pop-up
+  </button>
 
-          ${sourceLink}
+  ${isKhutbah ? `
+    <button
+      type="button"
+      class="js-download-khutbah"
+      data-id="${escapeHtml(item.id)}"
+      style="background:#1d4ed8;border:none;border-radius:6px;padding:7px 12px;color:white;font-weight:700;cursor:pointer;font-size:.82rem;"
+    >
+      ↓ Download Naskah
+    </button>
+  ` : ""}
 
-        </div>
+  ${sourceLink}
 
-      </div>
+</div>
 
     </article>
   `;
@@ -2850,6 +2853,128 @@ async function fetchArticles() {
 
   });
 
+  
+  // =====================================
+  // EVENT DOWNLOAD PDF KHUTBAH
+  // =====================================
+
+  document.querySelectorAll<HTMLButtonElement>(
+    ".js-download-khutbah"
+  ).forEach((btn) => {
+
+    btn.addEventListener("click", () => {
+
+      const id = btn.dataset.id;
+
+      const item = loadedArticles.find(
+        (article: any) => String(article.id) === String(id)
+      );
+
+      if (!item) {
+        alert("Naskah khutbah tidak ditemukan.");
+        return;
+      }
+
+      const escape = (value: any) =>
+        String(value || "").replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[char] || char);
+
+      const title = escape(item.title);
+      const khatib = escape(item.khatib_name || "-");
+      const tanggal = escape(item.khutbah_date || "-");
+
+      const isi = escape(
+        getPlainText(item.content || "")
+      );
+
+      const win = window.open("", "_blank");
+
+      if (!win) {
+        alert("Izinkan pop-up browser terlebih dahulu.");
+        return;
+      }
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8">
+          <title>${title}</title>
+          <style>
+            @page {
+              size: A4;
+              margin: 2.5cm;
+            }
+
+            body {
+              font-family: Arial, sans-serif;
+              color: #222;
+              font-size: 12pt;
+              line-height: 1.8;
+            }
+
+            header {
+              text-align: center;
+              border-bottom: 3px double #222;
+              padding-bottom: 15px;
+              margin-bottom: 25px;
+            }
+
+            h1 {
+              font-size: 18pt;
+              text-align: center;
+            }
+
+            .identitas {
+              border: 1px solid #ccc;
+              padding: 12px;
+              margin: 25px 0;
+            }
+
+            .isi {
+              white-space: pre-wrap;
+              text-align: justify;
+            }
+          </style>
+        </head>
+        <body>
+
+          <header>
+            <h2>MASJID SABILURROHMAN KAUMAN</h2>
+            <p>Wiradesa, Kabupaten Pekalongan</p>
+            <p>EST. 1974</p>
+          </header>
+
+          <h1>${title}</h1>
+
+          <div class="identitas">
+            <p><b>Nama Khatib:</b> ${khatib}</p>
+            <p><b>Tanggal Khutbah:</b> ${tanggal}</p>
+          </div>
+
+          <div class="isi">${isi}</div>
+
+          <script>
+            window.onload = function() {
+              window.focus();
+              window.print();
+            };
+          <\/script>
+
+        </body>
+        </html>
+      `);
+
+      win.document.close();
+
+    });
+
+  });
 
   // =====================================
   // BUKA ARTIKEL DARI LINK BERBAGI

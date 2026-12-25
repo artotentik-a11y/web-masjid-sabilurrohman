@@ -7,7 +7,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Admin â€” Masjid Sabilurrohman</title>
+  <title>Dashboard Admin — Masjid Sabilurrohman</title>
   <link rel="icon" type="image/png" href="/images/logo-sabilurrohman.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -272,7 +272,276 @@
       display: none;
       z-index: 100;
     }
+
+/* =================================
+   KHUTBAH JUMAT - DASHBOARD ADMIN
+================================= */
+
+#tab-khutbah {
+  width: 100%;
+  padding: 20px 0;
+}
+
+.khutbah-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.5fr);
+  gap: 22px;
+  align-items: start;
+  width: 100%;
+}
+
+.khutbah-card {
+  min-width: 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.khutbah-card-header,
+.khutbah-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.khutbah-heading {
+  margin: 0 0 7px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.khutbah-subtext {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.khutbah-badge-tag {
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.khutbah-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.khutbah-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.khutbah-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.khutbah-field input,
+.khutbah-field select,
+.khutbah-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 13px;
+}
+
+.khutbah-field input:focus,
+.khutbah-field select:focus,
+.khutbah-field textarea:focus {
+  outline: none;
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, .10);
+}
+
+.khutbah-field textarea {
+  resize: vertical;
+  min-height: 180px;
+  line-height: 1.7;
+}
+
+.khutbah-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.khutbah-hint,
+.khutbah-image-info {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.khutbah-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.khutbah-btn-primary,
+.khutbah-btn-ghost {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 17px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.khutbah-btn-primary {
+  background: #1d4ed8;
+  color: white;
+}
+
+.khutbah-btn-primary:hover {
+  background: #1e40af;
+}
+
+.khutbah-btn-ghost {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.khutbah-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.khutbah-toolbar input {
+  box-sizing: border-box;
+  min-width: 130px;
+  max-width: 220px;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.khutbah-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.khutbah-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.khutbah-table th {
+  padding: 12px 10px;
+  background: #f8fafc;
+  color: #475569;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.khutbah-table td {
+  padding: 12px 10px;
+  border-top: 1px solid #e2e8f0;
+  vertical-align: middle;
+  color: #334155;
+}
+
+.khutbah-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.khutbah-empty {
+  text-align: center;
+  color: #64748b;
+  padding: 25px !important;
+}
+
+.khutbah-hidden {
+  display: none !important;
+}
+
+.khutbah-feedback {
+  padding: 11px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.khutbah-migrate {
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 9px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 12px;
+}
+
+@media (max-width: 1050px) {
+  .khutbah-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  #tab-khutbah {
+    padding: 10px 0;
+  }
+
+  .khutbah-card {
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .khutbah-card-header,
+  .khutbah-list-header {
+    flex-direction: column;
+  }
+
+  .khutbah-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .khutbah-toolbar {
+    width: 100%;
+  }
+
+  .khutbah-toolbar input {
+    flex: 1;
+    max-width: none;
+  }
+
+  .khutbah-actions button {
+    flex: 1;
+  }
+}
+
   </style>
+  <script
+  src="https://cdn.tiny.cloud/1/5bv5pbh6yncjeiocow0ohd5hhkb0fn2my1be90b4u2ibjub9/tinymce/7/tinymce.min.js"
+  referrerpolicy="origin"
+></script>
+
 </head>
 <body>
   <div id="authLoader">
@@ -301,10 +570,10 @@
           <p>Kelola konten artikel dakwah, jadwal agenda kegiatan, dan dokumentasi galeri masjid.</p>
         </div>
         <div class="public-links">
-          <a href="/" target="_blank">Beranda â†—</a>
-          <a href="/dakwah" target="_blank">Dakwah â†—</a>
-          <a href="/agenda" target="_blank">Agenda â†—</a>
-          <a href="/galeri" target="_blank">Galeri â†—</a>
+          <a href="/" target="_blank">Beranda ↗</a>
+          <a href="/dakwah" target="_blank">Dakwah ↗</a>
+          <a href="/agenda" target="_blank">Agenda ↗</a>
+          <a href="/galeri" target="_blank">Galeri ↗</a>
         </div>
       </div>
 
@@ -328,11 +597,15 @@
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" data-tab="tab-articles">Kelola Artikel / Dakwah</button>
-        <button class="tab-btn" data-tab="tab-agendas">Kelola Agenda Masjid</button>
-        <button class="tab-btn" data-tab="tab-galleries">Kelola Galeri Foto</button>
-        <button class="tab-btn" data-tab="tab-youtube">Kelola Video YouTube</button>
-        <button class="tab-btn" data-tab="tab-news">
+  <button class="tab-btn active" data-tab="tab-articles">Kelola Artikel / Dakwah</button>
+  <button class="tab-btn" data-tab="tab-khutbah">
+    Kelola Khutbah Jum'at <span id="khutbah-tab-count">0</span>
+  </button>
+  <button class="tab-btn" data-tab="tab-agendas">Kelola Agenda Masjid</button>
+  <button class="tab-btn" data-tab="tab-galleries">Kelola Galeri Foto</button>
+  <button class="tab-btn" data-tab="tab-youtube">Kelola Video YouTube</button>
+  <button class="tab-btn" data-tab="tab-news">Berita Muhammadiyah</button>
+</div>
   Berita Muhammadiyah
 </button>
       </div>
@@ -366,9 +639,18 @@
                 </div>
               </div>
               <div class="form-group">
-                <label for="articleContent">Isi Materi / Artikel</label>
-                <textarea id="articleContent" rows="6" required placeholder="Tulis isi artikel dakwah di sini..."></textarea>
-              </div>
+  <label for="articleContent">Isi Materi / Artikel</label>
+  <textarea
+    id="articleContent"
+    class="tinymce-editor"
+    rows="12"
+    placeholder="Tulis isi artikel dakwah di sini..."
+  ></textarea>
+  <small class="help-text">
+    Gunakan toolbar untuk mengatur format tulisan, judul,
+    paragraf, daftar, kutipan, dan perataan teks.
+  </small>
+</div>
               <div class="form-group">
                 <label class="checkbox-group">
                   <input type="checkbox" id="articlePublished" checked />
@@ -402,7 +684,150 @@
             </div>
           </div>
         </div>
-      </section>
+        <!-- Ganti "tab-panel" di bawah jika tab-articles memakai nama class lain (mis. tab-content / tab-pane) -->
+        </section>
+<section id="tab-khutbah" class="tab-panel">
+  <div class="khutbah-layout">
+    <!-- Kolom Kiri: Form Tambah / Edit Khutbah Jumat -->
+    <div class="khutbah-card">
+      <div class="khutbah-card-header">
+        <div>
+          <h2 id="khutbah-form-title" class="khutbah-heading">Tambah Khutbah Jum'at</h2>
+          <p class="khutbah-subtext">Otomatis masuk ke bagian Khutbah Jumat di halaman /dakwah.</p>
+        </div>
+        <span class="khutbah-badge-tag">Khutbah Jumat</span>
+      </div>
+
+      <form id="form-khutbah" class="khutbah-form">
+        <input type="hidden" id="khutbah-id" value="" />
+        <input type="hidden" id="khutbah-existing-image" value="" />
+
+        <div class="khutbah-field">
+          <label for="khutbah-title">Judul / Tema Khutbah</label>
+          <input
+            id="khutbah-title"
+            type="text"
+            required
+            placeholder="Contoh: Muhasabah dan Perbaikan Diri"
+          />
+        </div>
+
+        <div class="khutbah-field">
+          <label for="khutbah-slug">Slug URL (otomatis jika dikosongkan)</label>
+          <input
+            id="khutbah-slug"
+            type="text"
+            placeholder="khutbah-jumat-muhasabah-dan-perbaikan-diri"
+          />
+        </div>
+
+        <div class="khutbah-field">
+          <label for="khutbah-author">Nama Khatib</label>
+          <input
+            id="khutbah-author"
+            type="text"
+            required
+            placeholder="Contoh: Ustadz H. Ahmad..."
+          />
+        </div>
+
+        <div class="khutbah-row-2">
+          <div class="khutbah-field">
+            <label for="khutbah-date">Tanggal Jumat</label>
+            <input id="khutbah-date" type="date" />
+          </div>
+          <div class="khutbah-field">
+            <label for="khutbah-status">Status</label>
+            <select id="khutbah-status">
+              <option value="published">Terbit</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="khutbah-field">
+          <label for="khutbah-image">Foto Sampul / Poster (Opsional)</label>
+          <input
+            id="khutbah-image"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+          />
+          <small class="khutbah-hint">Pilih foto dari HP atau komputer (JPG, PNG, WEBP).</small>
+          <small id="khutbah-image-info" class="khutbah-image-info khutbah-hidden"></small>
+        </div>
+
+        <div class="khutbah-field">
+  <label for="khutbah-content">Ringkasan / Naskah Khutbah</label>
+  <textarea
+    id="khutbah-content"
+    class="tinymce-editor"
+    rows="12"
+    placeholder="Tulis pembukaan, Khutbah I, Khutbah II, dan penutup..."
+  ></textarea>
+  <small class="khutbah-hint">
+    Format naskah menggunakan editor profesional.
+    Atur heading, bold, italic, alignment, dan daftar.
+  </small>
+</div>
+
+        <div id="khutbah-feedback" class="khutbah-feedback khutbah-hidden"></div>
+
+        <div class="khutbah-actions">
+          <button id="khutbah-submit-btn" type="submit" class="khutbah-btn-primary">
+            Simpan Khutbah
+          </button>
+          <button id="khutbah-cancel-btn" type="button" class="khutbah-btn-ghost khutbah-hidden">
+            Batal
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Kolom Kanan: Daftar Naskah Khutbah Jumat -->
+    <div class="khutbah-card">
+      <div class="khutbah-list-header">
+        <div>
+          <h2 class="khutbah-heading">Daftar Naskah Khutbah Jum'at</h2>
+          <p class="khutbah-subtext">Kelola arsip khutbah Jumat Masjid Sabilurrohman.</p>
+        </div>
+        <div class="khutbah-toolbar">
+          <input
+            id="khutbah-search"
+            type="search"
+            placeholder="Cari judul atau khatib..."
+          />
+          <button id="khutbah-refresh-btn" type="button" class="khutbah-btn-ghost">
+            Muat Ulang
+          </button>
+        </div>
+      </div>
+
+      <!-- Deteksi otomatis artikel bertema Khutbah yang belum masuk kategori -->
+      <div id="khutbah-migrate-box" class="khutbah-migrate khutbah-hidden">
+        <strong>Ditemukan artikel bertema &ldquo;Khutbah&rdquo; yang belum masuk kategori Khutbah Jumat:</strong>
+        <ul id="khutbah-migrate-list"></ul>
+      </div>
+
+      <div class="khutbah-table-wrap">
+        <table class="khutbah-table">
+          <thead>
+            <tr>
+              <th style="width: 72px;">Foto</th>
+              <th>Judul &amp; Khatib</th>
+              <th style="width: 82px;">Status</th>
+              <th style="width: 96px;">Tanggal</th>
+              <th style="width: 84px; text-align: right;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="khutbah-table-body">
+            <tr>
+              <td colspan="5" class="khutbah-empty">Memuat data Khutbah Jumat...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
       <!-- 2. TAB AGENDA MASJID -->
       <section id="tab-agendas" class="tab-panel">
@@ -697,6 +1122,104 @@
     let articlesCache = [];
     let agendasCache = [];
     let galleriesCache = [];
+    // ==========================================
+// TINYMCE EDITOR
+// ARTIKEL DAN KHUTBAH JUMAT
+// ==========================================
+
+let contentEditorsInitialized = false;
+
+function initContentEditors() {
+
+  if (!window.tinymce) {
+    console.error('TinyMCE belum berhasil dimuat.');
+    return;
+  }
+
+  if (contentEditorsInitialized) return;
+
+  tinymce.init({
+
+    selector: '#articleContent, #khutbah-content',
+
+    height: 500,
+
+    menubar: 'file edit view insert format tools table',
+
+    plugins: [
+      'advlist',
+      'autolink',
+      'lists',
+      'link',
+      'image',
+      'charmap',
+      'preview',
+      'anchor',
+      'searchreplace',
+      'visualblocks',
+      'code',
+      'fullscreen',
+      'insertdatetime',
+      'media',
+      'table',
+      'wordcount',
+      'directionality'
+    ],
+
+    toolbar: [
+      'undo redo | blocks fontfamily fontsize',
+      '| bold italic underline strikethrough',
+      '| forecolor backcolor',
+      '| alignleft aligncenter alignright alignjustify',
+      '| bullist numlist outdent indent',
+      '| link image media table',
+      '| removeformat | code fullscreen'
+    ].join(' '),
+
+    toolbar_mode: 'sliding',
+
+    language: 'id',
+
+    branding: false,
+
+    promotion: false,
+
+    resize: true,
+
+    browser_spellcheck: true,
+
+    content_style: `
+      body {
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #334155;
+        padding: 12px;
+      }
+
+      h1, h2, h3 {
+        line-height: 1.4;
+      }
+
+      p {
+        margin-bottom: 12px;
+      }
+    `,
+
+    setup: function(editor) {
+      editor.on('init', function() {
+        console.log('TinyMCE aktif:', editor.id);
+      });
+    }
+
+  }).then(() => {
+    contentEditorsInitialized = true;
+    console.log('Semua editor TinyMCE berhasil diaktifkan.');
+  }).catch(error => {
+    console.error('Gagal mengaktifkan TinyMCE:', error);
+  });
+
+}
 
     const authLoader = document.getElementById('authLoader');
     const dashboardContent = document.getElementById('dashboardContent');
@@ -763,6 +1286,9 @@
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById(btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'tab-khutbah') {
+  loadKhutbah();
+}
       });
     });
 
@@ -800,13 +1326,14 @@
       refreshAllData();
     }
     async function refreshAllData() {
-      await Promise.all([
-        loadArticles(),
-        loadAgendas(),
-        loadGalleries(),
-        loadProfilesCount()
-      ]);
-    }
+  await Promise.all([
+    loadArticles(),
+    loadKhutbah(),
+    loadAgendas(),
+    loadGalleries(),
+    loadProfilesCount()
+  ]);
+}
 
     async function loadProfilesCount() {
       const { count } = await supabase.from('profiles').select('*', { count: 'exact', head: true });
@@ -847,7 +1374,7 @@
           </td>
           <td>
             <strong>${item.title}</strong><br/>
-            <small style="color:#64748b;">Oleh: ${item.author_name || '-'} â€¢ /${item.slug}</small>
+            <small style="color:#64748b;">Oleh: ${item.author_name || '-'} • /${item.slug}</small>
           </td>
           <td>
             <span class="status-pill ${item.published ? 'status-pub' : 'status-draft'}">
@@ -899,6 +1426,9 @@
 
     function resetArticleForm() {
       articleForm.reset();
+if (window.tinymce && tinymce.get('articleContent')) {
+  tinymce.get('articleContent').setContent('');
+}
       document.getElementById('articleId').value = '';
       document.getElementById('articleExistingImage').value = '';
       document.getElementById('articlePreviewBox').style.display = 'none';
@@ -924,7 +1454,11 @@
         const rawSlug = document.getElementById('articleSlug').value.trim();
         const slug = rawSlug ? slugify(rawSlug) : `${slugify(title)}-${Date.now().toString().slice(-4)}`;
         const author_name = document.getElementById('articleAuthor').value.trim();
-        const content = document.getElementById('articleContent').value.trim();
+        const articleEditor = tinymce.get('articleContent');
+
+const content = articleEditor
+  ? articleEditor.getContent().trim()
+  : document.getElementById('articleContent').value.trim();
         const published = document.getElementById('articlePublished').checked;
 
         let image_url = document.getElementById('articleExistingImage').value || null;
@@ -963,7 +1497,11 @@
       document.getElementById('articleTitle').value = item.title;
       document.getElementById('articleSlug').value = item.slug;
       document.getElementById('articleAuthor').value = item.author_name || '';
-      document.getElementById('articleContent').value = item.content;
+      if (tinymce.get('articleContent')) {
+  tinymce.get('articleContent').setContent(item.content || '');
+} else {
+  document.getElementById('articleContent').value = item.content || '';
+}
       document.getElementById('articlePublished').checked = item.published;
       document.getElementById('articleExistingImage').value = item.image_url || '';
 
@@ -990,6 +1528,293 @@
       showToast('Artikel berhasil dihapus.');
       await loadArticles();
     };
+
+
+// ==========================================
+// CRUD KHUTBAH JUMAT
+// ==========================================
+
+let khutbahCache = [];
+
+const khutbahForm = document.getElementById('form-khutbah');
+const khutbahCancelBtn = document.getElementById('khutbah-cancel-btn');
+const khutbahSearch = document.getElementById('khutbah-search');
+const khutbahRefreshBtn = document.getElementById('khutbah-refresh-btn');
+
+function khutbahFeedback(message, isError = false) {
+  const el = document.getElementById('khutbah-feedback');
+  el.textContent = message;
+  el.classList.remove('khutbah-hidden');
+  el.style.color = isError ? '#dc2626' : '#15803d';
+}
+
+function resetKhutbahForm() {
+  khutbahForm.reset();
+
+  document.getElementById('khutbah-id').value = '';
+  document.getElementById('khutbah-existing-image').value = '';
+
+  document.getElementById('khutbah-form-title').textContent =
+    "Tambah Khutbah Jum'at";
+
+  document.getElementById('khutbah-submit-btn').textContent =
+    'Simpan Khutbah';
+
+  document.getElementById('khutbah-cancel-btn')
+    .classList.add('khutbah-hidden');
+
+  document.getElementById('khutbah-feedback')
+    .classList.add('khutbah-hidden');
+
+  document.getElementById('khutbah-image-info').textContent = '';
+  document.getElementById('khutbah-image-info')
+    .classList.add('khutbah-hidden');
+}
+
+async function loadKhutbah() {
+  const tbody = document.getElementById('khutbah-table-body');
+
+  const { data, error } = await supabase
+    .from('articles')
+    .select('*')
+    .eq('category', 'Khutbah Jumat')
+    .order('khutbah_date', { ascending: false });
+
+  if (error) {
+    tbody.innerHTML = `
+      <tr><td colspan="5" class="khutbah-empty">
+        Gagal memuat khutbah: ${error.message}
+      </td></tr>`;
+    return;
+  }
+
+  khutbahCache = data || [];
+
+  const count = document.getElementById('khutbah-tab-count');
+  if (count) count.textContent = khutbahCache.length;
+
+  renderKhutbah();
+}
+
+function renderKhutbah() {
+  const tbody = document.getElementById('khutbah-table-body');
+  const keyword = (khutbahSearch?.value || '').toLowerCase();
+
+  const filtered = khutbahCache.filter(item =>
+    (item.title || '').toLowerCase().includes(keyword) ||
+    (item.khatib_name || item.author_name || '').toLowerCase().includes(keyword)
+  );
+
+  if (!filtered.length) {
+    tbody.innerHTML = `
+      <tr><td colspan="5" class="khutbah-empty">
+        Tidak ada naskah khutbah ditemukan.
+      </td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(item => `
+    <tr>
+      <td>
+        ${item.image_url
+          ? `<img src="${item.image_url}" alt="Sampul khutbah"
+             style="width:60px;height:48px;object-fit:cover;border-radius:6px">`
+          : '-'}
+      </td>
+      <td>
+        <strong>${escapeKhutbah(item.title)}</strong><br>
+        <small>${escapeKhutbah(item.khatib_name || item.author_name || '-')}</small>
+      </td>
+      <td>
+        ${item.status === 'published' && item.published
+          ? '<span class="status-pill status-pub">Terbit</span>'
+          : '<span class="status-pill status-draft">Draft</span>'}
+      </td>
+      <td>${item.khutbah_date
+        ? new Date(item.khutbah_date + 'T00:00:00').toLocaleDateString('id-ID')
+        : '-'}</td>
+      <td>
+        <button type="button" class="btn-sm btn-edit"
+          data-edit-khutbah="${item.id}">Edit</button>
+        <button type="button" class="btn-sm btn-del"
+          data-delete-khutbah="${item.id}">Hapus</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function escapeKhutbah(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+function editKhutbah(id) {
+  const item = khutbahCache.find(row => row.id === id);
+  if (!item) return;
+
+  document.getElementById('khutbah-id').value = item.id;
+  document.getElementById('khutbah-title').value = item.title || '';
+  document.getElementById('khutbah-slug').value = item.slug || '';
+  document.getElementById('khutbah-author').value =
+    item.khatib_name || item.author_name || '';
+
+  document.getElementById('khutbah-date').value =
+    item.khutbah_date || '';
+
+  document.getElementById('khutbah-status').value =
+    item.status || 'published';
+
+  if (window.tinymce && tinymce.get('khutbah-content')) {
+  tinymce.get('khutbah-content').setContent(item.content || '');
+} else {
+  document.getElementById('khutbah-content').value =
+    item.content || '';
+}
+  document.getElementById('khutbah-existing-image').value =
+    item.image_url || '';
+
+  document.getElementById('khutbah-form-title').textContent =
+    'Edit Khutbah Jumat';
+
+  document.getElementById('khutbah-submit-btn').textContent =
+    'Perbarui Khutbah';
+
+  khutbahCancelBtn.classList.remove('khutbah-hidden');
+
+  khutbahForm.scrollIntoView({ behavior: 'smooth' });
+}
+
+khutbahForm.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const button = document.getElementById('khutbah-submit-btn');
+  button.disabled = true;
+
+  try {
+    const id = document.getElementById('khutbah-id').value;
+    const title = document.getElementById('khutbah-title').value.trim();
+    const author = document.getElementById('khutbah-author').value.trim();
+    const khutbahEditor =
+  window.tinymce?.get('khutbah-content');
+
+const content = khutbahEditor
+  ? khutbahEditor.getContent().trim()
+  : document.getElementById('khutbah-content').value.trim();
+    const date = document.getElementById('khutbah-date').value;
+    const status = document.getElementById('khutbah-status').value;
+
+    if (!title || !author || !content) {
+      throw new Error('Judul, nama khatib, dan naskah wajib diisi.');
+    }
+
+    let image_url =
+      document.getElementById('khutbah-existing-image').value || null;
+
+    const imageFile = document.getElementById('khutbah-image').files?.[0];
+
+    if (imageFile) {
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(imageFile.type)) {
+        throw new Error('Format foto harus JPG, PNG, atau WEBP.');
+      }
+
+      if (imageFile.size > 5 * 1024 * 1024) {
+        throw new Error('Ukuran foto maksimal 5 MB.');
+      }
+
+      button.textContent = 'Mengunggah foto...';
+      image_url = await uploadImageToStorage(imageFile, 'khutbah');
+    }
+
+    const rawSlug = document.getElementById('khutbah-slug').value.trim();
+
+    const payload = {
+      title,
+      slug: rawSlug
+        ? slugify(rawSlug)
+        : `${slugify(title)}-${Date.now().toString().slice(-5)}`,
+      author_name: author,
+      khatib_name: author,
+      khutbah_date: date || null,
+      content,
+      category: 'Khutbah Jumat',
+      news_type: 'internal',
+      scope: 'lokal',
+      status,
+      published: status === 'published',
+      image_url,
+      updated_at: new Date().toISOString()
+    };
+
+    let error;
+
+    if (id) {
+      ({ error } = await supabase.from('articles')
+        .update(payload).eq('id', id));
+    } else {
+      ({ error } = await supabase.from('articles')
+        .insert([payload]));
+    }
+
+    if (error) throw error;
+
+    showToast(id
+      ? 'Khutbah berhasil diperbarui!'
+      : 'Khutbah berhasil disimpan!');
+
+    resetKhutbahForm();
+    await loadKhutbah();
+
+  } catch (error) {
+    khutbahFeedback(error.message, true);
+  } finally {
+    button.disabled = false;
+    button.textContent =
+      document.getElementById('khutbah-id').value
+        ? 'Perbarui Khutbah'
+        : 'Simpan Khutbah';
+  }
+});
+
+khutbahCancelBtn.addEventListener('click', resetKhutbahForm);
+
+khutbahSearch.addEventListener('input', renderKhutbah);
+
+khutbahRefreshBtn.addEventListener('click', loadKhutbah);
+
+document.getElementById('khutbah-table-body')
+  .addEventListener('click', async event => {
+    const editButton = event.target.closest('[data-edit-khutbah]');
+    const deleteButton = event.target.closest('[data-delete-khutbah]');
+
+    if (editButton) {
+      editKhutbah(editButton.dataset.editKhutbah);
+      return;
+    }
+
+    if (deleteButton) {
+      const id = deleteButton.dataset.deleteKhutbah;
+      const item = khutbahCache.find(row => row.id === id);
+
+      if (!item || !confirm(`Hapus khutbah "${item.title}"?`)) return;
+
+      const { error } = await supabase.from('articles')
+        .delete().eq('id', id).eq('category', 'Khutbah Jumat');
+
+      if (error) {
+        showToast(`Gagal menghapus: ${error.message}`, true);
+        return;
+      }
+
+      showToast('Khutbah berhasil dihapus.');
+      await loadKhutbah();
+    }
+  });
+
 
     // CRUD AGENDA
     const agendaForm = document.getElementById('agendaForm');
@@ -1481,7 +2306,23 @@
         ...(payload ? { body: JSON.stringify(payload) } : {})
       });
 
-      const result = await response.json();
+      const responseText = await response.text();
+
+let result;
+
+try {
+  result = JSON.parse(responseText);
+} catch (error) {
+  console.error('Respons API bukan JSON:', {
+    status: response.status,
+    statusText: response.statusText,
+    body: responseText.slice(0, 1000)
+  });
+
+  throw new Error(
+    `Server mengirim respons bukan JSON (HTTP ${response.status}). Periksa API dan log Vercel.`
+  );
+}
 
       if (!response.ok || !result.success) {
         throw new Error(result.error || 'Permintaan API gagal.');
@@ -1703,8 +2544,23 @@ async function newsApiRequest(endpoint, method = 'GET', payload = null) {
     ...(payload ? { body: JSON.stringify(payload) } : {})
   });
 
-  const result = await response.json();
+  const responseText = await response.text();
 
+let result;
+
+try {
+  result = JSON.parse(responseText);
+} catch (error) {
+  console.error('Respons API bukan JSON:', {
+    status: response.status,
+    statusText: response.statusText,
+    body: responseText.slice(0, 1000)
+  });
+
+  throw new Error(
+    `Server mengirim respons bukan JSON (HTTP ${response.status}). Periksa API dan log Vercel.`
+  );
+}
   if (!response.ok || result.success === false) {
     throw new Error(
       result.error || result.message || 'Permintaan API gagal.'
@@ -2275,7 +3131,7 @@ if (newsTabButton) {
     ]);
   });
 }
-
+initContentEditors();
 </script>
 </body>
 </html>
