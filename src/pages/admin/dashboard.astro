@@ -1362,33 +1362,50 @@ function initContentEditors() {
         return;
       }
 
-      tbody.innerHTML = articlesCache.map((item) => `
-        <tr>
-          <td>
-            ${item.image_url
-              ? `<img src="${item.image_url}" alt="${item.title}" class="thumb-img" style="width:64px;height:48px;max-width:64px;object-fit:cover;border-radius:6px;" />`
-              : `<div class="thumb-img" style="width:64px;height:48px;max-width:64px;object-fit:cover;border-radius:6px;" style="display:flex;align-items:center;justify-content:center;background:#f1f5f9;font-size:0.65rem;color:#64748b;">Tanpa Foto</div>`
-            }
-          </td>
-          <td>
-            <strong>${item.title}</strong><br/>
-            <small style="color:#64748b;">Oleh: ${item.author_name || '-'} • /${item.slug}</small>
-          </td>
-          <td>
-            <span class="status-pill ${item.published ? 'status-pub' : 'status-draft'}">
-              ${item.published ? 'Terbit' : 'Draf'}
-            </span>
-          </td>
-          <td>${new Date(item.created_at).toLocaleDateString('id-ID')}</td>
-          <td>
-            <div class="action-btns">
-              <button class="btn-sm btn-edit" onclick="editArticle('${item.id}')">Edit</button>
-              <button class="btn-sm btn-del" onclick="deleteArticle('${item.id}', '${item.title.replace(/'/g, "\\'")}')">Hapus</button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = articlesCache.map((a) => `
+  <tr>
+    <td>
+      ${a.image_url
+        ? `<img src="${escapeKhutbah(a.image_url)}" alt="${escapeKhutbah(a.title)}" class="thumb-img" style="width:64px;height:48px;max-width:64px;object-fit:cover;border-radius:6px;" />`
+        : '<div class="thumb-img" style="width:64px;height:48px;max-width:64px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#f1f5f9;font-size:0.65rem;color:#64748b;text-align:center;">Tanpa Foto</div>'
+      }
+    </td>
+    <td>
+      <strong>${escapeKhutbah(a.title)}</strong><br/>
+      <small style="color:#64748b;">Oleh: ${escapeKhutbah(a.author_name || '-')} • /${escapeKhutbah(a.slug)}</small>
+    </td>
+    <td>
+      <span class="status-pill ${a.published ? 'status-pub' : 'status-draft'}">
+        ${a.published ? 'Terbit' : 'Draf'}
+      </span>
+    </td>
+    <td>${new Date(a.created_at).toLocaleDateString('id-ID')}</td>
+    <td>
+      <div class="action-btns">
+        <button type="button" class="btn-sm btn-edit" data-edit-article="${escapeKhutbah(a.id)}">Edit</button>
+        <button type="button" class="btn-sm btn-del" data-delete-article="${escapeKhutbah(a.id)}">Hapus</button>
+      </div>
+    </td>
+  </tr>
+`).join('');
     }
+  
+  // Tempel di sini (di luar fungsi):
+  document.getElementById('articlesTableBody')?.addEventListener('click', (e) => {
+    const editBtn = e.target.closest('[data-edit-article]');
+    const delBtn = e.target.closest('[data-delete-article]');
+
+    if (editBtn) {
+      const item = articlesCache.find((a) => String(a.id) === editBtn.dataset.editArticle);
+      if (item) window.editArticle(item.id);
+      return;
+    }
+
+    if (delBtn) {
+      const item = articlesCache.find((a) => String(a.id) === delBtn.dataset.deleteArticle);
+      if (item) window.deleteArticle(item.id, item.title);
+    }
+  });
     document.getElementById('articleImageFile')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -1642,6 +1659,9 @@ function renderKhutbah() {
 }
 
 function escapeKhutbah(value) {
+  function escapeHtml(value) {
+  return escapeKhutbah(value);
+}
   return String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;',
     '<': '&lt;',
@@ -1838,22 +1858,41 @@ document.getElementById('khutbah-table-body')
         return;
       }
 
-      tbody.innerHTML = agendasCache.map((item) => `
-        <tr>
-          <td>
-            <strong>${item.title}</strong><br/>
-            <small style="color:#64748b;">Lokasi: ${item.location || '-'}</small>
-          </td>
-          <td>${new Date(item.event_date).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })} WIB</td>
-          <td>
-            <div class="action-btns">
-              <button class="btn-sm btn-edit" onclick="editAgenda('${item.id}')">Edit</button>
-              <button class="btn-sm btn-del" onclick="deleteAgenda('${item.id}', '${item.title.replace(/'/g, "\\'")}')">Hapus</button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = agendasCache.map((a) => `
+  <tr>
+    <td>
+      <strong>${escapeKhutbah(a.title)}</strong><br/>
+      <small style="color:#64748b;">Lokasi: ${escapeKhutbah(a.location || '-')}</small>
+    </td>
+    <td>${new Date(a.event_date).toLocaleString('id-ID', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    })} WIB</td>
+    <td>
+      <div class="action-btns">
+        <button type="button" class="btn-sm btn-edit" data-edit-agenda="${escapeKhutbah(a.id)}">Edit</button>
+        <button type="button" class="btn-sm btn-del" data-delete-agenda="${escapeKhutbah(a.id)}">Hapus</button>
+      </div>
+    </td>
+  </tr>
+`).join('');
     }
+  // Tempel di sini (di luar fungsi):
+  document.getElementById('agendasTableBody')?.addEventListener('click', (e) => {
+    const editBtn = e.target.closest('[data-edit-agenda]');
+    const delBtn = e.target.closest('[data-delete-agenda]');
+
+    if (editBtn) {
+      const item = agendasCache.find((a) => String(a.id) === editBtn.dataset.editAgenda);
+      if (item) window.editAgenda(item.id);
+      return;
+    }
+
+    if (delBtn) {
+      const item = agendasCache.find((a) => String(a.id) === delBtn.dataset.deleteAgenda);
+      if (item) window.deleteAgenda(item.id, item.title);
+    }
+  });
 
     function resetAgendaForm() {
       agendaForm.reset();
@@ -1895,22 +1934,22 @@ document.getElementById('khutbah-table-body')
     });
 
     window.editAgenda = (id) => {
-      const item = agendasCache.find((a) => a.id === id);
-      if (!item) return;
-      document.getElementById('agendaId').value = item.id;
-      document.getElementById('agendaTitle').value = item.title;
-      const dt = new Date(item.event_date);
-      const localIso = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-      document.getElementById('agendaDate').value = localIso;
-      document.getElementById('agendaLocation').value = item.location || '';
-      document.getElementById('agendaDesc').value = item.description || '';
+  const item = agendasCache.find((a) => String(a.id) === String(id));
+  if (!item) return;
+  document.getElementById('agendaId').value = item.id;
+  document.getElementById('agendaTitle').value = item.title;
+  const dt = new Date(item.event_date);
+  const localIso = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  document.getElementById('agendaDate').value = localIso;
+  document.getElementById('agendaLocation').value = item.location || '';
+  document.getElementById('agendaDesc').value = item.description || '';
 
-      document.getElementById('agendaFormTitle').textContent = 'Edit Agenda';
-      document.getElementById('agendaSubmitBtn').textContent = 'Perbarui Agenda';
-      agendaCancelBtn.style.display = 'inline-block';
-      articleForm.scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('articleTitle')?.focus();
-    };
-
+  document.getElementById('agendaFormTitle').textContent = 'Edit Agenda';
+  document.getElementById('agendaSubmitBtn').textContent = 'Perbarui Agenda';
+  agendaCancelBtn.style.display = 'inline-block';
+  document.getElementById('agendaForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('agendaTitle')?.focus();
+};
     window.deleteAgenda = async (id, title) => {
       if (!confirm(`Yakin ingin menghapus agenda "${title}"?`)) return;
       const { error } = await supabase.from('agendas').delete().eq('id', id);
@@ -1946,23 +1985,38 @@ document.getElementById('khutbah-table-body')
         return;
       }
 
-      tbody.innerHTML = galleriesCache.map((item) => `
-        <tr>
-          <td><img src="${item.image_url}" alt="${item.title}" class="thumb-img" style="width:64px;height:48px;max-width:64px;object-fit:cover;border-radius:6px;" onerror="this.src='https://placehold.co/80x60?text=Foto'" /></td>
-          <td>
-            <strong>${item.title}</strong><br/>
-            <small style="color:#64748b;">${item.caption || '-'}</small>
-          </td>
-          <td>
-            <div class="action-btns">
-              <button class="btn-sm btn-edit" onclick="editGallery('${item.id}')">Edit</button>
-              <button class="btn-sm btn-del" onclick="deleteGallery('${item.id}', '${item.title.replace(/'/g, "\\'")}')">Hapus</button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = galleriesCache.map((a) => `
+  <tr>
+    <td><img src="${escapeKhutbah(a.image_url)}" alt="${escapeKhutbah(a.title)}" class="thumb-img" style="width:64px;height:48px;max-width:64px;object-fit:cover;border-radius:6px;" onerror="this.src='https://placehold.co/80x60?text=Foto'" /></td>
+    <td>
+      <strong>${escapeKhutbah(a.title)}</strong><br/>
+      <small style="color:#64748b;">${escapeKhutbah(a.caption || '-')}</small>
+    </td>
+    <td>
+      <div class="action-btns">
+        <button type="button" class="btn-sm btn-edit" data-edit-gallery="${escapeKhutbah(a.id)}">Edit</button>
+        <button type="button" class="btn-sm btn-del" data-delete-gallery="${escapeKhutbah(a.id)}">Hapus</button>
+      </div>
+    </td>
+  </tr>
+`).join('');
+    }
+  // Tempel di sini (di luar fungsi):
+  document.getElementById('galleriesTableBody')?.addEventListener('click', (e) => {
+    const editBtn = e.target.closest('[data-edit-gallery]');
+    const delBtn = e.target.closest('[data-delete-gallery]');
+
+    if (editBtn) {
+      const item = galleriesCache.find((a) => String(a.id) === editBtn.dataset.editGallery);
+      if (item) window.editGallery(item.id);
+      return;
     }
 
+    if (delBtn) {
+      const item = galleriesCache.find((a) => String(a.id) === delBtn.dataset.deleteGallery);
+      if (item) window.deleteGallery(item.id, item.title);
+    }
+  });
     function resetGalleryForm() {
       galleryForm.reset();
       document.getElementById('galleryId').value = '';
