@@ -111,10 +111,9 @@ const imgVersion =
 
 const SITE_ORIGIN = "https://masjidsabilurrohman.or.id";
 
-const metaImage =
-  requestedArtikelId && isSupabaseMedia
-    ? `${SITE_ORIGIN}/api/og-image?id=${encodeURIComponent(requestedArtikelId)}${imgVersion ? `&f=${encodeURIComponent(imgVersion)}` : ""}`
-    : rawImageUrl || `${SITE_ORIGIN}/images/mosque-hero.webp`;
+const metaImage = requestedArtikelId
+  ? "https://qpaxokryaffbeoxkuyao.supabase.co/storage/v1/object/public/masjid-media/og-preview/og-preview.jpg"
+  : rawImageUrl || `${SITE_ORIGIN}/images/mosque-hero.webp`;
 ---
 
 <BaseLayout title={metaTitle} description={metaDescription} image={metaImage}>
