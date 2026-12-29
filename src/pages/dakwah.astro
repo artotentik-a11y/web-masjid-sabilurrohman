@@ -94,8 +94,25 @@ const metaDescription = cleanExcerpt(
     sharedArticle?.content
 );
 
+const rawImageUrl = String(sharedArticle?.image_url || "").trim();
+let isSupabaseMedia = false;
+
+try {
+  isSupabaseMedia =
+    Boolean(sbUrl) &&
+    rawImageUrl.startsWith("https://") &&
+    new URL(rawImageUrl).hostname === new URL(sbUrl).hostname;
+} catch {
+  isSupabaseMedia = false;
+}
+
+const imgVersion =
+  rawImageUrl.split(/[?#]/)[0].split("/").pop()?.replace(/[^a-zA-Z0-9._-]/g, "") || "";
+
 const metaImage =
-  String(sharedArticle?.image_url || "").trim() || "/images/mosque-hero.webp";
+  requestedArtikelId && isSupabaseMedia
+    ? `${Astro.url.origin}/api/og-image?id=${encodeURIComponent(requestedArtikelId)}${imgVersion ? `&f=${encodeURIComponent(imgVersion)}` : ""}`
+    : rawImageUrl || "/images/mosque-hero.webp";
 ---
 
 <BaseLayout title={metaTitle} description={metaDescription} image={metaImage}>
