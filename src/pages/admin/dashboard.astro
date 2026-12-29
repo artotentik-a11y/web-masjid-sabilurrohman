@@ -1260,15 +1260,128 @@
         .replace(/\-\-+/g, '-');
     }
 
+// Kompres otomatis gambar ke JPG ringan (< 240 KB) agar aman untuk preview WhatsApp
+    async function compressImageToJpeg(file, options = {}) {
+      const {
+        maxWidth = 1200,
+        maxHeight = 1200,
+        maxBytes = 240 * 1024,
+        initialQuality = 0.84,
+        minQuality = 0.45
+      } = options;
+
+      // Lewati non-gambar, GIF (animasi), dan SVG
+      if (!file || !file.type?.startsWith('image/')) return file;
+      if (file.type === 'image/gif' || file.type === 'image/svg+xml') return file;
+
+      const objectUrl = URL.createObjectURL(file);
+
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+          el.src = objectUrl;
+        });
+
+        const origWidth = img.naturalWidth || img.width;
+        const origHeight = img.naturalHeight || img.height;
+
+        // Jika sudah JPG ringan dan dimensinya pas, pakai langsung
+        if (
+          file.type === 'image/jpeg' &&
+          file.size <= maxBytes &&
+          origWidth <= maxWidth &&
+          origHeight <= maxHeight
+        ) {
+          return file;
+        }
+
+        let width = origWidth;
+        let height = origHeight;
+
+        if (width > maxWidth || height > maxHeight) {
+          const ratio = Math.min(maxWidth / width, maxHeight / height);
+          width = Math.max(1, Math.round(width * ratio));
+          height = Math.max(1, Math.round(height * ratio));
+        }
+
+        const canvas = document.createElement('canvas');
+        const renderAt = (w, h) => {
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return false;
+          // Latar putih agar PNG transparan tidak berubah jadi hitam di JPG
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          return true;
+        };
+
+        if (!renderAt(width, height)) return file;
+
+        const toJpegBlob = (quality) =>
+          new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+
+        let quality = initialQuality;
+        let blob = await toJpegBlob(quality);
+
+        // Turunkan kualitas bertahap sampai di bawah maxBytes
+        while (blob && blob.size > maxBytes && quality > minQuality) {
+          quality = Math.max(minQuality, Number((quality - 0.08).toFixed(2)));
+          blob = await toJpegBlob(quality);
+        }
+
+        // Cadangan: jika masih > maxBytes, kecilkan sisi terpanjang ke 800 px
+        if (blob && blob.size > maxBytes && Math.max(width, height) > 800) {
+          const scale = 800 / Math.max(width, height);
+          if (renderAt(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)))) {
+            blob = await toJpegBlob(0.75);
+          }
+        }
+
+        if (!blob) return file;
+
+        const baseName =
+          (file.name || 'gambar')
+            .replace(/\.[^/.]+$/, '')
+            .replace(/[^a-zA-Z0-9_-]+/g, '-')
+            .replace(/^-+|-+$/g, '') || 'gambar';
+
+        return new File([blob], `${baseName}.jpg`, {
+          type: 'image/jpeg',
+          lastModified: Date.now()
+        });
+      } catch (err) {
+        console.warn('Kompresi gambar dilewati:', err);
+        return file;
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
+    }
+
     // Fungsi Helper Upload Foto ke Bucket Supabase 'masjid-media'
-    async function uploadImageToStorage(file, folder = 'umum') {
-      const ext = file.name.split('.').pop();
+    async function uploadImageToStorage(file, folder = 'umum', { compress = true } = {}) {
+      const uploadFile = compress ? await compressImageToJpeg(file) : file;
+
+      const rawExt =
+        uploadFile.name && uploadFile.name.includes('.')
+          ? uploadFile.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '')
+          : '';
+      const ext = uploadFile.type === 'image/jpeg' ? 'jpg' : (rawExt || 'jpg');
+
       const cleanName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
       const filePath = `${folder}/${cleanName}`;
 
+      const uploadOptions = { cacheControl: '86400', upsert: false };
+      if (uploadFile.type) {
+        uploadOptions.contentType = uploadFile.type;
+      }
+
       const { error: uploadError } = await supabase.storage
         .from('masjid-media')
-        .upload(filePath, file, { cacheControl: '3600', upsert: false });
+        .upload(filePath, uploadFile, uploadOptions);
 
       if (uploadError) {
         throw new Error(uploadError.message);
