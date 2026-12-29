@@ -1,5 +1,4 @@
-﻿
----
+﻿---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { createClient } from "@supabase/supabase-js";
 
@@ -94,6 +93,8 @@ const metaImage =
 <BaseLayout title={metaTitle} description={metaDescription} image={metaImage}>
 
 <style>
+@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..600;1,400..500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+
 /* =====================================================
    DAKWAH & ARTIKEL — MASJID SABILURROHMAN
    Clean responsive design
@@ -107,6 +108,23 @@ const metaImage =
   --dakwah-border: #e2e8f0;
   --dakwah-muted: #64748b;
   --dakwah-bg: #f8fafc;
+}
+
+/* =====================================================
+   READING PROGRESS BAR
+   ===================================================== */
+
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--dakwah-blue), var(--dakwah-orange));
+  z-index: 1000;
+  pointer-events: none;
+  display: none;
+  transition: width 0.08s linear;
 }
 
 /* =====================================================
@@ -196,7 +214,7 @@ const metaImage =
    ===================================================== */
 
 .content-section {
-  padding-top: 1rem;
+  padding-top: 2rem;
   padding-bottom: 4rem;
   background: var(--dakwah-bg);
 }
@@ -425,8 +443,6 @@ const metaImage =
   box-shadow: 0 0 0 2px rgba(29,78,216,.1);
 }
 
-/* Semua foto memiliki ukuran konsisten */
-
 .portal-thumb-box {
   position: relative;
   display: flex;
@@ -463,8 +479,6 @@ const metaImage =
   line-height: 1.5;
   text-align: center;
 }
-
-/* Isi kartu */
 
 .portal-news-body {
   display: flex;
@@ -654,16 +668,28 @@ const metaImage =
 }
 
 /* =====================================================
-   PEMBACA ARTIKEL
+   PEMBACA ARTIKEL — EDITORIAL PROFESIONAL
    ===================================================== */
 
+#readerSectionWrapper {
+  scroll-margin-top: 1.5rem;
+}
+
 .article-reader-card {
-  padding: clamp(1.2rem, 3vw, 2.4rem);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.25rem) clamp(1.25rem, 4vw, 2.75rem);
   border: 1px solid var(--dakwah-border);
   border-top: 5px solid var(--dakwah-orange);
-  border-radius: 18px;
+  border-radius: 20px;
   background: #fff;
-  box-shadow: 0 12px 35px rgba(15,23,42,.07);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+}
+
+/* Satu kolom editorial agar judul, meta, foto, tombol bagikan, & isi sejajar kiri */
+.article-editorial-col {
+  max-width: 720px;
+  margin: 0 auto;
 }
 
 .article-reader-top {
@@ -672,7 +698,7 @@ const metaImage =
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .8rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.4rem;
 }
 
 .article-breadcrumb {
@@ -694,13 +720,32 @@ const metaImage =
   text-decoration: underline;
 }
 
+.article-close-btn {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  padding: .42rem .85rem;
+  border-radius: 8px;
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.article-close-btn:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
 .article-headline {
-  margin: 0 0 1rem;
+  margin: 0 0 1.1rem;
   color: var(--dakwah-dark);
   font-family: "El Messiri", serif;
-  font-size: clamp(1.7rem, 3.5vw, 2.65rem);
-  font-weight: 800;
-  line-height: 1.3;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .article-meta-bar {
@@ -708,43 +753,81 @@ const metaImage =
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: .8rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1.3rem;
+  gap: .85rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.6rem;
   border-bottom: 1px solid var(--dakwah-border);
   color: #475569;
-  font-size: .82rem;
+  font-size: .84rem;
 }
 
 .article-meta-left {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: .5rem;
+  gap: .45rem .55rem;
+}
+
+.article-meta-left strong {
+  color: #0f172a;
+}
+
+.reader-read-time {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.article-meta-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.reader-font-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.font-size-btn {
+  border: 0;
+  background: transparent;
+  color: #475569;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: .74rem;
+  font-weight: 700;
+  padding: .28rem .5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1;
+  transition: background .15s ease, color .15s ease;
+}
+
+.font-size-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.font-size-btn.active {
+  background: #fff;
+  color: var(--dakwah-blue);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
 }
 
 .article-hero-img {
   display: block;
   width: 100%;
-  max-height: 500px;
-  margin-bottom: 1.4rem;
-  border-radius: 13px;
+  max-height: 460px;
+  margin: 0 0 1.5rem;
+  border-radius: 14px;
   background: #f1f5f9;
   object-fit: cover;
   object-position: center;
-}
-
-.article-content-body {
-  max-width: 790px;
-  margin: 0 auto;
-  color: #334155;
-  font-size: 1rem;
-  line-height: 1.95;
-  white-space: pre-line;
-}
-
-.article-content-body p {
-  margin: 0 0 1.25rem;
 }
 
 /* =====================================================
@@ -756,8 +839,8 @@ const metaImage =
   align-items: center;
   flex-wrap: wrap;
   gap: .55rem;
-  padding: .9rem 0;
-  margin-bottom: 1.3rem;
+  padding: .95rem 0;
+  margin: 0 0 2rem;
   border-top: 1px solid var(--dakwah-border);
   border-bottom: 1px solid var(--dakwah-border);
 }
@@ -767,9 +850,9 @@ const metaImage =
   align-items: center;
   justify-content: center;
   gap: .4rem;
-  padding: .6rem .9rem;
+  padding: .55rem .9rem;
   border: 0;
-  border-radius: 7px;
+  border-radius: 8px;
   color: #fff;
   font-size: .8rem;
   font-weight: 700;
@@ -780,23 +863,210 @@ const metaImage =
 
 .share-btn:hover {
   transform: translateY(-2px);
-  opacity: .9;
+  opacity: .92;
 }
 
-.share-fb {
-  background: #15549a;
+.share-fb { background: #15549a; }
+.share-tw { background: #1e6fc4; }
+.share-wa { background: #ea580c; }
+.share-copy { background: #0d3b6e; }
+
+/* =====================================================
+   TIPOGRAFI ISI ARTIKEL (GLOBAL UNTUK ELEMEN DINAMIS JS)
+   ===================================================== */
+
+.article-content-body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: clamp(1.03rem, 0.99rem + 0.2vw, 1.125rem);
+  line-height: 1.88;
+  color: #1e293b;
+  letter-spacing: -0.005em;
+  overflow-wrap: break-word;
+  text-align: left;
 }
 
-.share-tw {
-  background: #1e6fc4;
+.article-content-body[data-font-scale="sm"] {
+  font-size: 0.96rem;
+  line-height: 1.8;
 }
 
-.share-wa {
-  background: #ea580c;
+.article-content-body[data-font-scale="lg"] {
+  font-size: 1.24rem;
+  line-height: 1.92;
 }
 
-.share-copy {
-  background: #0d3b6e;
+:global(.article-content-body p) {
+  margin: 0 0 1.45em;
+  line-height: inherit;
+}
+
+:global(.article-content-body p:last-child) {
+  margin-bottom: 0;
+}
+
+/* Drop cap halus untuk paragraf pembuka artikel dakwah */
+:global(.article-content-body p.has-dropcap::first-letter) {
+  float: left;
+  font-family: "Lora", Georgia, serif;
+  font-size: 3.45rem;
+  line-height: 0.84;
+  font-weight: 600;
+  color: #1d4ed8;
+  padding: 0.28rem 0.6rem 0.05rem 0;
+}
+
+:global(.article-content-body h2) {
+  font-family: "El Messiri", "Montserrat", sans-serif;
+  font-size: 1.55em;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #0f2f55;
+  margin: 2em 0 0.65em;
+}
+
+:global(.article-content-body h3),
+:global(.article-content-body h4) {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.18em;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1e3a8a;
+  margin: 1.75em 0 0.6em;
+}
+
+:global(.article-content-body .khutbah-section-label) {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.05em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f2f55;
+  border-bottom: 2px solid #bfdbfe;
+  padding-bottom: 0.35rem;
+  margin: 2em 0 1em;
+}
+
+:global(.article-content-body blockquote) {
+  margin: 1.85em 0;
+  padding: 1.2rem 1.5rem;
+  background: #f0f6ff;
+  border-left: 4px solid #1d4ed8;
+  border-radius: 0 12px 12px 0;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.06em;
+  font-style: italic;
+  line-height: 1.8;
+  color: #1e3a8a;
+}
+
+:global(.article-content-body blockquote p) {
+  margin: 0 0 0.65em;
+}
+
+:global(.article-content-body blockquote p:last-child) {
+  margin-bottom: 0;
+}
+
+:global(.article-content-body ul),
+:global(.article-content-body ol) {
+  margin: 0 0 1.5em;
+  padding-left: 1.45rem;
+}
+
+:global(.article-content-body li) {
+  margin-bottom: 0.55em;
+  padding-left: 0.25rem;
+}
+
+:global(.article-content-body strong),
+:global(.article-content-body b) {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+:global(.article-content-body em),
+:global(.article-content-body i) {
+  font-style: italic;
+}
+
+:global(.article-content-body a) {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:global(.article-content-body a:hover) {
+  color: #ea580c;
+}
+
+:global(.article-content-body img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.75rem auto;
+  border-radius: 12px;
+}
+
+:global(.article-content-body hr) {
+  border: 0;
+  height: 1px;
+  background: #e2e8f0;
+  margin: 2.2rem 0;
+}
+
+:global(.article-content-body table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6em 0;
+  font-size: 0.9em;
+  overflow-x: auto;
+  display: block;
+}
+
+:global(.article-content-body th),
+:global(.article-content-body td) {
+  border: 1px solid #cbd5e1;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+}
+
+:global(.article-content-body th) {
+  background: #eff6ff;
+  color: #0f2f55;
+  font-weight: 700;
+}
+
+:global(.article-content-body .arab-block) {
+  font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
+  font-size: 1.65em;
+  line-height: 2.25;
+  color: #0f172a;
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: right;
+  margin: 1.25em 0;
+  padding: 0.6rem 1rem;
+  background: #f8fafc;
+  border-right: 3px solid #1d4ed8;
+  border-radius: 8px 0 0 8px;
+}
+
+.article-reader-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--dakwah-border);
+}
+
+.article-reader-footer p {
+  margin: 0;
+  font-size: .88rem;
+  color: #475569;
+  font-weight: 600;
 }
 
 /* =====================================================
@@ -978,13 +1248,14 @@ const metaImage =
 
 #articleModal > div {
   border-radius: 16px !important;
-  padding: clamp(1.2rem, 4vw, 2rem) !important;
+  padding: clamp(1.35rem, 4vw, 2.5rem) !important;
 }
 
 #modalTitle {
   color: var(--dakwah-dark);
   font-family: "El Messiri", serif;
-  line-height: 1.35;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
 /* =====================================================
@@ -1176,8 +1447,8 @@ const metaImage =
   }
 
   .article-reader-card {
-    padding: 1rem;
-    border-radius: 13px;
+    padding: 1.25rem 1.05rem 1.6rem;
+    border-radius: 14px;
   }
 
   .article-headline {
@@ -1186,21 +1457,30 @@ const metaImage =
 
   .article-meta-bar {
     align-items: flex-start;
-    font-size: .75rem;
+    font-size: .78rem;
   }
 
   .article-content-body {
-    font-size: .94rem;
-    line-height: 1.85;
+    font-size: 1rem;
+    line-height: 1.82;
+  }
+
+  :global(.article-content-body blockquote) {
+    padding: 1rem 1.15rem;
+  }
+
+  :global(.article-content-body p.has-dropcap::first-letter) {
+    font-size: 2.95rem;
   }
 
   .share-strip {
     gap: .4rem;
+    margin-bottom: 1.5rem;
   }
 
   .share-btn {
-    padding: .5rem .65rem;
-    font-size: .72rem;
+    padding: .5rem .7rem;
+    font-size: .74rem;
   }
 
   #video-youtube-masjid {
@@ -1248,7 +1528,7 @@ const metaImage =
 
   .share-btn {
     padding: .45rem .55rem;
-    font-size: .67rem;
+    font-size: .68rem;
   }
 }
 
@@ -1258,7 +1538,9 @@ const metaImage =
 
 .portal-news-card:focus-within,
 .salman-yt-item:focus-visible,
-.share-btn:focus-visible {
+.share-btn:focus-visible,
+.font-size-btn:focus-visible,
+.article-close-btn:focus-visible {
   outline: 2px solid var(--dakwah-blue);
   outline-offset: 3px;
 }
@@ -1274,16 +1556,12 @@ const metaImage =
   }
 }
 
-
-
 /* =====================================================
    DESKTOP REFINEMENT - FINAL
    3 KOLOM, FOTO SERAGAM, KARTU PROPORSIONAL
    ===================================================== */
 
 @media (min-width: 821px) {
-
-  /* GRID ARTIKEL: 3 KOLOM */
   #articlesContainer,
   #externalNewsContainer,
   #khutbahContainer {
@@ -1294,7 +1572,6 @@ const metaImage =
     width: 100% !important;
   }
 
-  /* KARTU */
   .portal-news-card {
     display: flex !important;
     flex-direction: column !important;
@@ -1305,7 +1582,6 @@ const metaImage =
     border-radius: 13px !important;
   }
 
-  /* KOTAK FOTO: UKURAN SELALU SAMA */
   #articlesContainer .portal-thumb-box,
   #externalNewsContainer .portal-thumb-box,
   #khutbahContainer .portal-thumb-box {
@@ -1320,7 +1596,6 @@ const metaImage =
     border-radius: 9px !important;
   }
 
-  /* FOTO MEMENUHI KOTAK */
   #articlesContainer .portal-thumb-box img,
   #externalNewsContainer .portal-thumb-box img,
   #khutbahContainer .portal-thumb-box img {
@@ -1335,7 +1610,6 @@ const metaImage =
     object-position: center !important;
   }
 
-  /* ISI KARTU */
   .portal-news-body {
     display: flex !important;
     flex: 1 1 auto !important;
@@ -1344,7 +1618,6 @@ const metaImage =
     padding: 11px 2px 2px !important;
   }
 
-  /* KATEGORI DAN TANGGAL */
   .portal-news-meta {
     display: flex !important;
     flex-wrap: wrap !important;
@@ -1362,7 +1635,6 @@ const metaImage =
     font-size: 0.69rem !important;
   }
 
-  /* JUDUL */
   .portal-news-title {
     font-size: 0.91rem !important;
     line-height: 1.5 !important;
@@ -1373,24 +1645,17 @@ const metaImage =
     overflow: hidden !important;
   }
 
-  /* RINGKASAN */
   .portal-news-excerpt {
     font-size: 0.76rem !important;
     line-height: 1.65 !important;
     margin-bottom: 10px !important;
   }
 
-  /* TOMBOL BACA */
   .portal-news-actions {
     margin-top: auto !important;
     padding-top: 8px !important;
   }
 }
-
-/* =====================================================
-   END DESKTOP REFINEMENT
-   ===================================================== */
-
 
 /* FIX GLOBAL UNTUK FOTO ARTIKEL DINAMIS ASTRO */
 
@@ -1421,9 +1686,9 @@ const metaImage =
   object-fit: cover !important;
   object-position: center center !important;
 }
-
 </style>
 
+<div id="readingProgressBar" class="reading-progress-bar" aria-hidden="true"></div>
 
 <!-- =====================================
      HERO
@@ -1450,102 +1715,122 @@ const metaImage =
   <div
     class="container"
     id="readerSectionWrapper"
-    style="display:none;margin-bottom:2rem;"
+    style="display:none;margin-bottom:2.5rem;"
   >
     <article id="featuredArticleView" class="article-reader-card">
+      <div class="article-editorial-col">
 
-      <div class="article-reader-top">
-        <nav class="article-breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Beranda</a>
-          <span>›</span>
-          <a href="/dakwah" id="breadcrumbDakwahLink">
-            Dakwah &amp; Artikel
-          </a>
-          <span id="readerBreadcrumbCategory">› Publikasi</span>
-        </nav>
+        <div class="article-reader-top">
+          <nav class="article-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Beranda</a>
+            <span>›</span>
+            <a href="/dakwah" id="breadcrumbDakwahLink">
+              Dakwah &amp; Artikel
+            </a>
+            <span id="readerBreadcrumbCategory">› Publikasi</span>
+          </nav>
 
-        <button
-          type="button"
-          id="closeArticleReaderBtn"
-          style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:.4rem .8rem;border-radius:7px;font-size:.82rem;font-weight:700;cursor:pointer;"
-        >
-          ← Tutup artikel
-        </button>
-      </div>
-
-      <h2 id="readerTitle" class="article-headline"></h2>
-
-      <div class="article-meta-bar">
-        <div class="article-meta-left">
-          <span>oleh <strong id="readerAuthor">Takmir Masjid</strong></span>
-          <span>—</span>
-          <span id="readerDate"></span>
-          <span
-            id="readerCategoryBadge"
-            class="unit-tag"
-            style="margin-left:.25rem;"
-          >Dakwah</span>
+          <button
+            type="button"
+            id="closeArticleReaderBtn"
+            class="article-close-btn"
+          >
+            ← Tutup artikel
+          </button>
         </div>
 
-        <button
-          type="button"
-          id="openFullModalBtn"
-          class="text-link"
-          style="background:none;border:none;cursor:pointer;padding:0;font-weight:700;"
-        >
-          Mode baca pop-up ↗
-        </button>
+        <h2 id="readerTitle" class="article-headline"></h2>
+
+        <div class="article-meta-bar">
+          <div class="article-meta-left">
+            <span>oleh <strong id="readerAuthor">Takmir Masjid</strong></span>
+            <span>·</span>
+            <span id="readerDate"></span>
+            <span id="readerReadTime" class="reader-read-time"></span>
+            <span
+              id="readerCategoryBadge"
+              class="unit-tag"
+              style="margin-left:.2rem;"
+            >Dakwah</span>
+          </div>
+
+          <div class="article-meta-actions">
+            <div class="reader-font-controls" role="group" aria-label="Ukuran huruf">
+              <button type="button" class="font-size-btn" data-scale="sm" title="Huruf lebih kecil">A-</button>
+              <button type="button" class="font-size-btn active" data-scale="md" title="Huruf standar">A</button>
+              <button type="button" class="font-size-btn" data-scale="lg" title="Huruf lebih besar">A+</button>
+            </div>
+
+            <button
+              type="button"
+              id="openFullModalBtn"
+              class="text-link"
+              style="background:none;border:none;cursor:pointer;padding:0;font-weight:700;font-size:.82rem;"
+            >
+              Mode pop-up ↗
+            </button>
+          </div>
+        </div>
+
+        <img
+          id="readerImage"
+          src=""
+          alt="Foto artikel"
+          class="article-hero-img"
+          style="display:none;"
+        />
+
+        <div class="share-strip" aria-label="Bagikan artikel">
+          <a
+            id="shareFbLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn share-fb"
+          >f Facebook</a>
+
+          <a
+            id="shareTwLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn share-tw"
+          >X Bagikan</a>
+
+          <a
+            id="shareWaLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="share-btn share-wa"
+          >WhatsApp</a>
+
+          <button
+            type="button"
+            id="copyShareLinkBtn"
+            class="share-btn share-copy"
+          >Salin Tautan</button>
+
+          <span
+            id="copyFeedback"
+            style="font-size:.82rem;color:#15803d;font-weight:600;"
+          ></span>
+        </div>
+
+        <div id="readerBody" class="article-content-body" data-font-scale="md"></div>
+
+        <div class="article-reader-footer">
+          <p>Semoga bermanfaat. Bagikan tulisan ini kepada keluarga &amp; jamaah.</p>
+          <button
+            type="button"
+            id="closeArticleReaderBottomBtn"
+            class="article-close-btn"
+          >
+            ← Kembali ke daftar artikel
+          </button>
+        </div>
+
       </div>
-
-      <img
-        id="readerImage"
-        src=""
-        alt="Foto artikel"
-        class="article-hero-img"
-        style="display:none;"
-      />
-
-      <div class="share-strip" aria-label="Bagikan artikel">
-
-        <a
-          id="shareFbLink"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="share-btn share-fb"
-        >f Facebook</a>
-
-        <a
-          id="shareTwLink"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="share-btn share-tw"
-        >X Bagikan</a>
-
-        <a
-          id="shareWaLink"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="share-btn share-wa"
-        >WhatsApp</a>
-
-        <button
-          type="button"
-          id="copyShareLinkBtn"
-          class="share-btn share-copy"
-        >Salin Tautan</button>
-
-        <span
-          id="copyFeedback"
-          style="font-size:.82rem;color:#15803d;font-weight:600;"
-        ></span>
-
-      </div>
-
-      <div id="readerBody" class="article-content-body"></div>
-
     </article>
   </div>
 
@@ -1646,9 +1931,9 @@ const metaImage =
         <h2>Berita Muhammadiyah</h2>
 
         <p>
-  Mengikuti perkembangan dakwah, pendidikan, pemikiran,
-  dan gerakan Muhammadiyah dari berbagai sumber terpercaya.
-</p>
+          Mengikuti perkembangan dakwah, pendidikan, pemikiran,
+          dan gerakan Muhammadiyah dari berbagai sumber terpercaya.
+        </p>
       </div>
 
       <a
@@ -1780,37 +2065,37 @@ const metaImage =
   style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.7);z-index:999;align-items:center;justify-content:center;padding:1rem;"
 >
   <div
-    style="background:#fff;max-width:760px;width:100%;max-height:88vh;overflow-y:auto;border-radius:12px;padding:2rem;position:relative;box-shadow:0 20px 25px -5px rgba(0,0,0,.2);"
+    style="background:#fff;max-width:780px;width:100%;max-height:90vh;overflow-y:auto;border-radius:16px;position:relative;box-shadow:0 20px 35px -5px rgba(0,0,0,.22);"
   >
 
     <button
       id="closeArticleModal"
-      style="float:right;background:#fee2e2;color:#dc2626;border:none;padding:.4rem .85rem;border-radius:6px;font-weight:700;cursor:pointer;"
+      type="button"
+      style="float:right;background:#fee2e2;color:#dc2626;border:none;padding:.45rem .9rem;border-radius:8px;font-weight:700;cursor:pointer;"
     >
       Tutup ✕
     </button>
 
     <span class="unit-tag" id="modalAuthor">Pemateri</span>
 
-    <h2 id="modalTitle" style="margin:.75rem 0 1rem;font-size:1.55rem;"></h2>
+    <h2 id="modalTitle" style="margin:.85rem 0 1.25rem;font-size:clamp(1.45rem, 3vw, 1.9rem);"></h2>
 
     <img
       id="modalImage"
       src=""
       alt="Foto artikel"
-      style="display:none;width:100%;max-height:360px;object-fit:cover;border-radius:10px;margin-bottom:1.25rem;"
+      style="display:none;width:100%;max-height:380px;object-fit:cover;border-radius:12px;margin-bottom:1.5rem;"
     />
 
     <div
       id="modalBody"
-      style="white-space:pre-line;line-height:1.8;color:#334155;"
+      class="article-content-body"
+      data-font-scale="md"
     ></div>
 
   </div>
 </div>
 
-
-<script src="https://cdn.tiny.cloud/1/ovnq13hp4kscfvdd966x8igydsv2gd6wk8zivdm8gyyj4ei9/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
 
 <script>
   import { supabase } from "../lib/supabase.js";
@@ -1828,6 +2113,8 @@ let activeArticle: any = null;
 
 const modal = document.getElementById("articleModal");
 const readerSectionWrapper = document.getElementById("readerSectionWrapper");
+const featuredArticleView = document.getElementById("featuredArticleView");
+const progressBar = document.getElementById("readingProgressBar");
 
 
 /* =====================================
@@ -1853,6 +2140,26 @@ function getPlainText(value: unknown): string {
   return parsed.body.textContent || "";
 }
 
+function estimateReadingTime(raw: unknown): string {
+  const plain = getPlainText(raw).replace(/\s+/g, " ").trim();
+  const words = plain ? plain.split(" ").length : 0;
+  return `${Math.max(1, Math.ceil(words / 200))} menit baca`;
+}
+
+function formatIndonesianDate(raw: unknown, fallback?: unknown): string {
+  const fmt = (val: unknown): string => {
+    const s = String(val || "").trim();
+    if (!s || s === "-") return "";
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const d = m
+      ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
+      : new Date(s);
+    if (Number.isNaN(d.getTime())) return s;
+    return d.toLocaleDateString("id-ID", { dateStyle: "long" });
+  };
+  return fmt(raw) || fmt(fallback) || "";
+}
+
 function getSafeExternalUrl(value: unknown): string {
   try {
     const url = new URL(String(value || ""));
@@ -1865,6 +2172,349 @@ function getSafeExternalUrl(value: unknown): string {
   }
 
   return "";
+}
+
+function cleanRichStyle(rawStyle: string): string {
+  const allowed = new Set([
+    "text-align",
+    "padding-left",
+    "padding-right",
+    "margin-left",
+    "margin-right",
+    "text-decoration",
+    "font-weight",
+    "font-style",
+    "list-style-type",
+    "direction"
+  ]);
+  const out: string[] = [];
+  rawStyle.split(";").forEach((part) => {
+    const i = part.indexOf(":");
+    if (i === -1) return;
+    const k = part.slice(0, i).trim().toLowerCase();
+    const v = part.slice(i + 1).trim();
+    if (!allowed.has(k) || !v) return;
+    if (/url\s*\(|expression\s*\(|javascript:|behavior:/i.test(v)) return;
+    if (!/^[a-zA-Z0-9\s.%-]+$/.test(v)) return;
+    out.push(`${k}: ${v}`);
+  });
+  return out.join("; ");
+}
+
+function splitLongPlainBlock(block: string, maxChars = 360): string[] {
+  const clean = block.trim();
+  if (clean.length <= maxChars) return [clean];
+
+  // Lindungi singkatan & angka desimal agar tidak terpotong di tengah kalimat
+  const protectedBlock = clean
+    .replace(
+      /\b(QS|HR|No|Hj|H|Drs|Dr|Prof|Ust|KH|M|saw|swt|ra|dkk|dll|dst|hal|hlm)\./gi,
+      "$1\u0000"
+    )
+    .replace(/(\d)\.(\d)/g, "$1\u0000$2");
+
+  const rawSentences = protectedBlock.match(/[^.!?]+[.!?]+["”’')\]]*\s*/g);
+  if (!rawSentences || rawSentences.length <= 2) {
+    return [clean];
+  }
+
+  const joinedLen = rawSentences.join("").length;
+  const sentences = rawSentences.map((s) => s.replace(/\u0000/g, ".").trim());
+  if (joinedLen < protectedBlock.length) {
+    const tail = protectedBlock.slice(joinedLen).replace(/\u0000/g, ".").trim();
+    if (tail) sentences.push(tail);
+  }
+
+  const chunks: string[] = [];
+  let current: string[] = [];
+  let currentLen = 0;
+
+  for (const s of sentences) {
+    current.push(s);
+    currentLen += s.length;
+    if (current.length >= 3 || (current.length >= 2 && currentLen >= 250)) {
+      chunks.push(current.join(" "));
+      current = [];
+      currentLen = 0;
+    }
+  }
+
+  if (current.length > 0) {
+    chunks.push(current.join(" "));
+  }
+
+  return chunks;
+}
+
+function splitParagraphOnDoubleBr(p: HTMLElement): HTMLElement[] {
+  if (!p.querySelector("br")) return [p];
+  const html = p.innerHTML;
+  if (!/(?:<br\s*\/?>\s*){2,}/i.test(html)) return [p];
+  const parts = html
+    .split(/(?:<br\s*\/?>\s*){2,}/i)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts.length <= 1) return [p];
+  return parts.map((part) => {
+    const newP = document.createElement("p");
+    const st = p.getAttribute("style");
+    if (st) newP.setAttribute("style", st);
+    newP.innerHTML = part;
+    return newP;
+  });
+}
+
+function toSafeRichHtml(
+  rawContent: unknown,
+  judul: unknown,
+  options: { forReader?: boolean; stripDuplicateTitle?: boolean } = {}
+): string {
+  const { forReader = true, stripDuplicateTitle = true } = options;
+  const input = String(rawContent || "").trim();
+  if (!input) return "";
+
+  let safeHtml = "";
+
+  if (!/<(p|h[1-6]|div|blockquote|ul|ol|table|figure|br)\b/i.test(input)) {
+    const normalized = input.replace(/\r\n/g, "\n");
+    let blocks = normalized
+      .split(/\n{2,}/)
+      .map((b) => b.trim())
+      .filter(Boolean);
+
+    if (blocks.length === 1 && normalized.includes("\n")) {
+      blocks = normalized
+        .split(/\n+/)
+        .map((b) => b.trim())
+        .filter(Boolean);
+    }
+
+    const finalBlocks: string[] = [];
+    for (const block of blocks) {
+      if (block.includes("\n")) {
+        finalBlocks.push(block);
+      } else {
+        finalBlocks.push(...splitLongPlainBlock(block));
+      }
+    }
+
+    safeHtml = finalBlocks
+      .map((b) => `<p>${escapeHtml(b).replace(/\n/g, "<br>")}</p>`)
+      .join("");
+  } else {
+    const allowedTags = new Set([
+      "P", "BR", "STRONG", "B", "EM", "I", "U", "S", "DEL", "INS",
+      "SUB", "SUP", "H1", "H2", "H3", "H4", "H5", "H6",
+      "UL", "OL", "LI", "BLOCKQUOTE", "HR", "DIV", "SPAN",
+      "TABLE", "THEAD", "TBODY", "TFOOT", "TR", "TH", "TD",
+      "A", "FIGCAPTION", ...(forReader ? ["IMG", "FIGURE"] : [])
+    ]);
+    const dropTags = new Set([
+      "SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "NOSCRIPT", "SVG", "MATH"
+    ]);
+
+    const parsed = new DOMParser().parseFromString(input, "text/html");
+
+    const walk = (node: Node): Node | null => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        return document.createTextNode(node.textContent || "");
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return null;
+
+      const el = node as HTMLElement;
+      const tag = el.tagName.toUpperCase();
+      if (dropTags.has(tag)) return null;
+
+      if (!allowedTags.has(tag)) {
+        const frag = document.createDocumentFragment();
+        Array.from(el.childNodes).forEach((c) => {
+          const res = walk(c);
+          if (res) frag.appendChild(res);
+        });
+        return frag;
+      }
+
+      const outEl = document.createElement(tag.toLowerCase());
+
+      if (tag === "IMG") {
+        const rawSrc = el.getAttribute("src") || "";
+        try {
+          const u = new URL(rawSrc, window.location.origin);
+          if (!["http:", "https:"].includes(u.protocol)) return null;
+          outEl.setAttribute("src", u.href);
+          outEl.setAttribute("alt", el.getAttribute("alt") || "Ilustrasi artikel");
+          outEl.setAttribute("loading", "lazy");
+        } catch {
+          return null;
+        }
+        return outEl;
+      }
+
+      const s = el.getAttribute("style");
+      if (s) {
+        const cs = cleanRichStyle(s);
+        if (cs) outEl.setAttribute("style", cs);
+      }
+
+      const align = (el.getAttribute("align") || "").toLowerCase();
+      if (
+        ["left", "right", "center", "justify"].includes(align) &&
+        !outEl.style.textAlign
+      ) {
+        outEl.style.textAlign = align;
+      }
+
+      const dir = (el.getAttribute("dir") || "").toLowerCase();
+      if (["ltr", "rtl", "auto"].includes(dir)) {
+        outEl.setAttribute("dir", dir);
+      }
+
+      if (tag === "A") {
+        const href = el.getAttribute("href") || "";
+        try {
+          const u = new URL(href, window.location.origin);
+          if (["http:", "https:", "mailto:"].includes(u.protocol)) {
+            outEl.setAttribute("href", u.href);
+            if (forReader && u.origin !== window.location.origin) {
+              outEl.setAttribute("target", "_blank");
+              outEl.setAttribute("rel", "noopener noreferrer");
+            }
+          }
+        } catch {
+          // Abaikan URL tidak valid
+        }
+      }
+
+      if (tag === "TH" || tag === "TD") {
+        const cs = Number(el.getAttribute("colspan"));
+        const rs = Number(el.getAttribute("rowspan"));
+        if (Number.isInteger(cs) && cs > 1) outEl.setAttribute("colspan", String(cs));
+        if (Number.isInteger(rs) && rs > 1) outEl.setAttribute("rowspan", String(rs));
+      }
+
+      Array.from(el.childNodes).forEach((c) => {
+        const res = walk(c);
+        if (res) outEl.appendChild(res);
+      });
+      return outEl;
+    };
+
+    const box = document.createElement("div");
+    Array.from(parsed.body.childNodes).forEach((c) => {
+      const res = walk(c);
+      if (res) box.appendChild(res);
+    });
+    safeHtml = box.innerHTML;
+  }
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = safeHtml;
+
+  // Pecah paragraf yang memakai <br><br> menjadi paragraf terpisah
+  Array.from(wrap.querySelectorAll("p")).forEach((p) => {
+    const pieces = splitParagraphOnDoubleBr(p);
+    if (pieces.length > 1) {
+      p.replaceWith(...pieces);
+    }
+  });
+
+  // Pecah <p> teks polos yang terlalu panjang (lebih nyaman dibaca)
+  if (forReader) {
+    Array.from(wrap.querySelectorAll("p")).forEach((p) => {
+      if (p.parentElement?.tagName === "BLOCKQUOTE") return;
+      if (p.children.length > 0) return;
+      const text = (p.textContent || "").trim();
+      if (text.length <= 360) return;
+      const chunks = splitLongPlainBlock(text);
+      if (chunks.length > 1) {
+        const newNodes = chunks.map((chunk) => {
+          const np = document.createElement("p");
+          const st = p.getAttribute("style");
+          if (st) np.setAttribute("style", st);
+          np.textContent = chunk;
+          return np;
+        });
+        p.replaceWith(...newNodes);
+      }
+    });
+  }
+
+  const isEmpty = (el: Element) =>
+    (el.textContent || "").replace(/\u00a0/g, " ").trim() === "" &&
+    !el.querySelector("hr, table, img");
+
+  wrap.querySelectorAll("p").forEach((p) => {
+    if (isEmpty(p)) p.remove();
+  });
+
+  while (wrap.firstElementChild && isEmpty(wrap.firstElementChild)) {
+    wrap.firstElementChild.remove();
+  }
+
+  if (stripDuplicateTitle) {
+    const norm = (str: string) =>
+      str
+        .replace(/\u00a0/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase()
+        .replace(/[.:;,\-]+$/, "");
+
+    const first = wrap.firstElementChild;
+    if (first && norm(first.textContent || "") === norm(String(judul || ""))) {
+      first.remove();
+    }
+  }
+
+  const secRegex =
+    /^(khutbah\s+(pertama|kedua|i|ii|1|2|ula|tsaniyah)|doa\s+penutup)\s*:?$/i;
+  const arabRegex =
+    /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+  const latRegex = /[a-zA-Z]/g;
+
+  wrap
+    .querySelectorAll<HTMLElement>(
+      "p, div, blockquote, li, h1, h2, h3, h4, h5, h6"
+    )
+    .forEach((el) => {
+      if (el.querySelector("p, div, blockquote, ul, ol, table")) return;
+      const txt = (el.textContent || "").trim();
+      if (!txt) return;
+
+      if (
+        ["P", "H1", "H2", "H3", "H4"].includes(el.tagName) &&
+        secRegex.test(txt)
+      ) {
+        el.classList.add("khutbah-section-label");
+        return;
+      }
+
+      const aCount = (txt.match(arabRegex) || []).length;
+      const lCount = (txt.match(latRegex) || []).length;
+      if (aCount > 0 && aCount >= lCount) {
+        el.style.removeProperty("direction");
+        el.setAttribute("dir", "rtl");
+        el.classList.add("arab-block");
+      }
+    });
+
+  return wrap.innerHTML;
+}
+
+function applyDropCapIfAppropriate(container: HTMLElement, categoryLabel: string) {
+  const firstP = container.querySelector<HTMLElement>(":scope > p");
+  if (!firstP) return;
+  if (
+    firstP.classList.contains("arab-block") ||
+    firstP.classList.contains("khutbah-section-label") ||
+    categoryLabel.toLowerCase().includes("khutbah")
+  ) {
+    return;
+  }
+  const txt = (firstP.textContent || "").trim();
+  if (txt.length >= 100 && /^[A-Za-zÀ-ÿ]/.test(txt)) {
+    firstP.classList.add("has-dropcap");
+  }
 }
 
 function isPublishedRow(row: any): boolean {
@@ -1888,43 +2538,61 @@ function isPublishedRow(row: any): boolean {
 
 
 /* =====================================
+   READING PROGRESS & UKURAN HURUF
+   ===================================== */
+
+function updateReadingProgress() {
+  if (!progressBar || !readerSectionWrapper || !featuredArticleView) return;
+  if (readerSectionWrapper.style.display === "none") {
+    progressBar.style.display = "none";
+    progressBar.style.width = "0%";
+    return;
+  }
+  progressBar.style.display = "block";
+  const rect = featuredArticleView.getBoundingClientRect();
+  const scrollable = Math.max(1, rect.height - window.innerHeight * 0.65);
+  const progress = Math.min(100, Math.max(0, (-rect.top / scrollable) * 100));
+  progressBar.style.width = `${progress.toFixed(1)}%`;
+}
+
+window.addEventListener("scroll", updateReadingProgress, { passive: true });
+window.addEventListener("resize", updateReadingProgress, { passive: true });
+
+document.querySelectorAll<HTMLButtonElement>(".font-size-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const scale = btn.dataset.scale || "md";
+    const rBody = document.getElementById("readerBody");
+    if (rBody) rBody.setAttribute("data-font-scale", scale);
+    document.querySelectorAll(".font-size-btn").forEach((b) => {
+      b.classList.toggle("active", b === btn);
+    });
+    updateReadingProgress();
+  });
+});
+
+
+/* =====================================
    KLASIFIKASI BERITA EKSTERNAL
    ===================================== */
 
 function isExternalNews(item: any): boolean {
-
-  const type = String(item.news_type || "")
-    .toLowerCase()
-    .trim();
-
-  const scope = String(item.scope || "")
-    .toLowerCase()
-    .trim();
-
+  const type = String(item.news_type || "").toLowerCase().trim();
+  const scope = String(item.scope || "").toLowerCase().trim();
   const sourceUrl = String(item.source_url || "").trim();
   const sourceName = String(item.source_name || "").trim();
 
-  // Berita yang ditandai sebagai eksternal.
   if (
-    [
-      "external",
-      "eksternal",
-      "muhammadiyah",
-      "berita_muhammadiyah"
-    ].includes(type)
+    ["external", "eksternal", "muhammadiyah", "berita_muhammadiyah"].includes(
+      type
+    )
   ) {
     return true;
   }
 
-  // Artikel dari sumber website luar.
   if (sourceUrl) {
     try {
       const hostname = new URL(sourceUrl).hostname.toLowerCase();
-
-      if (
-        hostname &&
-        !hostname.endsWith("masjidsabilurrohman.or.id")
-      ) {
+      if (hostname && !hostname.endsWith("masjidsabilurrohman.or.id")) {
         return true;
       }
     } catch {
@@ -1932,7 +2600,6 @@ function isExternalNews(item: any): boolean {
     }
   }
 
-  // Sumber eksternal dengan scope selain lokal.
   if (sourceName && scope !== "lokal") {
     return true;
   }
@@ -1946,7 +2613,6 @@ function isExternalNews(item: any): boolean {
    ===================================== */
 
 function extractYoutubeId(input: unknown): string {
-
   if (!input) return "";
 
   const trimmed = String(input).trim();
@@ -1962,60 +2628,39 @@ function extractYoutubeId(input: unknown): string {
 
   for (const re of patterns) {
     const match = trimmed.match(re);
-
-    if (match && match[1]) {
-      return match[1];
-    }
+    if (match && match[1]) return match[1];
   }
 
   return "";
 }
 
-
 function renderYoutubePlaylist(videos: any[]) {
-
   const playlistEl = document.getElementById("ytPlaylistContainer");
-
-  const iframeEl = document.getElementById("ytPlayerFrame") as
-    HTMLIFrameElement | null;
-
+  const iframeEl = document.getElementById("ytPlayerFrame") as HTMLIFrameElement | null;
   const titleEl = document.getElementById("ytActiveTitle");
   const captionEl = document.getElementById("ytActiveCaption");
+  const extLinkEl = document.getElementById("ytWatchExternalLink") as HTMLAnchorElement | null;
 
-  const extLinkEl = document.getElementById("ytWatchExternalLink") as
-    HTMLAnchorElement | null;
-
-  const list = Array.isArray(videos) && videos.length > 0
-    ? videos
-    : fallbackVideos;
+  const list = Array.isArray(videos) && videos.length > 0 ? videos : fallbackVideos;
 
   if (!playlistEl || list.length === 0) return;
 
   const selectVideo = (idx: number) => {
-
     const vid = list[idx];
-
     if (!vid) return;
 
     const cleanId = extractYoutubeId(
-      vid.youtube_id ||
-      vid.video_id ||
-      vid.youtube_url ||
-      vid.url ||
-      vid.id
+      vid.youtube_id || vid.video_id || vid.youtube_url || vid.url || vid.id
     );
-
     const targetId = cleanId || "NYmAVubWrIs";
 
     if (iframeEl) {
       iframeEl.src =
-        "https://www.youtube-nocookie.com/embed/" +
-        encodeURIComponent(targetId);
+        "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(targetId);
     }
 
     if (titleEl) {
-      titleEl.textContent =
-        vid.title || "Video Masjid Sabilurrohman";
+      titleEl.textContent = vid.title || "Video Masjid Sabilurrohman";
     }
 
     if (captionEl) {
@@ -2024,65 +2669,45 @@ function renderYoutubePlaylist(videos: any[]) {
 
     if (extLinkEl) {
       extLinkEl.href =
-        "https://www.youtube.com/watch?v=" +
-        encodeURIComponent(targetId);
+        "https://www.youtube.com/watch?v=" + encodeURIComponent(targetId);
     }
 
-    playlistEl.querySelectorAll(".salman-yt-item").forEach(
-      (btn, bIdx) => {
-        btn.classList.toggle("active", bIdx === idx);
-      }
-    );
+    playlistEl.querySelectorAll(".salman-yt-item").forEach((btn, bIdx) => {
+      btn.classList.toggle("active", bIdx === idx);
+    });
   };
-
 
   playlistEl.replaceChildren();
 
   list.forEach((vid, idx) => {
-
     const cleanId = extractYoutubeId(
-      vid.youtube_id ||
-      vid.video_id ||
-      vid.youtube_url ||
-      vid.url ||
-      vid.id
+      vid.youtube_id || vid.video_id || vid.youtube_url || vid.url || vid.id
     );
 
     const row = document.createElement("div");
-
     row.setAttribute("role", "button");
     row.tabIndex = 0;
     row.className = "salman-yt-item" + (idx === 0 ? " active" : "");
     row.dataset.ytIndex = String(idx);
 
     const thumbBox = document.createElement("div");
-
     thumbBox.className = "salman-yt-thumb";
 
     if (cleanId) {
-
       const thumbImg = document.createElement("img");
-
       thumbImg.src =
-        "https://i.ytimg.com/vi/" +
-        encodeURIComponent(cleanId) +
-        "/mqdefault.jpg";
-
+        "https://i.ytimg.com/vi/" + encodeURIComponent(cleanId) + "/mqdefault.jpg";
       thumbImg.alt = vid.title || "Thumbnail Video YouTube";
       thumbImg.loading = "lazy";
-
       thumbImg.addEventListener("error", () => {
         thumbBox.textContent = "TV";
       });
-
       thumbBox.appendChild(thumbImg);
-
     } else {
       thumbBox.textContent = "TV";
     }
 
     const heading = document.createElement("div");
-
     heading.className = "salman-yt-item-title";
     heading.textContent = vid.title || "";
 
@@ -2094,26 +2719,20 @@ function renderYoutubePlaylist(videos: any[]) {
     };
 
     row.addEventListener("click", handleSelect);
-
     row.addEventListener("keydown", (event) => {
-
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         handleSelect();
       }
-
     });
 
     playlistEl.appendChild(row);
-
   });
 
   selectVideo(0);
 }
 
-
 async function loadYoutubeVideosFromDb() {
-
   if (!supabase) {
     renderYoutubePlaylist(fallbackVideos);
     return;
@@ -2126,15 +2745,8 @@ async function loadYoutubeVideosFromDb() {
     .order("created_at", { ascending: false });
 
   if (!error && Array.isArray(data) && data.length > 0) {
-
-    const activeRows = data.filter(
-      (row: any) => row.is_active !== false
-    );
-
-    renderYoutubePlaylist(
-      activeRows.length > 0 ? activeRows : fallbackVideos
-    );
-
+    const activeRows = data.filter((row: any) => row.is_active !== false);
+    renderYoutubePlaylist(activeRows.length > 0 ? activeRows : fallbackVideos);
   } else {
     renderYoutubePlaylist(fallbackVideos);
   }
@@ -2146,48 +2758,30 @@ async function loadYoutubeVideosFromDb() {
    ===================================== */
 
 function getArticleShareUrl(article: any): string {
-
-  const baseUrl =
-    `${window.location.origin}${window.location.pathname}`;
-
+  const baseUrl = `${window.location.origin}${window.location.pathname}`;
   return `${baseUrl}?artikel=${encodeURIComponent(article.id)}`;
 }
 
-
 function updateShareLinks(article: any) {
-
   const shareUrl = getArticleShareUrl(article);
-
-  const shareText =
-    `${article.title} — Masjid Sabilurrohman`;
-
+  const shareText = `${article.title} — Masjid Sabilurrohman`;
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedText = encodeURIComponent(shareText);
 
-  const fbLink = document.getElementById("shareFbLink") as
-    HTMLAnchorElement | null;
-
-  const twLink = document.getElementById("shareTwLink") as
-    HTMLAnchorElement | null;
-
-  const waLink = document.getElementById("shareWaLink") as
-    HTMLAnchorElement | null;
+  const fbLink = document.getElementById("shareFbLink") as HTMLAnchorElement | null;
+  const twLink = document.getElementById("shareTwLink") as HTMLAnchorElement | null;
+  const waLink = document.getElementById("shareWaLink") as HTMLAnchorElement | null;
 
   if (fbLink) {
-    fbLink.href =
-      `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+    fbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
   }
 
   if (twLink) {
-    twLink.href =
-      `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedText}`;
+    twLink.href = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedText}`;
   }
 
   if (waLink) {
-    waLink.href =
-      `https://wa.me/?text=${encodeURIComponent(
-        `${shareText}\n${shareUrl}`
-      )}`;
+    waLink.href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
   }
 }
 
@@ -2196,116 +2790,63 @@ function updateShareLinks(article: any) {
    TAMPILKAN ARTIKEL
    ===================================== */
 
-function renderArticleInReader(
-  item: any,
-  shouldScroll = false
-) {
-
+function renderArticleInReader(item: any, shouldScroll = false) {
   if (!item) return;
 
   activeArticle = item;
 
-  const categoryLabel =
-    item.category || item.topic || "Artikel Dakwah";
+  const categoryLabel = String(item.category || item.topic || "Artikel Dakwah");
+  const formattedDate = formatIndonesianDate(item.khutbah_date, item.created_at);
+  const readTimeText = estimateReadingTime(item.content);
 
-  const formattedDate = item.created_at
-    ? new Date(item.created_at).toLocaleDateString(
-        "id-ID",
-        { dateStyle: "long" }
-      )
-    : "";
-
-  const bcCat = document.getElementById(
-    "readerBreadcrumbCategory"
-  );
-
+  const bcCat = document.getElementById("readerBreadcrumbCategory");
   const rTitle = document.getElementById("readerTitle");
   const rAuthor = document.getElementById("readerAuthor");
   const rDate = document.getElementById("readerDate");
+  const rReadTime = document.getElementById("readerReadTime");
   const rBadge = document.getElementById("readerCategoryBadge");
   const rBody = document.getElementById("readerBody");
+  const readerImg = document.getElementById("readerImage") as HTMLImageElement | null;
 
-  const readerImg = document.getElementById("readerImage") as
-    HTMLImageElement | null;
-
-  if (bcCat) {
-    bcCat.textContent = `› ${categoryLabel}`;
-  }
-
-  if (rTitle) {
-    rTitle.textContent = item.title || "Judul Artikel";
-  }
-
+  if (bcCat) bcCat.textContent = `› ${categoryLabel}`;
+  if (rTitle) rTitle.textContent = item.title || "Judul Artikel";
   if (rAuthor) {
     rAuthor.textContent =
-      item.author_name || item.source_name || "Takmir Masjid";
+      item.khatib_name || item.author_name || item.source_name || "Takmir Masjid";
   }
-
-  if (rDate) {
-    rDate.textContent = formattedDate;
-  }
-
-  if (rBadge) {
-    rBadge.textContent = categoryLabel;
-  }
+  if (rDate) rDate.textContent = formattedDate;
+  if (rReadTime) rReadTime.textContent = `· ${readTimeText}`;
+  if (rBadge) rBadge.textContent = categoryLabel;
 
   if (rBody) {
-
-    rBody.replaceChildren();
-
-    const parsedContent = new DOMParser().parseFromString(
-      String(item.content || ""),
-      "text/html"
-    );
-
-    const paragraphs = Array.from(
-      parsedContent.body.querySelectorAll("p")
-    );
-
-    if (paragraphs.length > 0) {
-
-      paragraphs.forEach((sourceParagraph) => {
-
-        const paragraph = document.createElement("p");
-
-        paragraph.textContent =
-          sourceParagraph.textContent?.trim() || "";
-
-        if (paragraph.textContent) {
-          rBody.appendChild(paragraph);
-        }
-
-      });
-
-    } else {
-      rBody.textContent =
-        parsedContent.body.textContent || "";
-    }
+    const richHtml = toSafeRichHtml(item.content, item.title, {
+      forReader: true,
+      stripDuplicateTitle: true
+    });
+    rBody.innerHTML = richHtml || "<p>Isi artikel belum tersedia.</p>";
+    applyDropCapIfAppropriate(rBody, categoryLabel);
   }
 
-
   if (readerImg) {
-
     const safeImage = getSafeExternalUrl(item.image_url);
-
     if (safeImage) {
-
       readerImg.src = safeImage;
       readerImg.alt = item.title || "Foto artikel";
       readerImg.style.display = "block";
-
+      readerImg.onerror = () => {
+        readerImg.style.display = "none";
+      };
     } else {
       readerImg.style.display = "none";
       readerImg.removeAttribute("src");
     }
   }
 
-
   updateShareLinks(item);
 
   if (readerSectionWrapper) {
-
     readerSectionWrapper.style.display = "block";
+    updateReadingProgress();
 
     if (shouldScroll) {
       readerSectionWrapper.scrollIntoView({
@@ -2315,22 +2856,11 @@ function renderArticleInReader(
     }
   }
 
-
-  document.querySelectorAll<HTMLElement>(
-    ".portal-news-card"
-  ).forEach((card) => {
-
-    card.classList.toggle(
-      "active",
-      card.dataset.articleId === String(item.id)
-    );
-
+  document.querySelectorAll<HTMLElement>(".portal-news-card").forEach((card) => {
+    card.classList.toggle("active", card.dataset.articleId === String(item.id));
   });
 
-
-  const nextUrl =
-    `${window.location.pathname}?artikel=${encodeURIComponent(item.id)}`;
-
+  const nextUrl = `${window.location.pathname}?artikel=${encodeURIComponent(item.id)}`;
   window.history.replaceState({}, "", nextUrl);
 }
 
@@ -2339,8 +2869,7 @@ function renderArticleInReader(
    TUTUP PEMBACA ARTIKEL
    ===================================== */
 
-function closeArticleReader(event?: Event) {
-
+function closeArticleReader(event?: Event, scrollToList = false) {
   if (event) event.preventDefault();
 
   activeArticle = null;
@@ -2349,42 +2878,36 @@ function closeArticleReader(event?: Event) {
     readerSectionWrapper.style.display = "none";
   }
 
-  document.querySelectorAll(".portal-news-card").forEach(
-    (card) => card.classList.remove("active")
+  updateReadingProgress();
+
+  document.querySelectorAll(".portal-news-card").forEach((card) =>
+    card.classList.remove("active")
   );
 
-  window.history.replaceState(
-    {},
-    "",
-    window.location.pathname
-  );
+  window.history.replaceState({}, "", window.location.pathname);
+
+  if (scrollToList) {
+    document.getElementById("daftar-artikel-dakwah")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
 }
 
-
-document.getElementById(
-  "breadcrumbDakwahLink"
-)?.addEventListener("click", closeArticleReader);
-
-document.getElementById(
-  "closeArticleReaderBtn"
-)?.addEventListener("click", () => {
-  closeArticleReader();
+document.getElementById("breadcrumbDakwahLink")?.addEventListener("click", (e) => {
+  closeArticleReader(e, false);
+});
+document.getElementById("closeArticleReaderBtn")?.addEventListener("click", () => {
+  closeArticleReader(undefined, false);
+});
+document.getElementById("closeArticleReaderBottomBtn")?.addEventListener("click", () => {
+  closeArticleReader(undefined, true);
 });
 
-
-function selectArticle(
-  id: string | undefined,
-  shouldScroll = true
-) {
-
+function selectArticle(id: string | undefined, shouldScroll = true) {
   if (!id) return;
-
-  const item = loadedArticles.find(
-    (article) => String(article.id) === String(id)
-  );
-
+  const item = loadedArticles.find((article) => String(article.id) === String(id));
   if (!item) return;
-
   renderArticleInReader(item, shouldScroll);
 }
 
@@ -2394,13 +2917,9 @@ function selectArticle(
    ===================================== */
 
 function readArticle(id: string | undefined) {
-
   if (!id) return;
 
-  const item = loadedArticles.find(
-    (article) => String(article.id) === String(id)
-  );
-
+  const item = loadedArticles.find((article) => String(article.id) === String(id));
   if (!item) return;
 
   renderArticleInReader(item, false);
@@ -2408,48 +2927,41 @@ function readArticle(id: string | undefined) {
   const mTitle = document.getElementById("modalTitle");
   const mAuthor = document.getElementById("modalAuthor");
   const mBody = document.getElementById("modalBody");
+  const modalImg = document.getElementById("modalImage") as HTMLImageElement | null;
+  const categoryLabel = String(item.category || item.topic || "Artikel Dakwah");
+  const formattedDate = formatIndonesianDate(item.khutbah_date, item.created_at);
 
-  const modalImg = document.getElementById("modalImage") as
-    HTMLImageElement | null;
-
-  if (mTitle) {
-    mTitle.textContent = item.title || "Judul Artikel";
-  }
+  if (mTitle) mTitle.textContent = item.title || "Judul Artikel";
 
   if (mAuthor) {
-
     mAuthor.textContent =
-      `${item.author_name || item.source_name || "Takmir Masjid"}` +
-      (
-        item.created_at
-          ? " · " + new Date(item.created_at).toLocaleDateString(
-              "id-ID",
-              { dateStyle: "long" }
-            )
-          : ""
-      );
+      `${item.khatib_name || item.author_name || item.source_name || "Takmir Masjid"}` +
+      (formattedDate ? ` · ${formattedDate}` : "") +
+      ` · ${estimateReadingTime(item.content)}`;
   }
 
   if (modalImg) {
-
     const safeImage = getSafeExternalUrl(item.image_url);
-
     if (safeImage) {
-
       modalImg.src = safeImage;
       modalImg.alt = item.title || "Foto artikel";
       modalImg.style.display = "block";
-
+      modalImg.onerror = () => {
+        modalImg.style.display = "none";
+      };
     } else {
-
       modalImg.style.display = "none";
       modalImg.removeAttribute("src");
-
     }
   }
 
   if (mBody) {
-    mBody.textContent = getPlainText(item.content);
+    mBody.innerHTML =
+      toSafeRichHtml(item.content, item.title, {
+        forReader: true,
+        stripDuplicateTitle: true
+      }) || "<p>Isi artikel belum tersedia.</p>";
+    applyDropCapIfAppropriate(mBody, categoryLabel);
   }
 
   if (modal) {
@@ -2457,35 +2969,24 @@ function readArticle(id: string | undefined) {
   }
 }
 
-
-document.getElementById(
-  "openFullModalBtn"
-)?.addEventListener("click", () => {
-
-  if (activeArticle) {
-    readArticle(activeArticle.id);
-  }
-
+document.getElementById("openFullModalBtn")?.addEventListener("click", () => {
+  if (activeArticle) readArticle(activeArticle.id);
 });
 
-
-document.getElementById(
-  "closeArticleModal"
-)?.addEventListener("click", () => {
-
-  if (modal) {
-    modal.style.display = "none";
-  }
-
+document.getElementById("closeArticleModal")?.addEventListener("click", () => {
+  if (modal) modal.style.display = "none";
 });
-
 
 modal?.addEventListener("click", (event) => {
-
   if (event.target === modal) {
     (modal as HTMLElement).style.display = "none";
   }
+});
 
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && modal && modal.style.display === "flex") {
+    modal.style.display = "none";
+  }
 });
 
 
@@ -2493,46 +2994,29 @@ modal?.addEventListener("click", (event) => {
    SALIN TAUTAN
    ===================================== */
 
-document.getElementById(
-  "copyShareLinkBtn"
-)?.addEventListener("click", async () => {
-
+document.getElementById("copyShareLinkBtn")?.addEventListener("click", async () => {
   if (!activeArticle) return;
 
   const url = getArticleShareUrl(activeArticle);
-
   const feedback = document.getElementById("copyFeedback");
 
   try {
-
     await navigator.clipboard.writeText(url);
-
   } catch {
-
     const tempInput = document.createElement("input");
-
     tempInput.value = url;
-
     document.body.appendChild(tempInput);
-
     tempInput.select();
-
     document.execCommand("copy");
-
     document.body.removeChild(tempInput);
-
   }
 
   if (feedback) {
-
     feedback.textContent = "Tautan disalin!";
-
     setTimeout(() => {
       feedback.textContent = "";
     }, 2500);
-
   }
-
 });
 
 
@@ -2545,27 +3029,20 @@ function buildCardHtml(
   isKhutbah = false,
   isExternal = false
 ): string {
-
   const rawCat =
     item.category ||
     item.topic ||
     (isKhutbah ? "Khutbah Jumat" : "Artikel Dakwah");
 
   const formattedDate = item.created_at
-    ? new Date(item.created_at).toLocaleDateString(
-        "id-ID",
-        {
-          day: "numeric",
-          month: "short",
-          year: "numeric"
-        }
-      )
+    ? new Date(item.created_at).toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      })
     : "";
 
-  const contentStr = getPlainText(
-    item.excerpt || item.content
-  );
-
+  const contentStr = getPlainText(item.excerpt || item.content);
   const safeImage = getSafeExternalUrl(item.image_url);
 
   const thumbHtml = safeImage
@@ -2582,24 +3059,22 @@ function buildCardHtml(
              : "Masjid Sabilurrohman"}
        </span>`;
 
-  const sourceName = escapeHtml(
-    item.source_name || "Muhammadiyah"
-  );
-
+  const sourceName = escapeHtml(item.source_name || "Muhammadiyah");
   const sourceUrl = getSafeExternalUrl(item.source_url);
 
   const sourceHtml = isExternal
     ? `<span class="external-source">${sourceName}</span>`
     : "";
 
-  const sourceLink = isExternal && sourceUrl
-    ? `<a
-         class="external-source-link"
-         href="${sourceUrl}"
-         target="_blank"
-         rel="noopener noreferrer"
-       >Sumber berita ↗</a>`
-    : "";
+  const sourceLink =
+    isExternal && sourceUrl
+      ? `<a
+           class="external-source-link"
+           href="${sourceUrl}"
+           target="_blank"
+           rel="noopener noreferrer"
+         >Sumber berita ↗</a>`
+      : "";
 
   return `
     <article
@@ -2614,15 +3089,12 @@ function buildCardHtml(
       <div class="portal-news-body">
 
         <div class="portal-news-meta">
-
           <span class="portal-cat-badge ${isKhutbah ? "khutbah" : ""}">
             ${escapeHtml(rawCat)}
           </span>
-
           ${formattedDate
             ? `<span class="portal-date-text">${escapeHtml(formattedDate)}</span>`
             : ""}
-
         </div>
 
         ${sourceHtml}
@@ -2637,39 +3109,38 @@ function buildCardHtml(
         </p>
 
         <div class="portal-news-actions">
+          <button
+            type="button"
+            class="js-baca-artikel"
+            data-id="${escapeHtml(item.id)}"
+          >
+            Baca selengkapnya →
+          </button>
 
-  <button
-    type="button"
-    class="js-baca-artikel"
-    data-id="${escapeHtml(item.id)}"
-    style="background:none;border:none;padding:0;color:#1d4ed8;font-weight:700;cursor:pointer;font-size:.86rem;"
-  >
-    Baca selengkapnya →
-  </button>
+          <button
+            type="button"
+            class="js-popup-artikel"
+            data-id="${escapeHtml(item.id)}"
+            style="color:#475569;font-weight:600;"
+          >
+            Pop-up
+          </button>
 
-  <button
-    type="button"
-    class="js-popup-artikel"
-    data-id="${escapeHtml(item.id)}"
-    style="background:none;border:none;padding:0;color:#475569;font-weight:600;cursor:pointer;font-size:.82rem;"
-  >
-    Pop-up
-  </button>
+          ${isKhutbah ? `
+            <button
+              type="button"
+              class="js-download-khutbah"
+              data-id="${escapeHtml(item.id)}"
+              style="background:#1d4ed8;border:none;border-radius:6px;padding:7px 12px;color:white;font-weight:700;cursor:pointer;font-size:.8rem;"
+            >
+              ↓ Download Naskah
+            </button>
+          ` : ""}
 
-  ${isKhutbah ? `
-    <button
-      type="button"
-      class="js-download-khutbah"
-      data-id="${escapeHtml(item.id)}"
-      style="background:#1d4ed8;border:none;border-radius:6px;padding:7px 12px;color:white;font-weight:700;cursor:pointer;font-size:.82rem;"
-    >
-      ↓ Download Naskah
-    </button>
-  ` : ""}
+          ${sourceLink}
+        </div>
 
-  ${sourceLink}
-
-</div>
+      </div>
 
     </article>
   `;
@@ -2681,62 +3152,45 @@ function buildCardHtml(
    ===================================== */
 
 async function fetchArticles() {
-
   const container = document.getElementById("articlesContainer");
-
   const khutbahEl = document.getElementById("khutbahContainer");
-
   const externalEl = document.getElementById("externalNewsContainer");
 
   const params = new URLSearchParams(window.location.search);
-
   const requestedId = params.get("artikel");
 
-
   if (!supabase) {
-
     const message = `
       <div class="notice" style="grid-column:1/-1;">
         Konfigurasi Supabase belum tersedia.
       </div>
     `;
-
     if (container) container.innerHTML = message;
     if (khutbahEl) khutbahEl.innerHTML = message;
     if (externalEl) externalEl.innerHTML = message;
-
     return;
   }
-
 
   const { data: rawData, error } = await supabase
     .from("articles")
     .select("*")
     .order("created_at", { ascending: false });
 
-
   if (error) {
-
     console.error("Gagal memuat artikel:", error.message);
-
     const message = `
       <div class="notice" style="grid-column:1/-1;">
         Gagal memuat data artikel. Silakan coba beberapa saat lagi.
       </div>
     `;
-
     if (container) container.innerHTML = message;
     if (khutbahEl) khutbahEl.innerHTML = message;
     if (externalEl) externalEl.innerHTML = message;
-
     return;
   }
 
-
   let rows = Array.isArray(rawData) ? rawData : [];
 
-
-  // FILTER PUBLIKASI
   const hasPublishField = rows.some(
     (row: any) =>
       "published" in row ||
@@ -2749,15 +3203,10 @@ async function fetchArticles() {
     rows = rows.filter(isPublishedRow);
   }
 
-
-  // ARTIKEL DARI TAUTAN BERBAGI
   if (
     requestedId &&
-    !rows.some((article: any) =>
-      String(article.id) === String(requestedId)
-    )
+    !rows.some((article: any) => String(article.id) === String(requestedId))
   ) {
-
     const { data: singleRow } = await supabase
       .from("articles")
       .select("*")
@@ -2769,21 +3218,12 @@ async function fetchArticles() {
     }
   }
 
-
   loadedArticles = rows;
 
-
-  // PISAHKAN ARTIKEL EKSTERNAL DAN INTERNAL
   const externalArticles = rows.filter(isExternalNews);
+  const internalArticles = rows.filter((item: any) => !isExternalNews(item));
 
-  const internalArticles = rows.filter(
-    (item: any) => !isExternalNews(item)
-  );
-
-
-  // DETEKSI KHUTBAH JUMAT
   const isKhutbahItem = (item: any) => {
-
     const hay = `
       ${item.category || ""}
       ${item.topic || ""}
@@ -2797,121 +3237,69 @@ async function fetchArticles() {
     );
   };
 
-
   const khutbahItems = internalArticles.filter(isKhutbahItem);
-
   const generalArticles = internalArticles.filter(
     (item: any) => !isKhutbahItem(item)
   );
 
-
-  // =====================================
-  // 1. ARTIKEL INTERNAL
-  // =====================================
-
   if (container) {
-
-    container.innerHTML = generalArticles.length > 0
-
-      ? generalArticles.map((item: any) =>
-          buildCardHtml(item, false, false)
-        ).join("")
-
-      : `
-        <div class="notice" style="grid-column:1/-1;">
-          Belum ada artikel dan materi dakwah yang diterbitkan
-          oleh Admin Masjid Sabilurrohman.
-        </div>
-      `;
+    container.innerHTML =
+      generalArticles.length > 0
+        ? generalArticles.map((item: any) => buildCardHtml(item, false, false)).join("")
+        : `
+          <div class="notice" style="grid-column:1/-1;">
+            Belum ada artikel dan materi dakwah yang diterbitkan
+            oleh Admin Masjid Sabilurrohman.
+          </div>
+        `;
   }
-
-
-  // =====================================
-  // 2. BERITA MUHAMMADIYAH EKSTERNAL
-  // =====================================
 
   if (externalEl) {
-
-    externalEl.innerHTML = externalArticles.length > 0
-
-      ? externalArticles.map((item: any) =>
-          buildCardHtml(item, false, true)
-        ).join("")
-
-      : `
-        <div class="notice" style="grid-column:1/-1;">
-          Belum ada berita Muhammadiyah dari sumber eksternal.
-          Berita yang berhasil disinkronkan akan tampil otomatis
-          di bagian ini.
-        </div>
-      `;
+    externalEl.innerHTML =
+      externalArticles.length > 0
+        ? externalArticles.map((item: any) => buildCardHtml(item, false, true)).join("")
+        : `
+          <div class="notice" style="grid-column:1/-1;">
+            Belum ada berita Muhammadiyah dari sumber eksternal.
+            Berita yang berhasil disinkronkan akan tampil otomatis
+            di bagian ini.
+          </div>
+        `;
   }
-
-
-  // =====================================
-  // 3. KHUTBAH JUMAT
-  // =====================================
 
   if (khutbahEl) {
-
-    khutbahEl.innerHTML = khutbahItems.length > 0
-
-      ? khutbahItems.map((item: any) =>
-          buildCardHtml(item, true, false)
-        ).join("")
-
-      : `
-        <div class="notice" style="grid-column:1/-1;">
-          Belum ada naskah Khutbah Jumat.
-          Tambahkan artikel dengan kategori atau judul
-          bertema Khutbah Jumat melalui Dashboard Admin.
-        </div>
-      `;
+    khutbahEl.innerHTML =
+      khutbahItems.length > 0
+        ? khutbahItems.map((item: any) => buildCardHtml(item, true, false)).join("")
+        : `
+          <div class="notice" style="grid-column:1/-1;">
+            Belum ada naskah Khutbah Jumat.
+            Tambahkan artikel dengan kategori atau judul
+            bertema Khutbah Jumat melalui Dashboard Admin.
+          </div>
+        `;
   }
 
-
-  // =====================================
-  // EVENT TOMBOL BACA
-  // =====================================
-
-  document.querySelectorAll<HTMLButtonElement>(
-    ".js-baca-artikel"
-  ).forEach((btn) => {
-
+  document.querySelectorAll<HTMLButtonElement>(".js-baca-artikel").forEach((btn) => {
     btn.addEventListener("click", () => {
       selectArticle(btn.dataset.id, true);
     });
-
   });
 
-
-  // =====================================
-  // EVENT POP-UP
-  // =====================================
-
-  document.querySelectorAll<HTMLButtonElement>(
-    ".js-popup-artikel"
-  ).forEach((btn) => {
-
+  document.querySelectorAll<HTMLButtonElement>(".js-popup-artikel").forEach((btn) => {
     btn.addEventListener("click", () => {
       readArticle(btn.dataset.id);
     });
-
   });
 
-  
   // =====================================
   // EVENT DOWNLOAD PDF KHUTBAH
   // =====================================
 
-  document.querySelectorAll<HTMLButtonElement>(
-    ".js-download-khutbah"
-  ).forEach((btn) => {
-
+  document.querySelectorAll<HTMLButtonElement>(".js-download-khutbah").forEach((btn) => {
     btn.addEventListener("click", () => {
       try {
         const id = btn.dataset.id;
-
         const item = loadedArticles.find(
           (article: any) => String(article.id) === String(id)
         );
@@ -2921,16 +3309,7 @@ async function fetchArticles() {
           return;
         }
 
-        const esc = (value: unknown): string =>
-          String(value ?? "").replace(/[&<>"']/g, (char) => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-          })[char] || char);
-
-        const formatDate = (raw: unknown, fallback: unknown): string => {
+        const formatFullDate = (raw: unknown, fallback: unknown): string => {
           const fmt = (val: unknown): string => {
             const s = String(val || "").trim();
             if (!s || s === "-") return "";
@@ -2949,182 +3328,13 @@ async function fetchArticles() {
           return fmt(raw) || fmt(fallback) || "-";
         };
 
-        const cleanStyle = (rawStyle: string): string => {
-          const allowed = new Set([
-            "text-align",
-            "padding-left",
-            "padding-right",
-            "margin-left",
-            "margin-right",
-            "text-decoration",
-            "font-weight",
-            "font-style",
-            "list-style-type",
-            "direction"
-          ]);
-          const out: string[] = [];
-          rawStyle.split(";").forEach((part) => {
-            const i = part.indexOf(":");
-            if (i === -1) return;
-            const k = part.slice(0, i).trim().toLowerCase();
-            const v = part.slice(i + 1).trim();
-            if (!allowed.has(k) || !v) return;
-            if (/url\s*\(|expression\s*\(|javascript:|behavior:/i.test(v)) return;
-            if (!/^[a-zA-Z0-9\s.%-]+$/.test(v)) return;
-            out.push(`${k}: ${v}`);
-          });
-          return out.join("; ");
-        };
-
-        const toSafeRichHtml = (rawContent: unknown, judul: unknown): string => {
-          const input = String(rawContent || "").trim();
-          if (!input) return "";
-
-          let safeHtml = "";
-          if (!/<[a-z][\s\S]*>/i.test(input)) {
-            safeHtml = input
-              .split(/\r?\n\s*\r?\n/)
-              .map((b) => b.trim())
-              .filter(Boolean)
-              .map((b) => `<p>${esc(b).replace(/\r?\n/g, "<br>")}</p>`)
-              .join("");
-          } else {
-            const allowedTags = new Set([
-              "P", "BR", "STRONG", "B", "EM", "I", "U", "S", "DEL", "INS",
-              "SUB", "SUP", "H1", "H2", "H3", "H4", "H5", "H6",
-              "UL", "OL", "LI", "BLOCKQUOTE", "HR", "DIV", "SPAN",
-              "TABLE", "THEAD", "TBODY", "TFOOT", "TR", "TH", "TD",
-              "A", "FIGCAPTION"
-            ]);
-            const dropTags = new Set([
-              "SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "NOSCRIPT", "SVG", "MATH"
-            ]);
-
-            const parsed = new DOMParser().parseFromString(input, "text/html");
-
-            const walk = (node: Node): Node | null => {
-              if (node.nodeType === Node.TEXT_NODE) {
-                return document.createTextNode(node.textContent || "");
-              }
-              if (node.nodeType !== Node.ELEMENT_NODE) return null;
-
-              const el = node as HTMLElement;
-              const tag = el.tagName.toUpperCase();
-              if (dropTags.has(tag)) return null;
-
-              if (!allowedTags.has(tag)) {
-                const frag = document.createDocumentFragment();
-                Array.from(el.childNodes).forEach((c) => {
-                  const res = walk(c);
-                  if (res) frag.appendChild(res);
-                });
-                return frag;
-              }
-
-              const outEl = document.createElement(tag.toLowerCase());
-              const s = el.getAttribute("style");
-              if (s) {
-                const cs = cleanStyle(s);
-                if (cs) outEl.setAttribute("style", cs);
-              }
-
-              const align = (el.getAttribute("align") || "").toLowerCase();
-              if (["left", "right", "center", "justify"].includes(align) && !outEl.style.textAlign) {
-                outEl.style.textAlign = align;
-              }
-
-              const dir = (el.getAttribute("dir") || "").toLowerCase();
-              if (["ltr", "rtl", "auto"].includes(dir)) {
-                outEl.setAttribute("dir", dir);
-              }
-
-              if (tag === "A") {
-                const href = el.getAttribute("href") || "";
-                try {
-                  const u = new URL(href, window.location.origin);
-                  if (["http:", "https:", "mailto:"].includes(u.protocol)) {
-                    outEl.setAttribute("href", u.href);
-                  }
-                } catch {
-                  // Abaikan URL tidak valid
-                }
-              }
-
-              if (tag === "TH" || tag === "TD") {
-                const cs = Number(el.getAttribute("colspan"));
-                const rs = Number(el.getAttribute("rowspan"));
-                if (Number.isInteger(cs) && cs > 1) outEl.setAttribute("colspan", String(cs));
-                if (Number.isInteger(rs) && rs > 1) outEl.setAttribute("rowspan", String(rs));
-              }
-
-              Array.from(el.childNodes).forEach((c) => {
-                const res = walk(c);
-                if (res) outEl.appendChild(res);
-              });
-              return outEl;
-            };
-
-            const box = document.createElement("div");
-            Array.from(parsed.body.childNodes).forEach((c) => {
-              const res = walk(c);
-              if (res) box.appendChild(res);
-            });
-            safeHtml = box.innerHTML;
-          }
-
-          const wrap = document.createElement("div");
-          wrap.innerHTML = safeHtml;
-
-          const isEmpty = (el: Element) =>
-            (el.textContent || "").replace(/\u00a0/g, " ").trim() === "" &&
-            !el.querySelector("hr, table");
-
-          wrap.querySelectorAll("p").forEach((p) => {
-            if (isEmpty(p)) p.remove();
-          });
-
-          while (wrap.firstElementChild && isEmpty(wrap.firstElementChild)) {
-            wrap.firstElementChild.remove();
-          }
-
-          const norm = (str: string) =>
-            str.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim().toLowerCase().replace(/[.:;,\-]+$/, "");
-
-          const first = wrap.firstElementChild;
-          if (first && norm(first.textContent || "") === norm(String(judul || ""))) {
-            first.remove();
-          }
-
-          const secRegex = /^(khutbah\s+(pertama|kedua|i|ii|1|2|ula|tsaniyah)|doa\s+penutup)\s*:?$/i;
-          const arabRegex = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
-          const latRegex = /[a-zA-Z]/g;
-
-          wrap.querySelectorAll<HTMLElement>("p, div, blockquote, li, h1, h2, h3, h4, h5, h6").forEach((el) => {
-            if (el.querySelector("p, div, blockquote, ul, ol, table")) return;
-            const txt = (el.textContent || "").trim();
-            if (!txt) return;
-
-            if (["P", "H1", "H2", "H3", "H4"].includes(el.tagName) && secRegex.test(txt)) {
-              el.classList.add("khutbah-section-label");
-              return;
-            }
-
-            const aCount = (txt.match(arabRegex) || []).length;
-            const lCount = (txt.match(latRegex) || []).length;
-            if (aCount > 0 && aCount >= lCount) {
-              el.style.removeProperty("direction");
-              el.setAttribute("dir", "rtl");
-              el.classList.add("arab-block");
-            }
-          });
-
-          return wrap.innerHTML;
-        };
-
-        const title = esc(item.title || "Naskah Khutbah Jumat");
-        const khatib = esc(item.khatib_name || item.author_name || "-");
-        const tanggal = esc(formatDate(item.khutbah_date, item.created_at));
-        const isiHtml = toSafeRichHtml(item.content, item.title);
+        const title = escapeHtml(item.title || "Naskah Khutbah Jumat");
+        const khatib = escapeHtml(item.khatib_name || item.author_name || "-");
+        const tanggal = escapeHtml(formatFullDate(item.khutbah_date, item.created_at));
+        const isiHtml = toSafeRichHtml(item.content, item.title, {
+          forReader: false,
+          stripDuplicateTitle: true
+        });
 
         const docHtml = `<!DOCTYPE html>
 <html lang="id">
@@ -3323,7 +3533,6 @@ async function fetchArticles() {
 
         const win = window.open("", "_blank");
 
-        // Fallback jika pop-up diblokir browser: cetak lewat iframe tersembunyi
         if (!win) {
           const oldFrame = document.getElementById("khutbahPrintFrame");
           if (oldFrame) oldFrame.remove();
@@ -3392,43 +3601,26 @@ async function fetchArticles() {
           win.addEventListener("load", () => setTimeout(triggerPrint, 250));
           setTimeout(triggerPrint, 2000);
         }
-
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         console.error("Error download naskah khutbah:", err);
         alert("Gagal membuka naskah PDF: " + msg);
       }
     });
-
   });
-  // =====================================
-  // BUKA ARTIKEL DARI LINK BERBAGI
-  // =====================================
 
   if (requestedId) {
-
     const targetArticle = rows.find(
-      (article: any) =>
-        String(article.id) === String(requestedId)
+      (article: any) => String(article.id) === String(requestedId)
     );
-
     if (targetArticle) {
       renderArticleInReader(targetArticle, true);
     }
-
   }
-
 }
 
-
-/* =====================================
-   JALANKAN SEMUA FITUR
-   ===================================== */
-
 loadYoutubeVideosFromDb();
-
 fetchArticles();
-
 </script>
 
 </BaseLayout>
