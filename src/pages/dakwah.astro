@@ -75,6 +75,14 @@ if (requestedArtikelId && sbUrl && sbKey) {
   }
 }
 
+// Taruh di sini (di luar blok if di atas, masih di atas --- penutup)
+if (requestedArtikelId && sharedArticle) {
+  Astro.response.headers.set(
+    "Cache-Control",
+    "public, s-maxage=300, stale-while-revalidate=600"
+  );
+}
+
 const metaTitle = sharedArticle?.title
   ? String(sharedArticle.title).trim()
   : "Dakwah & Artikel";
