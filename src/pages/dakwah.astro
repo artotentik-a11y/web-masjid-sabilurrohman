@@ -109,10 +109,12 @@ try {
 const imgVersion =
   rawImageUrl.split(/[?#]/)[0].split("/").pop()?.replace(/[^a-zA-Z0-9._-]/g, "") || "";
 
+const SITE_ORIGIN = "https://masjidsabilurrohman.or.id";
+
 const metaImage =
   requestedArtikelId && isSupabaseMedia
-    ? `${Astro.url.origin}/api/og-image?id=${encodeURIComponent(requestedArtikelId)}${imgVersion ? `&f=${encodeURIComponent(imgVersion)}` : ""}`
-    : rawImageUrl || "/images/mosque-hero.webp";
+    ? `${SITE_ORIGIN}/api/og-image?id=${encodeURIComponent(requestedArtikelId)}${imgVersion ? `&f=${encodeURIComponent(imgVersion)}` : ""}`
+    : rawImageUrl || `${SITE_ORIGIN}/images/mosque-hero.webp`;
 ---
 
 <BaseLayout title={metaTitle} description={metaDescription} image={metaImage}>
