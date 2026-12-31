@@ -138,25 +138,6 @@ const metaImage =
   requestedArtikelId && sharedArticle && isProxiedOgImage
     ? `${SITE_ORIGIN}/api/og-image?id=${encodeURIComponent(requestedArtikelId)}${imgVersion ? `&v=${encodeURIComponent(imgVersion)}` : ""}`
     : resolvedRawImage;
-}
-
-const imgFile =
-  rawImageUrl.split(/[?#]/)[0].split("/").pop()?.replace(/[^a-zA-Z0-9._-]/g, "") || "";
-const imgStamp = String(sharedArticle?.updated_at || "").replace(/[^0-9a-zA-Z]/g, "");
-const imgVersion = [imgFile, imgStamp].filter(Boolean).join("-");
-
-const SITE_ORIGIN = "https://masjidsabilurrohman.or.id";
-
-const resolvedRawImage = rawImageUrl
-  ? /^https?:\/\//i.test(rawImageUrl)
-    ? rawImageUrl
-    : `${SITE_ORIGIN}${rawImageUrl.startsWith("/") ? "" : "/"}${rawImageUrl}`
-  : `${SITE_ORIGIN}/images/mosque-hero.webp`;
-
-const metaImage =
-  requestedArtikelId && sharedArticle && isSupabaseMedia
-    ? `${SITE_ORIGIN}/api/og-image?id=${encodeURIComponent(requestedArtikelId)}${imgVersion ? `&v=${encodeURIComponent(imgVersion)}` : ""}`
-    : resolvedRawImage;
 ---
 
 <BaseLayout title={metaTitle} description={metaDescription} image={metaImage}>
