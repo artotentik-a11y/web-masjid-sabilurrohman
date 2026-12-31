@@ -94,26 +94,69 @@ const metaDescription = cleanExcerpt(
     sharedArticle?.content
 );
 
-const rawImageUrl = String(sharedArticle?.image_url || "").trim();
-let isSupabaseMedia = false;
+const rawImageUrl = String(
+  sharedArticle?.image_url ||
+    sharedArticle?.cover_url ||
+    sharedArticle?.thumbnail_url ||
+    sharedArticle?.gambar_url ||
+    sharedArticle?.image ||
+    ""
+).trim();
 
+const hasPrimaryImageUrl = Boolean(String(sharedArticle?.image_url || "").trim());
+const ALLOWED_OG_HOSTS = new Set(["media.muhammadiyah.or.id"]);
 try {
-  isSupabaseMedia =
-    Boolean(sbUrl) &&
-    rawImageUrl.startsWith("https://") &&
-    new URL(rawImageUrl).hostname === new URL(sbUrl).hostname;
+  if (sbUrl) ALLOWED_OG_HOSTS.add(new URL(sbUrl).hostname);
 } catch {
-  isSupabaseMedia = false;
+  // Abaikan jika sbUrl tidak valid
 }
 
-const imgVersion =
+let isProxiedOgImage = false;
+try {
+  isProxiedOgImage =
+    hasPrimaryImageUrl &&
+    rawImageUrl.startsWith("https://") &&
+    ALLOWED_OG_HOSTS.has(new URL(rawImageUrl).hostname);
+} catch {
+  isProxiedOgImage = false;
+}
+
+const imgFile =
   rawImageUrl.split(/[?#]/)[0].split("/").pop()?.replace(/[^a-zA-Z0-9._-]/g, "") || "";
+const imgStamp = String(sharedArticle?.updated_at || "").replace(/[^0-9a-zA-Z]/g, "");
+const imgVersion = [imgFile, imgStamp].filter(Boolean).join("-");
 
 const SITE_ORIGIN = "https://masjidsabilurrohman.or.id";
 
-const metaImage = requestedArtikelId
-  ? "https://qpaxokryaffbeoxkuyao.supabase.co/storage/v1/object/public/masjid-media/og-preview/og-preview.jpg"
-  : rawImageUrl || `${SITE_ORIGIN}/images/mosque-hero.webp`;
+const resolvedRawImage = rawImageUrl
+  ? /^https?:\/\//i.test(rawImageUrl)
+    ? rawImageUrl
+    : `${SITE_ORIGIN}${rawImageUrl.startsWith("/") ? "" : "/"}${rawImageUrl}`
+  : `${SITE_ORIGIN}/images/mosque-hero.webp`;
+
+const metaImage =
+  requestedArtikelId && sharedArticle && isProxiedOgImage
+    ? `${SITE_ORIGIN}/api/og-image?id=${encodeURIComponent(requestedArtikelId)}${imgVersion ? `&v=${encodeURIComponent(imgVersion)}` : ""}`
+    : resolvedRawImage;
+}
+
+const imgFile =
+  rawImageUrl.split(/[?#]/)[0].split("/").pop()?.replace(/[^a-zA-Z0-9._-]/g, "") || "";
+const imgStamp = String(sharedArticle?.updated_at || "").replace(/[^0-9a-zA-Z]/g, "");
+const imgVersion = [imgFile, imgStamp].filter(Boolean).join("-");
+
+const SITE_ORIGIN = "https://masjidsabilurrohman.or.id";
+
+const resolvedRawImage = rawImageUrl
+  ? /^https?:\/\//i.test(rawImageUrl)
+    ? rawImageUrl
+    : `${SITE_ORIGIN}${rawImageUrl.startsWith("/") ? "" : "/"}${rawImageUrl}`
+  : `${SITE_ORIGIN}/images/mosque-hero.webp`;
+
+const metaImage =
+  requestedArtikelId && sharedArticle && isSupabaseMedia
+    ? `${SITE_ORIGIN}/api/og-image?id=${encodeURIComponent(requestedArtikelId)}${imgVersion ? `&v=${encodeURIComponent(imgVersion)}` : ""}`
+    : resolvedRawImage;
 ---
 
 <BaseLayout title={metaTitle} description={metaDescription} image={metaImage}>
